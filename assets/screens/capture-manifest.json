@@ -1,20 +1,20 @@
 {
-  "sourceHash": "39796ee759c8d26d509b8a5d18bfc0f8ebe53275894ac632758b8d464b348a78",
-  "capturedAt": "2026-11-29T22:21:24.741Z",
+  "sourceHash": "7b3efba0ce3e24dfac51cf31a427921c910277cac9f2904af903b3ed19cdd57e",
+  "capturedAt": "2026-11-29T22:22:39.588Z",
   "viewport": {
     "width": 393,
     "height": 852
   },
   "files": {
-    "current-home.webp": "644f22529cb03e9872cf5d6fdbc65a009a6b61ee734a41700d1b043bfdc96e4a",
-    "current-new-goal.webp": "d3cf37481da381863946bdd210c537956931a79f1eb1d41bf260d44e9752f89f",
-    "current-log-action.webp": "aba6692534661c0fade4323149c8d76ce204354ea8310f674a126e17d0361a9c",
+    "current-home.webp": "9d831f4f25de6ad5a9c0052093777bdd923eadc77a79dd91bd59552e19a35dc4",
+    "current-new-goal.webp": "c42c1568c5aba6106e1ce89f5fcf6b5d634fc7480acf73acf1050e5d732691b6",
+    "current-log-action.webp": "273387214b2d9063d288145db1387e2ee0a222b9f413c19f6e977899d04dca93",
     "current-rest.webp": "9616e3274bb94864a10f11c0b0e88649ebb6dce1f8ffd621d431c7d86d453300",
     "current-store.webp": "4649a98c7fd3878b0c9c68eb45d6d2a20a9f4adce151ef61935d01f142fb4aa0",
-    "current-achievements.webp": "d176ec8fea4c640a485bd753f006c714947f3e68d7aa2218764dd9d35450bedd",
-    "current-gem-detail.webp": "03671e6a77849db015e691eecd7181994e44c1fdb2b10d80b0e713de09590a6c",
-    "current-profile.webp": "f7e5c35f2ed1aeac7a022f20071aa6cfd3d376b091231300ac47c6d4f090fc3a",
-    "current-action-card.webp": "206db3ae31d55b5e62d131e1f4ce4d39216960b879fad858f4e9dc4d3b258c1d",
+    "current-achievements.webp": "075e3f056cd57a7e84c76bad7573247a855b197e68e53ce3b856864562a2e785",
+    "current-gem-detail.webp": "c83d7ce688a5db842ebffb5346475247ebb39a315766cbe04996385b12b43a3b",
+    "current-profile.webp": "86aeb7d2e632267ba20e3d1c466a4f66b1eacd1e5f4a3969b7d490c077355929",
+    "current-action-card.webp": "82f3e0344033f52ed7725627fc910c9bef88cb4ab0214931a76c5e5d3136725f",
     "current-gem-art.webp": "9f50c1fe6f8fac0a1aaf76709bc823e0d8b652bf5b4da5a424c83767fc8d29b2",
     "current-gem-variants.webp": "993d5518aae8f7c9e6ca7c1108c22b474c4b3a4faf67cfe17c78a97ac67a4f08"
   },
