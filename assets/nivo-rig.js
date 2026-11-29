@@ -87,7 +87,7 @@ const ellipse = (e, attrs = '') => `<ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.r
 // preserves a tiny tooth in the rest/anticipation poses.
 export const LEFT_SHOULDER_CUT = [[252, 640], [252, 710], [297, 780]];
 const [shoulderStart, shoulderControl, shoulderEnd] = LEFT_SHOULDER_CUT;
-const leftTip = `M0 ${shoulderStart[1]} H${shoulderStart[0]} Q${shoulderControl.join(' ')} ${shoulderEnd.join(' ')} C316 810 318 860 333 888 C343 902 351 913 351 920 H0 Z`;
+const leftTip = `M0 ${shoulderStart[1]} H${shoulderStart[0]} Q${shoulderControl.join(' ')} ${shoulderEnd.join(' ')} C316 810 318 860 333 888 C334 890 333 894 330 898 H0 Z`;
 const rightTip = 'M985 640 H1254 V910 H934 C961 852 984 737 985 640 Z';
 const leftWing = 'M310 755 C290 752 257 772 229 803 C204 828 192 853 211 875 C231 900 275 902 310 884 C335 869 349 843 344 811 C339 783 325 762 310 755 Z';
 const rightWing = 'M969 716 C993 721 1023 757 1045 795 C1065 828 1075 852 1057 871 C1036 892 995 882 964 866 C936 851 927 821 933 785 C937 751 950 725 969 716 Z';
