@@ -933,7 +933,7 @@ function classicAccessories(id, uid) {
 		case "turbo": return `<path d="m984 397 28-39-3 30 28-8-32 43 5-32Z" fill="#ffc547"/>${fx$1("speed", "<path d=\"M171 668h86M172 713h68\" stroke=\"#eda5ca\" stroke-width=\"9\" stroke-linecap=\"round\"/>", 215, 691, .2)}${fx$1("speed", "<path d=\"M1020 562h64\" stroke=\"#eda5ca\" stroke-width=\"9\" stroke-linecap=\"round\"/>", 1052, 562, .65)}`;
 		case "peekaboo": return fx$1("twinkle", "<path d=\"m265 458-12-22M238 489l-21-7M1030 407l15-19M1044 439l21-5\" stroke=\"#e3ec9c\" stroke-width=\"10\" stroke-linecap=\"round\"/>", 640, 470, .3);
 		case "ghost": return `${star(1034, 475, .75, "#9bc5ff")}${star(257, 640, .55, "#9bc5ff")}`;
-		case "melting": return fx$1("drop", "<path d=\"M439 923q-25 37 0 37t0-37\" fill=\"#ed8eb9\"/>", 439, 923, .2) + fx$1("drop", "<path d=\"M845 916q-20 31 0 31t0-31\" fill=\"#ed8eb9\"/>", 845, 916, .65);
+		case "melting": return "";
 		case "snowy": return fx$1("confetti", "<circle cx=\"1032\" cy=\"500\" r=\"10\" fill=\"#b9e9ff\"/>", 1032, 500, .2) + fx$1("confetti", "<circle cx=\"253\" cy=\"626\" r=\"8\" fill=\"#b9e9ff\"/>", 253, 626, .7);
 		case "gold": return star(462, 902, .65, "#fff0b1") + star(831, 952, .42, "#fff0b1");
 		case "porcelain": return porcelainHairpin(uid) + star(839, 962, .45, "#fff") + star(406, 415, .32, "#fff");
@@ -1081,9 +1081,9 @@ var palettes = {
 		"#b937f8"
 	],
 	melting: [
-		"#de7552",
-		"#f58c68",
-		"#ffaf8c"
+		"#182940",
+		"#304c65",
+		"#546778"
 	],
 	sick: [
 		"#387158",
@@ -1533,8 +1533,8 @@ var SKIN_MOTIONS = {
 		1.2
 	],
 	melting: [
-		"Soft settle",
-		"软软落定",
+		"Shelter the flame",
+		"护住火光",
 		"settle",
 		2
 	],
@@ -1972,11 +1972,11 @@ var SERIES_WORLDS = {
 		note: "Soft rain, little puddles, and a companion for cloudy days."
 	},
 	melting: {
-		day: ["#fae7dc", "#fff4e9"],
-		night: ["#36272c", "#493336"],
-		ink: "#e3a17f",
-		motif: "ripple",
-		note: "Peach sorbet, melting drips, and ripples that slowly settle."
+		day: ["#c9d9df", "#f3e4c9"],
+		night: ["#192b41", "#354f60"],
+		ink: "#ce985d",
+		motif: "spark",
+		note: "A watch hut in a snowy pass. A copper lantern glows beside the door."
 	},
 	blaze: {
 		day: ["#ffe7ce", "#fff6e8"],
@@ -2058,94 +2058,38 @@ var SERIES_WORLDS = {
 };
 var hasSeriesWorld = (id) => Object.hasOwn(SERIES_WORLDS, id);
 //#endregion
+//#region src/assets/emberkeeper.svg?raw
+var emberkeeper_default = "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 256 256\">\n  <defs>\n    <linearGradient id=\"night\" x2=\".65\" y2=\"1\"><stop stop-color=\"#182940\"/><stop offset=\".62\" stop-color=\"#304c65\"/><stop offset=\"1\" stop-color=\"#546778\"/></linearGradient>\n    <radialGradient id=\"light\"><stop stop-color=\"#ffc176\" stop-opacity=\".94\"/><stop offset=\".46\" stop-color=\"#ffab56\" stop-opacity=\".46\"/><stop offset=\"1\" stop-color=\"#ff9c4a\" stop-opacity=\"0\"/></radialGradient>\n    <linearGradient id=\"wool\" x2=\".8\" y2=\"1\"><stop stop-color=\"#29445a\"/><stop offset=\".54\" stop-color=\"#47727b\"/><stop offset=\"1\" stop-color=\"#223e55\"/></linearGradient>\n    <linearGradient id=\"copper\" x2=\".82\" y2=\"1\"><stop stop-color=\"#b06647\"/><stop offset=\".45\" stop-color=\"#f9c384\"/><stop offset=\".7\" stop-color=\"#c18157\"/><stop offset=\"1\" stop-color=\"#82503f\"/></linearGradient>\n    <linearGradient id=\"glass\" x2=\".3\" y2=\"1\"><stop stop-color=\"#814939\"/><stop offset=\".55\" stop-color=\"#f2a052\"/><stop offset=\"1\" stop-color=\"#ffe098\"/></linearGradient>\n  </defs>\n  <rect data-sky=\"\" width=\"256\" height=\"256\" fill=\"url(#night)\"/>\n  <g data-portrait=\"\">\n    <path d=\"M19 156Q34 203 108 218L70 239Q41 234 24 216Q32 205 37 196Q24 181 19 156ZM101 211Q176 215 218 171L231 208Q211 232 153 238Z\" fill=\"url(#wool)\" stroke=\"#203b50\" stroke-width=\"2\"/>\n    <image xlink:href=\"CLASSIC_FACE\" width=\"256\" height=\"256\"/>\n    <path d=\"M18 150Q39 193 130 201Q169 200 210 180Q183 212 136 220Q47 215 21 178Z\" fill=\"url(#wool)\" stroke=\"#213d50\" stroke-width=\"2\"/>\n    <path d=\"M29 177Q64 207 128 212\" fill=\"none\" stroke=\"#93b6af\" stroke-width=\"2\" stroke-dasharray=\"4 5\"/>\n    <circle cx=\"142\" cy=\"207\" r=\"5\" fill=\"url(#copper)\"/>\n  </g>\n  <g transform=\"translate(5 34)\">\n  <g data-lantern=\"\">\n    <ellipse data-glow=\"\" cx=\"203\" cy=\"183\" rx=\"67\" ry=\"70\" fill=\"url(#light)\"/>\n    <g stroke=\"#593c38\" stroke-width=\"2.7\" stroke-linejoin=\"round\">\n      <path d=\"M188 151Q179 133 190 121Q202 111 213 122Q222 132 215 151\" fill=\"none\" stroke-width=\"6\"/>\n      <path d=\"M188 148Q182 132 192 123Q202 115 212 125\" fill=\"none\" stroke=\"#dfa375\" stroke-width=\"2.4\"/>\n      <path d=\"M181 157H224L221 199Q204 211 185 199Z\" fill=\"url(#glass)\"/>\n      <path data-flame=\"\" d=\"M204 197C187 194 190 184 195 176Q195 183 200 184Q204 176 201 164C218 176 219 192 204 197Z\" fill=\"#fff1ac\" stroke=\"none\"/>\n      <path d=\"M187 158L190 198M219 158L216 198\" stroke=\"url(#copper)\" stroke-width=\"3.2\"/>\n      <path d=\"M175 158L186 146L192 142H213L219 147L230 158Q204 164 175 158Z\" fill=\"url(#copper)\"/>\n      <path d=\"M184 198Q203 204 222 198L225 205Q207 215 182 207Z\" fill=\"url(#copper)\"/>\n    </g>\n  </g>\n  </g>\n</svg>\n";
+//#endregion
 //#region src/nivoMelting.js
-function icecreamArtwork(uid) {
-	return `<g data-accessory="melting-icecream">
-  <defs>
-   <linearGradient id="${uid}-scoop" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fff2d8"/><stop offset=".55" stop-color="#ffd8ba"/><stop offset="1" stop-color="#f4b492"/></linearGradient>
-   <linearGradient id="${uid}-cone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6d494"/><stop offset="1" stop-color="#dba060"/></linearGradient>
-   <clipPath id="${uid}-waffle"><path d="M721 254Q773 278 830 288L829 155Q828 147 822 153Z"/></clipPath>
-  </defs>
-  <path d="M721 254Q773 278 830 288L829 155Q828 147 822 153Z" fill="url(#${uid}-cone)" stroke="#d69d65" stroke-width="4" stroke-linejoin="round"/>
-  <g clip-path="url(#${uid}-waffle)" fill="none" stroke="#c58a53" stroke-width="4" opacity=".6">
-   <path d="M712 190 858 264M706 220 851 294M732 170 858 234M759 150 858 204M726 300 847 171M706 278 827 149M751 312 872 183"/>
-  </g>
-  <path d="M730 253 818 170" stroke="#ffe5b3" stroke-width="5" stroke-linecap="round" opacity=".75"/>
-  <path d="M667 322C653 304 665 282 686 280C689 255 715 244 738 254C754 231 787 233 804 251C833 242 861 259 864 285C890 287 906 310 895 332C915 354 894 376 873 369C860 387 835 381 822 367Q809 363 808 383L807 398Q805 412 793 410Q781 409 782 394L784 371Q764 375 745 366Q733 364 732 379L730 389Q726 403 715 398Q705 395 710 380L713 363C688 372 671 360 675 345Q652 343 667 322Z" fill="url(#${uid}-scoop)"/>
-  <path d="M686 296Q694 275 718 278M750 263Q771 251 789 265M848 283Q867 286 872 303" fill="none" stroke="#fff8e9" stroke-width="10" stroke-linecap="round" opacity=".85"/>
-  <path d="M683 337Q698 345 712 337M752 347Q767 351 779 343M836 347Q851 353 864 345" fill="none" stroke="#ecaa8d" stroke-width="5" stroke-linecap="round" opacity=".6"/>
- </g>`;
+function keeperArtwork(uid, face = "") {
+	return emberkeeper_default.replaceAll("id=\"", "id=\"" + uid + "-").replaceAll("url(#", "url(#" + uid + "-").replace(/<rect data-sky[^>]+\/>/, "").replace(/<image[^>]+\/>/, face ? "<image href=\"" + face + "\" width=\"256\" height=\"256\"/>" : "");
 }
 function mountMeltingSkin(svg, uid) {
-	svg.querySelector("defs").insertAdjacentHTML("beforeend", `<linearGradient id="${uid}-frost" gradientUnits="userSpaceOnUse" x1="0" y1="845" x2="0" y2="1080"><stop stop-color="#edf8fa" stop-opacity="0"/><stop offset=".3" stop-color="#edf8fa" stop-opacity=".12"/><stop offset=".68" stop-color="#e2f3f6" stop-opacity=".8"/><stop offset="1" stop-color="#c4e6ed"/></linearGradient>`);
-	applyClassicCoat(svg, uid, ["#de7958", "#ffc39a"], `<rect y="845" width="1254" height="409" fill="url(#${uid}-frost)"/>`);
+	applyClassicCoat(svg, uid, ["#263f55", "#617d85"], "");
 	const motion = svg.querySelector("[data-part=\"motion\"]");
-	motion.insertAdjacentHTML("beforeend", icecreamArtwork(uid));
-	motion.insertAdjacentHTML("afterbegin", `<g data-accessory="thaw-edge" fill="#c4e6ed">
-  <path d="M466 1018Q491 1028 516 1037L509 1071Q506 1089 490 1087Q473 1085 474 1069Z"/>
-  <path d="M602 1042H665L657 1091Q653 1113 632 1111Q611 1109 610 1090Z"/>
-  <path d="M748 1010 798 993 789 1044Q786 1064 769 1065Q752 1064 752 1047Z"/>
- </g>`);
-	motion.insertAdjacentHTML("beforeend", `<g data-accessory="thaw-drop" transform="translate(776 1077)"><path d="M0-12C-4-5-11 2-11 8A11 11 0 0 0 11 8C11 2 4-5 0-12Z" fill="#c4e9f1"/><path d="M-4 5V9" stroke="white" stroke-width="3" stroke-linecap="round"/></g>`);
-	const ground = document.createElementNS("http://www.w3.org/2000/svg", "g");
-	ground.innerHTML = "<ellipse cx=\"636\" cy=\"1165\" rx=\"207\" ry=\"26\" fill=\"#b8dce5\" opacity=\".4\"/><ellipse data-ripple cx=\"776\" cy=\"1165\" rx=\"25\" ry=\"5\" fill=\"none\" stroke=\"#a3d5e2\" stroke-width=\"4\" opacity=\".4\"/>";
-	motion.before(ground);
-	const drop = motion.querySelector("[data-accessory=\"thaw-drop\"]"), ripple = ground.querySelector("[data-ripple]");
-	motion.after(drop);
-	const clamp = (value) => Math.max(0, Math.min(1, value));
-	const smooth = (value) => {
-		const p = clamp(value);
-		return p * p * (3 - 2 * p);
-	};
-	const lowerParts = [
-		motion.querySelector("[data-accessory=\"thaw-edge\"]"),
-		drop,
-		ground
-	];
-	let release = null, previousTime = -1;
+	const art = new DOMParser().parseFromString(keeperArtwork(uid + "-keeper"), "image/svg+xml");
+	svg.querySelector("defs").append(...Array.from(art.querySelector("defs").children));
+	const scarf = art.querySelector("[data-portrait]");
+	scarf.setAttribute("transform", "translate(298 220) scale(2.6)");
+	const lantern = art.querySelector("[data-lantern]");
+	const holder = lantern.parentNode;
+	holder.setAttribute("transform", "translate(486 505) scale(2.3)");
+	motion.append(scarf, holder);
+	const glow = lantern.querySelector("[data-glow]");
 	return (time, active, peek = false) => {
-		for (const node of lowerParts) node.setAttribute("visibility", peek ? "hidden" : "visible");
-		const p = time % 4400 / 4400;
-		const attached = new DOMPoint(776, 1077).matrixTransform(motion.transform.baseVal.consolidate().matrix);
-		if (time < previousTime || p < .3) release = null;
-		previousTime = time;
-		if (!release && p >= .3) release = {
-			x: attached.x,
-			y: attached.y
-		};
-		const origin = release || attached;
-		const grow = smooth(p / .3), fall = clamp((p - .3) / .2), land = smooth((p - .5) / .06);
-		let x = attached.x, y = attached.y, sx = .15 + .85 * grow, sy = .15 + .85 * grow, opacity = smooth(p / .12);
-		if (p >= .3) {
-			x = origin.x;
-			y = origin.y + (1144 - origin.y) * fall * fall + 18 * land;
-			sx = 1 - .12 * Math.sin(fall * Math.PI) + .45 * land;
-			sy = 1 + .18 * Math.sin(fall * Math.PI) - .85 * land;
-			opacity = 1 - land;
-		}
-		if (!active) {
-			x = attached.x;
-			y = attached.y;
-			sx = .7;
-			sy = .7;
-			opacity = .75;
-		}
-		drop.setAttribute("transform", `translate(${x} ${y}) scale(${sx} ${sy})`);
-		drop.setAttribute("opacity", opacity);
-		const spread = clamp((p - .5) / .38), expansion = 1 - (1 - spread) ** 3;
-		ripple.setAttribute("cx", String(origin.x));
-		ripple.setAttribute("rx", String(8 + 44 * expansion));
-		ripple.setAttribute("ry", String(2 + 7 * expansion));
-		ripple.setAttribute("opacity", active ? .55 * smooth(spread / .14) * (1 - smooth(spread)) : .3);
+		const phase = active ? time / 640 : 0;
+		holder.setAttribute("visibility", peek ? "hidden" : "visible");
+		lantern.setAttribute("transform", "rotate(" + Math.sin(phase) * 3.5 + " 202 124)");
+		glow.setAttribute("opacity", String(.84 + .12 * Math.cos(phase * 2)));
 	};
 }
 function meltingPose(pose, time) {
-	const settle = Math.sin(time % 4400 / 4400 * Math.PI) ** 2;
+	const shelter = (1 - Math.cos(time / 1050)) / 2;
 	return {
 		...pose,
-		y: pose.y + 6 * settle,
-		sx: pose.sx * (1 + .012 * settle),
-		sy: pose.sy * (1 - .01 * settle)
+		x: pose.x + 4 * shelter,
+		rotate: (pose.rotate || 0) + 2 * shelter
 	};
 }
 //#endregion
@@ -2158,7 +2102,7 @@ var skins = {
 		offset: 1.88
 	},
 	melting: {
-		coat: ["#db855c", "#ffc599"],
+		coat: ["#263f55", "#617d85"],
 		duration: 2,
 		period: 9.3,
 		offset: 2.82
@@ -2290,7 +2234,7 @@ var heroLooks = [
 	},
 	{
 		"id": "melting",
-		"name": "Melting"
+		"name": "Emberkeeper"
 	},
 	{
 		"id": "sick",

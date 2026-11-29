@@ -28,9 +28,9 @@ const scenes = {
     night: { lights: [[148, 81, 4]] },
   },
   melting: {
-    waves: [68, 155, 100],
-    day: { petals: [23, 43, '#ec986f'], birds: [59, 62, 132, 46] },
-    night: { lights: [[105, 106, 4], [162, 102, 4], [77, 117, 2]], mist: [29, 138, 38] },
+    lights: [[143, 150, 4]], snow: [42, 86],
+    day: { birds: [14, 62, 82, 44] },
+    night: { mist: [33, 156, 44] },
   },
   sleepy: {
     day: { motes: [48, 93], lights: [[70, 115, 3]], beam: [54, 53, 19, 52] },
