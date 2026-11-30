@@ -1995,6 +1995,12 @@ footer {
   transition: transform 0.44s cubic-bezier(.2,.9,.3,1.15), opacity .34s ease;
 }
 .ipop-overlay.open .ipop-dialog { transform: scale(1); opacity: 1; }
+.ipop-overlay.from-tile .ipop-dialog { transform: none; opacity: 1; transition: none; }
+.ipop-overlay.from-tile { transition-duration: 185ms; }
+.ipop-overlay.from-tile.open { transition-duration: 100ms; }
+@media (prefers-reduced-motion: reduce) {
+  .ipop-overlay.from-tile { transition: none; }
+}
 .ipop-close {
   position: absolute; top: -6px; right: -6px;
   width: 40px; height: 40px; border-radius: 50%;

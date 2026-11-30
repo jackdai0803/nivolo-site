@@ -460,7 +460,27 @@
 
   /* ── open / close ── */
   var lastFocus = null;
-  function openFor(id, name, story) {
+  var sourceArt = null, travel = null;
+  function visibleArt(element) {
+    if (!element || !element.isConnected) return false;
+    var r = element.getBoundingClientRect();
+    return r.width && r.height && r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0;
+  }
+  function moveFromTile(closing) {
+    var current = getComputedStyle(stage).transform;
+    if (travel) { travel.cancel(); travel = null; }
+    if (!visibleArt(sourceArt) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var source = sourceArt.getBoundingClientRect(), face = suspension.getBoundingClientRect();
+    if (!face.width || !face.height) return;
+    var dx = source.left + source.width / 2 - face.left - face.width / 2;
+    var dy = source.top + source.height / 2 - face.top - face.height / 2;
+    var pose = "translate(" + dx + "px," + dy + "px) scale(" + source.width / face.width + "," + source.height / face.height + ")";
+    travel = stage.animate(closing ? [{transform: current}, {transform: pose}] : [{transform: pose}, {transform: "none"}],
+      { duration: closing ? 185 : 260, easing: "cubic-bezier(.2,.8,.2,1)", fill: closing ? "forwards" : "none" });
+  }
+  function openFor(id, name, story, source) {
+    sourceArt = source;
+    overlay.classList.toggle("from-tile", !!sourceArt);
     var deepsea = id === "deepsea";
     if (id === "early-supporter") name = t("supporterName");
     if (deepsea) { name = t("deepseaName"); story = t("deepseaStory"); }
@@ -574,13 +594,15 @@
     lastFocus = document.activeElement;
     overlay.classList.add("open");
     document.body.classList.add("ipop-lock");
-    overlay.querySelector(".ipop-close").focus();
+    moveFromTile(false);
+    overlay.querySelector(".ipop-close").focus({ preventScroll: true });
   }
   function close() {
     down = false;
     tile.classList.remove("dragging");
     // scene-ready stays on through the fade-out: dropping it here would snap
     // an instant-revealed background away while the icon was still leaving
+    moveFromTile(true);
     overlay.classList.remove("open");
     document.body.classList.remove("ipop-lock");
     if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
@@ -597,7 +619,7 @@
       buildEffects("");
       closeCleanupTimer = null;
     }, 620);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   overlay.addEventListener("click", function (e) {
     if (e.target !== overlay) return;
@@ -639,7 +661,7 @@
   // Keep the existing 3D viewer available from the inline mascot preview.
   document.addEventListener("nivo-icon-inspect", function (event) {
     var detail = event.detail;
-    if (detail && SCENES[detail.id]) openFor(detail.id, detail.name, detail.story);
+    if (detail && SCENES[detail.id]) openFor(detail.id, detail.name, detail.story, visibleArt(detail.source) ? detail.source : detail.choice);
   });
 
   /* ── wire up the collection ── */
@@ -662,7 +684,7 @@
     buttonHost.appendChild(opener);
     function go() {
       var selection = new CustomEvent("nivo-look-select", { detail: { id: id }, cancelable: true });
-      if (document.dispatchEvent(selection)) openFor(id, name, para.textContent);
+      if (document.dispatchEvent(selection)) openFor(id, name, para.textContent, img);
     }
     wirePreview(el, opener, id, go);
   }
@@ -687,7 +709,7 @@
     var id = button.dataset.extraIcon;
     button.querySelector("span").textContent = t(id + "Name");
     wirePreview(button, button, id, function () {
-      openFor(id, t(id + "Name"), t(id + "Story"));
+      openFor(id, t(id + "Name"), t(id + "Story"), button.querySelector("img"));
     });
   });
 

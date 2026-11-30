@@ -55,7 +55,7 @@ for(const section of document.querySelectorAll('[data-chapter]')){
  buttons.forEach(button=>button.addEventListener('click',()=>select(button.dataset.chapterChoice,true)));
  pause.addEventListener('click',()=>{paused=!paused;text();resume()});
  section.querySelectorAll('[data-chapter-light]').forEach(button=>button.addEventListener('click',()=>{night=button.dataset.chapterLight==='night';world();text()}));
- inspect.addEventListener('click',()=>{if(failed){load();return}document.dispatchEvent(new CustomEvent('nivo-icon-inspect',{detail:{id:selected,name:looks[selected][cn()?1:0],story:looks[selected][cn()?3:2]}}))});
+ inspect.addEventListener('click',()=>{if(failed){load();return}document.dispatchEvent(new CustomEvent('nivo-icon-inspect',{detail:{source:section.querySelector('.chapter-identity img'),choice:section.querySelector('[aria-pressed="true"][data-chapter-choice] img'),id:selected,name:looks[selected][cn()?1:0],story:looks[selected][cn()?3:2]}}))});
  new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))load()},{rootMargin:'350px'}).observe(section);
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume()}).observe(stage);
  document.addEventListener('visibilitychange',resume);window.addEventListener('pagehide',()=>cancelAnimationFrame(frame));window.addEventListener('pageshow',resume);reduced.addEventListener('change',()=>{text();resume()});
