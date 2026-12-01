@@ -17,7 +17,7 @@ const t=(key,n)=>copy[cn()?'zh':'en'][key]?.replace('{n}',n) || key;
 const icon=id=>id==='glitch'?'assets/icons/glitch.png?v=glitch-face-20261130':id==='tai-chi'?'assets/icons/tai-chi.png?v=ink-ribbon-20261130':id==='melting'?'assets/icons/melting.png?v=keeper-fit-20261129':id==='gold'?'assets/icons/gold.png?v=20261120-icon-contrast':['rainy','sleepy','sick'].includes(id)?`assets/icons/${id}.png?v=20261113-smooth-beak`:id==='love'?'assets/icons/love.png?v=20261113-clean-beak':`assets/icons/${id}.png?v=${["jade","porcelain","champion","relieved"].includes(id)?'20261113-retina':'20261110-classic-eyes'}`;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let rendererPromise;
-function renderer(){return rendererPromise ||= import('./nivo-skins.js?v=keeper-fit-20261129').catch(error=>{rendererPromise=null;throw error})}
+function renderer(){return rendererPromise ||= import('./nivo-skins.js?v=emberkeeper-lids-20261201').catch(error=>{rendererPromise=null;throw error})}
 const controllers=new Map();let serial=0;
 for(const section of document.querySelectorAll('[data-chapter]')){
  const group=collections.find(c=>c.id===section.dataset.chapter),data=chapters[group.id];
