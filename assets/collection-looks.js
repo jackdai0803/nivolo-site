@@ -1,10 +1,10 @@
-import {taiChiInk} from './tai-chi/motion.js?v=tai-chi-home-idle-20261130';
+import {taiChiInk,taiChiForeheadDot} from './tai-chi/motion.js?v=tai-chi-home-idle-20261130';
 import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
-import { accentPose } from './edition-motion.js?v=1';
+import { welcomePose } from './edition-motion.js?v=home-welcomes-20261130';
 import {collections} from './nivo-collections.js?v=20261111-mythic';
 import {chapters,looks,destinations} from './collection-chapters-data.js?v=emberkeeper-20261129';
 import {unlocks,worlds} from './collection-unlocks.js?v=emberkeeper-20261129';
-import {idleAt,neutralPose} from './nivo-rig.js?v=feather-flick-20261129';
+import {createRig,applyClassicCoat,idleAt,neutralPose} from './nivo-rig.js?v=feather-flick-20261129';
 import {withLightweightIdle} from './nivo-idle.js?v=feather-flick-20261129';
 const cn=()=>document.documentElement.lang.startsWith('zh');
 const copy={
@@ -34,7 +34,7 @@ for(const section of document.querySelectorAll('[data-chapter]')){
   inspect.textContent=t(failed?'retry':'inspect');
   section.querySelectorAll('[data-chapter-light]').forEach(button=>button.setAttribute('aria-pressed',String((button.dataset.chapterLight==='night')===night)));
  }
- function draw(){if(!rig)return;const pose=reduced.matches?neutralPose():accentPose(idleAt(elapsed),selected,elapsed);pose.skinTimeMs=elapsed;pose.skinMotion=!reduced.matches;rig.render(pose)}
+ function draw(){if(!rig)return;const pose=reduced.matches?neutralPose():welcomePose(idleAt(elapsed),selected,elapsed);pose.skinTimeMs=elapsed;pose.skinMotion=!reduced.matches;rig.render(pose)}
  function tick(now){frame=0;if(previous!==null)elapsed+=Math.min(50,now-previous);previous=now;draw();if(visible&&!paused&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick)}
  function resume(){motion?.setPaused(paused);cancelAnimationFrame(frame);frame=0;previous=null;draw();if(rig&&visible&&!paused&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick)}
  function world(){
@@ -52,20 +52,11 @@ for(const section of document.querySelectorAll('[data-chapter]')){
   stage.style.setProperty('--scene-bottom',colors[1]);
  }
  function taiChiPortrait(){
-  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox','0 0 1120 1120');
-  const pair=document.createElementNS(ns,'g');svg.append(pair);
-  for(const coat of ['pearl','ink']){
-   const image=document.createElementNS(ns,'image');
-   image.setAttribute('href','assets/tai-chi/'+coat+'.webp?v=tai-chi-coats-20261130');
-   image.setAttribute('x','90');image.setAttribute('width','940');image.setAttribute('height','1120');
-   pair.append(image);
-  }
-  host.replaceChildren(svg);
-  pair.lastElementChild.setAttribute('opacity',taiChiInk);
-  return {render(pose){
-   pair.setAttribute('transform','translate('+pose.x+' '+pose.y+') rotate('+pose.rotate+' 560 560)');
-  }};
+  const uid='chapter-tai-chi-'+(++serial);
+  const face=createRig(host,'assets/nivo-body.webp?v=feather-flick-20261129',uid,'Tai Chi Nivo');
+  const coat=taiChiInk?['#30363a','#10191d']:['#fffdf3','#c8d2cf'];
+  applyClassicCoat(host.querySelector('svg'),uid,coat,taiChiForeheadDot(taiChiInk?'#f8f4e8':'#334144'));
+  return face;
  }
  function select(id,announce=false){if(!group.ids.includes(id))return;selected=id;elapsed=0;if(api){rig=id==="tai-chi"?taiChiPortrait():withLightweightIdle(api.makeClassicSkin(host,{id},`chapter-nivo-${++serial}`),host,id);host.querySelector('svg').setAttribute('aria-hidden','true');stage.dataset.ready='true'}world();text();resume();if(announce)section.querySelector('.chapter-announcement').textContent=looks[id][cn()?1:0]+t('selected')}
  async function load(){if(api)return;if(loading)return loading;loading=(async()=>{try{const module=await renderer();const image=new Image();image.src=new URL('./nivo-body.webp?v=feather-flick-20261129',import.meta.url);await image.decode();api=module;failed=false;select(selected);section.querySelectorAll('button').forEach(b=>b.disabled=false)}catch{failed=true;inspect.disabled=false;text()}finally{loading=null}})();return loading}

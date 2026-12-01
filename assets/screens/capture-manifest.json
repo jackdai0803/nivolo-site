@@ -1,20 +1,20 @@
 {
-  "sourceHash": "a98a9cd966a39266e218c34758de2a87e2f0de3578054372c025fa5b89ee1383",
-  "capturedAt": "2026-12-01T02:36:41.182Z",
+  "sourceHash": "6282ecf9e6cd493caca5dfea0e10ab451be25f8391e5c24a74305da62bbbf0e7",
+  "capturedAt": "2026-12-01T05:52:26.333Z",
   "viewport": {
     "width": 393,
     "height": 852
   },
   "files": {
-    "current-home.webp": "7212dfe580fc27c7429ca6171c4284188d95a9371bf31265ddf4fa905390636a",
-    "current-new-goal.webp": "c42c1568c5aba6106e1ce89f5fcf6b5d634fc7480acf73acf1050e5d732691b6",
-    "current-log-action.webp": "fd725ad8b58f44ace86716f9ee1d4f37a1fbab8613d2b1b8f2bcfb1504ba5b0b",
-    "current-rest.webp": "9616e3274bb94864a10f11c0b0e88649ebb6dce1f8ffd621d431c7d86d453300",
-    "current-store.webp": "d98f33a6adbf602f99e4f740c73b897e2f7b52ffe132c77f2b5d08432b28ac0b",
-    "current-achievements.webp": "3f67ebdb3408a246828e8468aedd82e22a2d21e1c21afcbb931b5ef0ef4b989e",
-    "current-gem-detail.webp": "e1b34511e3c1b9a41d20e26512c75339b524133ef37d69f8ac962c654c1b3137",
-    "current-profile.webp": "dc099374a1803124bbf7eae8643dcd4a34bd0e079ff1af7e86ecb1855d0ee874",
-    "current-action-card.webp": "e70d8a3babc484c51796c20d1725e29b7798004f60b14f5c5872a776c4004b05",
+    "current-home.webp": "fc24cc7ff8ea1448d40f7a9cd03ca7602d68dec916e12d703cc4bf37af8ccea7",
+    "current-new-goal.webp": "f01b5c8c9be22c78e3c293b8a946a3212db686b2757d0737b35018b25eacf917",
+    "current-log-action.webp": "f1ca8818db1f06cfe5b36290056d85cc4e034271e954d215f46a28909278aab2",
+    "current-rest.webp": "89e1c66e506669f95096d001c801f044ef6c76d2266867f6f84a0eba2d95438c",
+    "current-store.webp": "418cb13802f5c550b19810198b115c2291ed95d4ca8a647de02e4e056a3b43a5",
+    "current-achievements.webp": "5442af7d9861df31c6cbc05218390323a5ab2b01eae35e97ca2dac55912004c2",
+    "current-gem-detail.webp": "e6c29c016a02dbb356916da6963bae6947eb7b88465b6522458579fab38f13a6",
+    "current-profile.webp": "9b3f321e8f5f72c5d702edbd4f6bf2158b6f4fe6b0f2aaf647e3f54f47891eb8",
+    "current-action-card.webp": "591d74553571d2b183d8a0d6840eba0006e6f6a248e18e14aa5c18609221c33f",
     "current-gem-art.webp": "9f50c1fe6f8fac0a1aaf76709bc823e0d8b652bf5b4da5a424c83767fc8d29b2",
     "current-gem-variants.webp": "993d5518aae8f7c9e6ca7c1108c22b474c4b3a4faf67cfe17c78a97ac67a4f08"
   },

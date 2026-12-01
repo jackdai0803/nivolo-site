@@ -1,5 +1,5 @@
 import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
-import { accentPose } from './edition-motion.js?v=1';
+import { welcomePose } from './edition-motion.js?v=home-welcomes-20261130';
 import { myths, powers, worlds, zh, price } from './mythic-catalog.js?v=painted-homes-20261130';
 const section = document.querySelector('#mythic-edition');
 if (section) {
@@ -41,7 +41,7 @@ if (section) {
   function draw() {
     if (!rig) return;
     const power = reduced.matches ? api.POWER_MS * .48 : powerStart === null ? null : elapsed - powerStart;
-    const pose = reduced.matches ? api.neutralPose() : accentPose(api.idleAt(elapsed), selected.id, elapsed);
+    const pose = reduced.matches ? api.neutralPose() : welcomePose(api.idleAt(elapsed), selected.id, elapsed);
     rig.render(pose, elapsed, !reduced.matches, power !== null && power <= api.POWER_MS ? power : null);
   }
   function tick(now) {

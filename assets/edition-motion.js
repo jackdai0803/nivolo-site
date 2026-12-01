@@ -1,3 +1,4 @@
+import { homeWelcomeAt, HOME_WELCOME_MS } from './home-welcome.js?v=home-welcomes-20261130';
 // Accent the existing rig pose. Each gesture starts and ends at rest so the
 // accessory animation, blinks and gallery pause all keep their original clock.
 const gestureGroups = {
@@ -34,4 +35,11 @@ export function accentPose(pose, id, elapsed) {
     result.left += 6 * beat;
   }
   return result;
+}
+
+// Collection Home previews share the app's entrance, then resume their ambient motion.
+export function welcomePose(idle, id, elapsed) {
+  const base = accentPose(idle, id, elapsed);
+  if (elapsed >= HOME_WELCOME_MS) return base;
+  return { ...homeWelcomeAt(id, elapsed, base), skinReacting: true };
 }
