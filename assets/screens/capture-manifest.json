@@ -1,20 +1,20 @@
 {
-  "sourceHash": "cacb0eabae1449c2010e359b89e8a4ea46e4a8d0d58b6bc42da89516a6c66cfa",
-  "capturedAt": "2026-12-01T00:33:31.476Z",
+  "sourceHash": "541eeb51c2c21226bfc9b665441b537d48b2d32cf3505712dffe49d7d5386cc7",
+  "capturedAt": "2026-12-01T01:31:22.389Z",
   "viewport": {
     "width": 393,
     "height": 852
   },
   "files": {
-    "current-home.webp": "7212dfe580fc27c7429ca6171c4284188d95a9371bf31265ddf4fa905390636a",
-    "current-new-goal.webp": "b97a250b874c152f9400cc345ea7b5029284f0c1d14865b89acaafe5d5d8fc9e",
+    "current-home.webp": "b43c5416e0fe6a2121508340dfd64a0daae578d77780f04e4261ba23db96c745",
+    "current-new-goal.webp": "edd1d6646d3035632bab35c1aa87a0c20be3fb8c3a5c9210256daacc92c0baea",
     "current-log-action.webp": "280d03a30700a68a41161a56a895d726a30256a207598c813e396c097f152d81",
     "current-rest.webp": "9616e3274bb94864a10f11c0b0e88649ebb6dce1f8ffd621d431c7d86d453300",
-    "current-store.webp": "acee913fad2eb275e7742896e7ffbba426e8bb93b3b556f564dfffa15873a12a",
-    "current-achievements.webp": "950b10e991b377f5f1695bdc41d227112e0d0753417d38988bd0f62758462e69",
-    "current-gem-detail.webp": "6a8fa55d4dafd43c350d0016ce9d94b27f8e86b1ead0886dd42f2e6a2f00b287",
-    "current-profile.webp": "74ad96083f927d5dab3d1002fd5765a0ab5c05e1d033795aab887a04aaab99c6",
-    "current-action-card.webp": "e70d8a3babc484c51796c20d1725e29b7798004f60b14f5c5872a776c4004b05",
+    "current-store.webp": "76fcb6d3fae036a194876ffff0dd73e59ae7737c7355bcc4ba241b973f98d171",
+    "current-achievements.webp": "4aa286bfb5a8fe4e51ba670c50b3f4e06187098ac53af7806bb213191699799f",
+    "current-gem-detail.webp": "a83824ee33cb91d63095b439448f3b8851267a042a310608a27ca1e8e577e27d",
+    "current-profile.webp": "c52cc78f219b7a7fe136666674cf6bcd9ae8c4a93ebd0c6b8c3ab9a0aae0a84b",
+    "current-action-card.webp": "591d74553571d2b183d8a0d6840eba0006e6f6a248e18e14aa5c18609221c33f",
     "current-gem-art.webp": "9f50c1fe6f8fac0a1aaf76709bc823e0d8b652bf5b4da5a424c83767fc8d29b2",
     "current-gem-variants.webp": "993d5518aae8f7c9e6ca7c1108c22b474c4b3a4faf67cfe17c78a97ac67a4f08"
   },
