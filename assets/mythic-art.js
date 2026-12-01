@@ -127,8 +127,8 @@ var worlds = {
 		]
 	},
 	medusa: {
-		name: "The jade garden",
-		note: "Ivy winds through weathered pillars, jade stones, and a mossy garden.",
+		name: "The marble terrace",
+		note: "A bronze shield rests against a marble column above the Aegean Sea.",
 		day: [
 			"#e7eddd",
 			"#afc6ac",
