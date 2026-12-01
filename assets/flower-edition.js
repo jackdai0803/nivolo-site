@@ -1,4 +1,4 @@
-import { mountPaintedMotion } from './painted-motion.js?v=emberkeeper-20261129';
+import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
 import { accentPose } from './edition-motion.js?v=1';
 const section=document.querySelector('#flower-edition');
 if(section){
@@ -59,7 +59,7 @@ if(section){
   stage.setAttribute('data-painted-home','');
   stage.dataset.night=String(night);
   const painting=new Image();painting.alt='';
-  painting.src=`assets/${night?'painted-midnight-homes':'painted-homes'}/${selected}.webp`;
+  painting.src=`assets/${night?'painted-midnight-homes':'painted-homes'}/${selected}.webp?v=painted-homes-20261130`;
   motion?.destroy();
   scenery.replaceChildren(painting);
   painting.style.objectPosition='center 14%';

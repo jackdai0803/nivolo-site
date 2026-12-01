@@ -1,5 +1,5 @@
 import {taiChiHomeMotion} from './tai-chi/motion.js';
-import { mountPaintedMotion } from './painted-motion.js?v=emberkeeper-20261129';
+import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
 import { accentPose } from './edition-motion.js?v=1';
 import {collections} from './nivo-collections.js?v=20261111-mythic';
 import {chapters,looks,destinations} from './collection-chapters-data.js?v=emberkeeper-20261129';
@@ -43,7 +43,7 @@ for(const section of document.querySelectorAll('[data-chapter]')){
   const world=worlds[selected];
   stage.setAttribute('data-painted-home','');
   background.hidden=false;
-  background.src=`assets/${night?'painted-midnight-homes':'painted-homes'}/${selected}.webp${selected==="melting"?"?v=emberkeeper-20261129":""}`;
+  background.src=`assets/${night?'painted-midnight-homes':'painted-homes'}/${selected}.webp?v=painted-homes-20261130`;
   motion?.destroy();
   background.style.objectPosition='center 14%';
   motion=mountPaintedMotion(stage,selected,{night,before:host,paused,artwork:background.src,cropY:'14%'});

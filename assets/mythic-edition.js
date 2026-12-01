@@ -1,4 +1,4 @@
-import { mountPaintedMotion } from './painted-motion.js?v=emberkeeper-20261129';
+import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
 import { accentPose } from './edition-motion.js?v=1';
 import { myths, powers, worlds, zh, price } from './mythic-catalog.js?v=20261118-sun-owl';
 const section = document.querySelector('#mythic-edition');
@@ -61,7 +61,7 @@ if (section) {
     stage.dataset.night = String(night);
     const painting = new Image();
     painting.alt = '';
-    painting.src = `assets/${night ? 'painted-midnight-homes' : 'painted-homes'}/${selected.id}.webp`;
+    painting.src = `assets/${night ? 'painted-midnight-homes' : 'painted-homes'}/${selected.id}.webp?v=painted-homes-20261130`;
     motion?.destroy();
     scenery.replaceChildren(painting);
     painting.style.objectPosition = 'center 14%';

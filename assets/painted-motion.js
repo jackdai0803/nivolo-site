@@ -41,8 +41,9 @@ const scenes = {
     night: { lights: [[144, 83, 8], [96, 100, 2]], motes: [98, 100], moth: [141, 79] },
   },
   love: {
-    day: { petals: [19, 39, '#e58b90'], butterfly: [41, 109], motes: [131, 92] },
-    night: { lights: [[30, 59, 7], [171, 102, 3]], petals: [16, 43, '#dd8d9d'], fireflies: [132, 117] },
+    petals: [82, 83, '#ed8f88'], steam: [114, 105],
+    day: { butterfly: [57, 105] },
+    night: { lights: [[168, 67, 2.2], [101, 78, 3]] },
   },
   sick: {
     steam: [52, 108],
@@ -50,8 +51,9 @@ const scenes = {
     night: { lights: [[160, 97, 8]], moth: [149, 83] },
   },
   party: {
-    day: { petals: [29, 45, '#eea486'], butterfly: [121, 107], motes: [54, 85] },
-    night: { lights: [[164, 103, 3]], fireflies: [112, 111], petals: [27, 48, '#f3ba97'] },
+    confetti: [124, 44], lights: [[33, 97, 1.8], [39, 43, 3.6]],
+    day: { motes: [71, 81] },
+    night: { fireflies: [67, 110] },
   },
   starstruck: {
     stars: [51, 26],
@@ -77,9 +79,9 @@ const scenes = {
     night: { lights: [[108, 101, 2.5], [138, 91, 3]], moth: [136, 83], stars: [85, 47] },
   },
   jade: {
-    waves: [67, 158, 98],
-    day: { butterfly: [116, 117], mist: [29, 104, 48] },
-    night: { lights: [[105, 97, 3], [138, 92, 4], [63, 132, 2]], fireflies: [43, 128] },
+    waves: [67, 129, 95], mist: [53, 98, 62],
+    day: { motes: [145, 70] },
+    night: { stars: [91, 22] },
   },
   kintsugi: {
     day: { motes: [66, 87], beam: [38, 45, 31, 78], petals: [133, 78, '#f1d3ad'] },
@@ -125,8 +127,8 @@ const scenes = {
     night: { lights: [[42, 106, 5], [118, 124, 4]], embers: [42, 104], stars: [106, 44] },
   },
   medusa: {
-    day: { motes: [73, 104], butterfly: [56, 117], mist: [119, 125, 41] },
-    night: { lights: [[158, 123, 4], [47, 125, 3]], fireflies: [61, 109], mist: [91, 134, 48] },
+    day: { lights: [[145, 83, 2.5]], motes: [115, 66], petals: [139, 14, '#e8909b'] },
+    night: { lights: [[143, 82, 2.3, true]], waves: [31, 76, 36], stars: [73, 24] },
   },
   hades: {
     waves: [91, 153, 112], mist: [61, 129, 55],
@@ -138,42 +140,45 @@ const scenes = {
     night: { lights: [[29, 57, 7], [119, 99, 3]], snow: [101, 73], petals: [48, 58, '#dc91a8'] },
   },
   jasmine: {
-    day: { petals: [28, 41, '#fff0bd'], butterfly: [125, 78], beam: [76, 53, -19, 60] },
-    night: { lights: [[144, 21, 4], [87, 96, 3]], moth: [86, 87], petals: [26, 39, '#eee5cb'] },
+    steam: [148, 102], petals: [82, 83, '#faecd1'],
+    day: { beam: [93, 32, -30, 68] },
+    night: { lights: [[147, 83, 5]] },
   },
   camellia: {
     day: { petals: [150, 54, '#db7271'], butterfly: [126, 98], motes: [47, 93] },
     night: { lights: [[18, 73, 4]], moth: [22, 64], petals: [148, 50, '#dc8388'] },
   },
   magnolia: {
-    day: { petals: [29, 43, '#f8dfdf'], birds: [64, 70, 147, 49], butterfly: [38, 115] },
-    night: { lights: [[28, 136, 4]], petals: [30, 47, '#ecdce9'], fireflies: [117, 117] },
+    petals: [37, 40, '#eee4e3'], rain: [79, 145],
+    day: { mist: [68, 127, 49] },
+    night: { lights: [[161, 90, 2.6]] },
   },
   orchid: {
-    waves: [76, 154, 84],
-    day: { butterfly: [125, 92], mist: [36, 129, 48] },
-    night: { lights: [[141, 45, 6]], mist: [44, 128, 46] },
+    drizzle: [33, 52], rain: [72, 123], mist: [60, 105, 51],
   },
   osmanthus: {
-    day: { petals: [42, 37, '#eec166'], butterfly: [49, 99], birds: [72, 65, 135, 53] },
-    night: { lights: [[126, 114, 3]], fireflies: [81, 116], petals: [36, 43, '#efbe69'] },
+    petals: [32, 40, '#efc264'],
+    day: { motes: [43, 57], birds: [54, 74, 97, 55] },
+    night: { lights: [[156, 83, 3.8]], fireflies: [114, 98] },
   },
   crabapple: {
     day: { petals: [47, 40, '#ebaaa0'], butterfly: [50, 111], birds: [62, 68, 140, 52] },
     night: { lights: [[29, 74, 5], [79, 31, 3]], petals: [42, 43, '#e8acaf'], moth: [30, 71] },
   },
   peony: {
-    day: { petals: [22, 90, '#e99199'], butterfly: [55, 109], motes: [122, 107] },
-    night: { lights: [[34, 43, 6], [63, 62, 3]], petals: [18, 89, '#d79aa8'], fireflies: [124, 112] },
+    petals: [17, 122, '#edb1b8'],
+    day: { butterfly: [54, 103], motes: [42, 83] },
+    night: { lights: [[137, 81, 4]], fireflies: [62, 102] },
   },
   'white-lotus': {
-    waves: [76, 150, 103],
-    day: { mist: [26, 124, 48], butterfly: [129, 117] },
-    night: { lights: [[130, 153, 6], [35, 134, 3]], fireflies: [124, 111] },
+    waves: [76, 123, 110], mist: [49, 97, 69],
+    day: { motes: [139, 72] },
+    night: { fireflies: [133, 106] },
   },
   'tree-peony': {
-    day: { petals: [146, 58, '#de9385'], butterfly: [126, 101], motes: [41, 108] },
-    night: { lights: [[141, 84, 6]], petals: [147, 60, '#e3aa96'], moth: [137, 79] },
+    petals: [32, 54, '#da6294'],
+    day: { motes: [62, 81], butterfly: [86, 104] },
+    night: { stars: [97, 22], fireflies: [74, 112] },
   },
   'spider-lily': {
     waves: [81, 152, 97], mist: [39, 127, 60],
@@ -403,6 +408,7 @@ export function mountPaintedMotion(host, look, { night = false, before = null, p
   // Small airborne details start at the flower, fire, or pocket of water
   // that produces them. Their travel is in the painting's own coordinates.
   const air = [
+    ['confetti', scene.confetti, 5, 15, 22, 5200],
     ['petals', scene.petals, 4, 26, 20, 6200],
     ['snow', scene.snow, 8, -16, 27, 5400],
     ['embers', scene.embers, 4, 4, -14, 3300],
@@ -418,7 +424,9 @@ export function mountPaintedMotion(host, look, { night = false, before = null, p
       // A small increase in silhouette keeps the finest marks legible at phone size.
       const size = (.75 + i % 3 * .18) * (kind === 'embers' ? 1 : 1.12);
       const parent = placed(x + (i - (count-1)/2) * spread, y + i%3*2, size);
-      const mark = kind === 'petals'
+      const mark = kind === 'confetti'
+        ? element(parent, 'rect', { x: -1, y: -.6, width: 2, height: 1.2, rx: .2, fill: ['#efb5ee', '#ffdc82', '#ef9389'][i % 3] })
+        : kind === 'petals'
         ? element(parent, 'path', { d:'M-1.6 -.7Q-.5 -1.5 .2 -.65Q1.5 -1.25 1.35 -.22Q1.1 1.15 -.5 1Q-1.5 .6 -1.6 -.7Z', fill:tint })
         : element(parent, 'circle', { r: kind === 'bubbles' ? 1.15 : .66, fill: kind === 'bubbles' ? '#c1ffff22' : kind === 'embers' ? '#ffac58' : kind === 'fireflies' ? '#ffe78a' : '#fff9de',
           stroke: kind === 'bubbles' ? '#b4efff' : 'none', 'stroke-width': .36 });
