@@ -2102,7 +2102,7 @@ function mountMeltingSkin(svg, uid) {
 	body.append(scarf);
 	const lantern = art.querySelector("[data-lantern]");
 	const holder = lantern.parentNode;
-	holder.setAttribute("transform", "translate(1031 852) scale(2.05) translate(-202 -118)");
+	holder.setAttribute("transform", "translate(1054 847) scale(2.05) translate(-202 -118)");
 	flipper.prepend(holder);
 	const glow = lantern.querySelector("[data-glow]");
 	return (time, active, peek = false) => {

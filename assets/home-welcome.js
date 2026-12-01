@@ -142,17 +142,37 @@ const actionPoses = {
   champion: [[480,{x:7,rotate:7,left:28}], [940,{y:12,x:-17,rotate:-4,left:61}], [1500,{x:-24,y:15,rotate:-8,left:57}], [1750,{rotate:4,left:42}], [2400,{y:-20,sx:.015,left:20,blink:.55}]],
 };
 
+const flowerLooks = new Set(['plum-blossom', 'jasmine', 'camellia', 'magnolia', 'orchid',
+  'osmanthus', 'crabapple', 'peony', 'white-lotus', 'tree-peony', 'spider-lily']);
+const flowerReveal = [
+  [320, {x: -16, rotate: 4, right: 14}],
+  [690, {x: -22, y: 8, rotate: 3, right: -16}],
+  [1140, {y: -21, rotate: -4, right: -40}],
+  [1640, {y: -15, rotate: -3, right: -34}],
+  [2020, {x: -11, rotate: 4, right: 9, blink: .48}],
+];
+const flowerRevealMs = 2300;
+
 const mythicActions = new Set(['anubis','horus','athena','poseidon','artemis','apollo','zeus','medusa','hades']);
 export function homeWelcomeAt(look, ms, idle) {
+  if (look === 'tai-chi') {
+    const pose = previousWelcomeAt(look, ms, idle);
+    return { ...pose, rotate: 0, taiChiTime: ms };
+  }
   if (look === 'gold' || ms <= FIRST_HELLO_MS) return previousWelcomeAt(look, ms, idle);
   const frames = actionPoses[look] || activities[look];
   if (!frames || ms < ACTIVITY_START) return idle;
   const myth = mythicActions.has(look);
   const duration = myth ? 4600 : Math.max(3450, frames.at(-1)[0] + 620);
-  const time = (ms - ACTIVITY_START) % (duration + 13000);
-  const pose = blendStops(frames, time, duration, idle);
+  const reveal = flowerLooks.has(look) ? flowerRevealMs : 0;
+  const time = (ms - ACTIVITY_START) % (duration + reveal + 13000);
+  if (time < reveal) {
+    return { ...blendStops(flowerReveal, time, flowerRevealMs, idle), flowerRevealTime: time };
+  }
+  const actionTime = time - reveal;
+  const pose = blendStops(frames, actionTime, duration, idle);
   if (pose === idle) return idle;
-  if (myth) pose.homePowerTime = time;
-  else pose.homeActionTime = time;
+  if (myth) pose.homePowerTime = actionTime;
+  else pose.homeActionTime = actionTime;
   return pose;
 }

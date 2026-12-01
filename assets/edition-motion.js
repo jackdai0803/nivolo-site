@@ -1,4 +1,4 @@
-import { homeWelcomeAt } from './home-welcome.js?v=signature-actions-20261201';
+import { homeWelcomeAt } from './home-welcome.js?v=home-character-motion-20261201';
 // Accent the existing rig pose. Each gesture starts and ends at rest so the
 // accessory animation, blinks and gallery pause all keep their original clock.
 const gestureGroups = {

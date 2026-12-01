@@ -1,5 +1,5 @@
 import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
-import { welcomePose } from './edition-motion.js?v=signature-actions-20261201';
+import { welcomePose } from './edition-motion.js?v=home-character-motion-20261201';
 import { myths, powers, worlds, zh, price } from './mythic-catalog.js?v=painted-homes-20261130';
 const section = document.querySelector('#mythic-edition');
 if (section) {

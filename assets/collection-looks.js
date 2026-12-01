@@ -1,8 +1,8 @@
-import { withHomeAction } from './home-action-art.js?v=signature-actions-20261201';
+import { withHomeAction } from './home-action-art.js?v=home-character-motion-20261201';
 import { withPearlToss } from './pearl-toss.js?v=home-shell-toss-20261201';
-import {taiChiInk,taiChiForeheadDot} from './tai-chi/motion.js?v=tai-chi-home-idle-20261130';
+import {withTaiChiCoat} from './tai-chi/motion.js?v=home-character-motion-20261201';
 import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
-import { welcomePose } from './edition-motion.js?v=signature-actions-20261201';
+import { welcomePose } from './edition-motion.js?v=home-character-motion-20261201';
 import {collections} from './nivo-collections.js?v=20261111-mythic';
 import {chapters,looks,destinations} from './collection-chapters-data.js?v=emberkeeper-20261129';
 import {unlocks,worlds} from './collection-unlocks.js?v=emberkeeper-20261129';
@@ -17,7 +17,7 @@ const t=(key,n)=>copy[cn()?'zh':'en'][key]?.replace('{n}',n) || key;
 const icon=id=>id==='glitch'?'assets/icons/glitch.png?v=glitch-face-20261130':id==='tai-chi'?'assets/icons/tai-chi.png?v=ink-ribbon-20261130':id==='melting'?'assets/icons/melting.png?v=emberkeeper-scarf-20261201':id==='gold'?'assets/icons/gold.png?v=20261120-icon-contrast':['rainy','sleepy','sick'].includes(id)?`assets/icons/${id}.png?v=20261113-smooth-beak`:id==='love'?'assets/icons/love.png?v=20261113-clean-beak':`assets/icons/${id}.png?v=${["jade","porcelain","champion","relieved"].includes(id)?'20261113-retina':'20261110-classic-eyes'}`;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let rendererPromise;
-function renderer(){return rendererPromise ||= import('./nivo-skins.js?v=emberkeeper-scarf-20261201').catch(error=>{rendererPromise=null;throw error})}
+function renderer(){return rendererPromise ||= import('./nivo-skins.js?v=home-character-motion-20261201').catch(error=>{rendererPromise=null;throw error})}
 const controllers=new Map();let serial=0;
 for(const section of document.querySelectorAll('[data-chapter]')){
  const group=collections.find(c=>c.id===section.dataset.chapter),data=chapters[group.id];
@@ -56,9 +56,7 @@ for(const section of document.querySelectorAll('[data-chapter]')){
  function taiChiPortrait(){
   const uid='chapter-tai-chi-'+(++serial);
   const face=createRig(host,'assets/nivo-body.webp?v=feather-flick-20261129',uid,'Tai Chi Nivo');
-  const coat=taiChiInk?['#30363a','#10191d']:['#fffdf3','#c8d2cf'];
-  applyClassicCoat(host.querySelector('svg'),uid,coat,taiChiForeheadDot(taiChiInk?'#f8f4e8':'#334144'));
-  return face;
+  return withTaiChiCoat(face,host.querySelector('svg'),uid,applyClassicCoat);
  }
  function select(id,announce=false){if(!group.ids.includes(id))return;selected=id;elapsed=0;if(api){rig=id==="tai-chi"?taiChiPortrait():withLightweightIdle(api.makeClassicSkin(host,{id},`chapter-nivo-${++serial}`),host,id);if(id==='gold')rig=withPearlToss(rig,host);else rig=withHomeAction(rig,host,id);host.querySelector('svg').setAttribute('aria-hidden','true');stage.dataset.ready='true'}world();text();resume();if(announce)section.querySelector('.chapter-announcement').textContent=looks[id][cn()?1:0]+t('selected')}
  async function load(){if(api)return;if(loading)return loading;loading=(async()=>{try{const module=await renderer();const image=new Image();image.src=new URL('./nivo-body.webp?v=feather-flick-20261129',import.meta.url);await image.decode();api=module;failed=false;select(selected);section.querySelectorAll('button').forEach(b=>b.disabled=false)}catch{failed=true;inspect.disabled=false;text()}finally{loading=null}})();return loading}
