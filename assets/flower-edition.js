@@ -1,5 +1,5 @@
 import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
-import { welcomePose } from './edition-motion.js?v=home-welcomes-20261130';
+import { welcomePose } from './edition-motion.js?v=home-shell-toss-20261201';
 const section=document.querySelector('#flower-edition');
 if(section){
  const lang=()=>document.documentElement.lang.startsWith('zh')?'zh':'en';
