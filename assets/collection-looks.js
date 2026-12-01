@@ -1,4 +1,4 @@
-import {taiChiHomeMotion} from './tai-chi/motion.js';
+import {taiChiHomeMotion} from './tai-chi/motion.js?v=tai-chi-coats-20261130';
 import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
 import { accentPose } from './edition-motion.js?v=1';
 import {collections} from './nivo-collections.js?v=20261111-mythic';
@@ -57,7 +57,7 @@ for(const section of document.querySelectorAll('[data-chapter]')){
   const pair=document.createElementNS(ns,'g');svg.append(pair);
   for(const coat of ['pearl','ink']){
    const image=document.createElementNS(ns,'image');
-   image.setAttribute('href','assets/tai-chi/'+coat+'.webp');
+   image.setAttribute('href','assets/tai-chi/'+coat+'.webp?v=tai-chi-coats-20261130');
    image.setAttribute('x','90');image.setAttribute('width','940');image.setAttribute('height','1120');
    pair.append(image);
   }
