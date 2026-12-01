@@ -1,7 +1,8 @@
+import { withHomeAction } from './home-action-art.js?v=signature-actions-20261201';
 import { withPearlToss } from './pearl-toss.js?v=home-shell-toss-20261201';
 import {taiChiInk,taiChiForeheadDot} from './tai-chi/motion.js?v=tai-chi-home-idle-20261130';
 import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
-import { welcomePose } from './edition-motion.js?v=home-shell-toss-20261201';
+import { welcomePose } from './edition-motion.js?v=signature-actions-20261201';
 import {collections} from './nivo-collections.js?v=20261111-mythic';
 import {chapters,looks,destinations} from './collection-chapters-data.js?v=emberkeeper-20261129';
 import {unlocks,worlds} from './collection-unlocks.js?v=emberkeeper-20261129';
@@ -59,7 +60,7 @@ for(const section of document.querySelectorAll('[data-chapter]')){
   applyClassicCoat(host.querySelector('svg'),uid,coat,taiChiForeheadDot(taiChiInk?'#f8f4e8':'#334144'));
   return face;
  }
- function select(id,announce=false){if(!group.ids.includes(id))return;selected=id;elapsed=0;if(api){rig=id==="tai-chi"?taiChiPortrait():withLightweightIdle(api.makeClassicSkin(host,{id},`chapter-nivo-${++serial}`),host,id);if(id==='gold')rig=withPearlToss(rig,host);host.querySelector('svg').setAttribute('aria-hidden','true');stage.dataset.ready='true'}world();text();resume();if(announce)section.querySelector('.chapter-announcement').textContent=looks[id][cn()?1:0]+t('selected')}
+ function select(id,announce=false){if(!group.ids.includes(id))return;selected=id;elapsed=0;if(api){rig=id==="tai-chi"?taiChiPortrait():withLightweightIdle(api.makeClassicSkin(host,{id},`chapter-nivo-${++serial}`),host,id);if(id==='gold')rig=withPearlToss(rig,host);else rig=withHomeAction(rig,host,id);host.querySelector('svg').setAttribute('aria-hidden','true');stage.dataset.ready='true'}world();text();resume();if(announce)section.querySelector('.chapter-announcement').textContent=looks[id][cn()?1:0]+t('selected')}
  async function load(){if(api)return;if(loading)return loading;loading=(async()=>{try{const module=await renderer();const image=new Image();image.src=new URL('./nivo-body.webp?v=feather-flick-20261129',import.meta.url);await image.decode();api=module;failed=false;select(selected);section.querySelectorAll('button').forEach(b=>b.disabled=false)}catch{failed=true;inspect.disabled=false;text()}finally{loading=null}})();return loading}
  buttons.forEach(button=>button.addEventListener('click',()=>select(button.dataset.chapterChoice,true)));
  pause.addEventListener('click',()=>{paused=!paused;text();resume()});

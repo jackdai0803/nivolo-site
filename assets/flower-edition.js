@@ -1,5 +1,6 @@
+import { withHomeAction } from './home-action-art.js?v=signature-actions-20261201';
 import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
-import { welcomePose } from './edition-motion.js?v=home-shell-toss-20261201';
+import { welcomePose } from './edition-motion.js?v=signature-actions-20261201';
 const section=document.querySelector('#flower-edition');
 if(section){
  const lang=()=>document.documentElement.lang.startsWith('zh')?'zh':'en';
@@ -64,7 +65,7 @@ if(section){
   scenery.replaceChildren(painting);
   painting.style.objectPosition='center 14%';
   motion=mountPaintedMotion(scenery,selected,{night,paused,artwork:painting.src,cropY:'14%'});
-  nivo.replaceChildren();rig=api.makeFlower(nivo,f,'website-flower-nivo');
+  nivo.replaceChildren();rig=withHomeAction(api.makeFlower(nivo,f,'website-flower-nivo'),nivo,selected);
   section.querySelector('.flower-matching img').src=`assets/flowers/${selected}-icon.webp?v=20261120-icon-contrast`;
   for(const b of themes)b.setAttribute('aria-pressed',String((b.dataset.flowerTheme==='midnight')===night));
   text();stage.dataset.ready='';resume();

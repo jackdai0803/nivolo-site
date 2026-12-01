@@ -1,5 +1,5 @@
 import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
-import { welcomePose } from './edition-motion.js?v=home-shell-toss-20261201';
+import { welcomePose } from './edition-motion.js?v=signature-actions-20261201';
 import { myths, powers, worlds, zh, price } from './mythic-catalog.js?v=painted-homes-20261130';
 const section = document.querySelector('#mythic-edition');
 if (section) {
@@ -42,7 +42,7 @@ if (section) {
     if (!rig) return;
     const power = reduced.matches ? api.POWER_MS * .48 : powerStart === null ? null : elapsed - powerStart;
     const pose = reduced.matches ? api.neutralPose() : welcomePose(api.idleAt(elapsed), selected.id, elapsed);
-    rig.render(pose, elapsed, !reduced.matches, power !== null && power <= api.POWER_MS ? power : null);
+    rig.render(pose, elapsed, !reduced.matches, power !== null && power <= api.POWER_MS ? power : (pose.homePowerTime ?? null));
   }
   function tick(now) {
     frame = 0;
@@ -68,7 +68,7 @@ if (section) {
     motion = mountPaintedMotion(scenery, selected.id, { night, paused, artwork: painting.src, cropY: '14%' });
   }
   function select(id, announce = false) {
-    selected = myths.find(m => m.id === id); elapsed = 0; powerStart = 0; paused = false;
+    selected = myths.find(m => m.id === id); elapsed = 0; powerStart = null; paused = false;
     if (api) {
       rig = api.makeMyth(host, selected, `myth-nivo-${++serial}`);
       host.querySelector('svg').setAttribute('aria-hidden', 'true');

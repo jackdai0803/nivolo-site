@@ -117,7 +117,7 @@ const activities = {
 };
 
 const ACTIVITY_START = 1380;
-export function homeWelcomeAt(look, ms, idle) {
+export function previousWelcomeAt(look, ms, idle) {
   if (ms <= FIRST_HELLO_MS) return shortWelcomeAt(look, ms, idle);
   const frames = activities[look];
   if (!frames || ms < ACTIVITY_START) return idle;
@@ -126,5 +126,33 @@ export function homeWelcomeAt(look, ms, idle) {
   const time = (ms - ACTIVITY_START) % (duration + 13000);
   const pose = blendStops(frames, time, duration, idle);
   if (pose !== idle && look === 'gold') pose.shellTime = time;
+  return pose;
+}
+
+// Pose peaks for interactions anchored to a prop or a character power.
+const actionPoses = {
+  classic: [[470,{x:12,rotate:4}], [970,{x:-23,rotate:-5,left:50,waveReach:.35}], [1150,{left:22}], [1450,{y:-26,left:68,waveReach:.75}], [2510,{y:10,blink:.8}]],
+  deepsea: [[720,{x:13,y:-27,rotate:3}], [1360,{x:34,y:-42,rotate:8}], [1775,{x:38,y:-24,rotate:10}], [1950,{x:-19,y:20,rotate:-5,blink:.86}], [2370,{y:-14,left:23,right:-23}]],
+  snowy: [[640,{x:-21,y:18,left:20}], [860,{x:-18,y:7,left:52}], [1380,{x:16,y:-15,rotate:4}], [2280,{x:26,rotate:8,right:-29}], [2740,{blink:.63}]],
+  party: [[600,{x:9,rotate:5}], [860,{x:-20,rotate:-5,left:46}], [1080,{y:16,rotate:6,left:64}], [1340,{y:-26,rotate:-3,left:52}], [2110,{left:18,right:-30,blink:.78}]],
+  sleepy: [[660,{y:22,rotate:8,blink:1}], [1570,{y:27,rotate:11,blink:1}], [2100,{y:20,rotate:10,blink:.95}], [2290,{y:-24,rotate:-5,blink:0}], [2940,{rotate:3,left:17}]],
+  focused: [[430,{y:14,rotate:4}], [970,{x:15,y:23,rotate:4,right:-9}], [1360,{x:-5,y:20,rotate:-2,right:-14,left:31}], [1850,{x:-11,y:11,rotate:1,left:23}], [2630,{y:-16,blink:.66}]],
+  love: [[460,{y:13,sy:-.03,left:-12,right:9}], [760,{x:12,y:-15,rotate:6,left:27,right:-54}], [1140,{x:3,y:-7,rotate:3,right:-35}], [1590,{x:14,y:-10,rotate:6,left:33,right:-56}], [2370,{rotate:-4,blink:.82}]],
+  kintsugi: [[580,{y:15,x:-18,rotate:-5}], [1080,{x:-22,y:7,left:49,rotate:-4}], [1730,{x:-23,rotate:-7,left:43}], [2300,{y:-10,left:21,blink:.55}]],
+  champion: [[480,{x:7,rotate:7,left:28}], [940,{y:12,x:-17,rotate:-4,left:61}], [1500,{x:-24,y:15,rotate:-8,left:57}], [1750,{rotate:4,left:42}], [2400,{y:-20,sx:.015,left:20,blink:.55}]],
+};
+
+const mythicActions = new Set(['anubis','horus','athena','poseidon','artemis','apollo','zeus','medusa','hades']);
+export function homeWelcomeAt(look, ms, idle) {
+  if (look === 'gold' || ms <= FIRST_HELLO_MS) return previousWelcomeAt(look, ms, idle);
+  const frames = actionPoses[look] || activities[look];
+  if (!frames || ms < ACTIVITY_START) return idle;
+  const myth = mythicActions.has(look);
+  const duration = myth ? 4600 : Math.max(3450, frames.at(-1)[0] + 620);
+  const time = (ms - ACTIVITY_START) % (duration + 13000);
+  const pose = blendStops(frames, time, duration, idle);
+  if (pose === idle) return idle;
+  if (myth) pose.homePowerTime = time;
+  else pose.homeActionTime = time;
   return pose;
 }
