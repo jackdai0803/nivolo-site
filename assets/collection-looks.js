@@ -1,4 +1,4 @@
-import {taiChiHomeMotion} from './tai-chi/motion.js?v=tai-chi-coats-20261130';
+import {taiChiInk} from './tai-chi/motion.js?v=tai-chi-home-idle-20261130';
 import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
 import { accentPose } from './edition-motion.js?v=1';
 import {collections} from './nivo-collections.js?v=20261111-mythic';
@@ -62,9 +62,9 @@ for(const section of document.querySelectorAll('[data-chapter]')){
    pair.append(image);
   }
   host.replaceChildren(svg);
-  return {render(){const p=taiChiHomeMotion(reduced.matches?2050:elapsed);
-   pair.lastElementChild.setAttribute('opacity',p.ink);
-   pair.setAttribute('transform','translate(0 '+p.lift*1120+') rotate('+p.rotation+' 560 560)');
+  pair.lastElementChild.setAttribute('opacity',taiChiInk);
+  return {render(pose){
+   pair.setAttribute('transform','translate('+pose.x+' '+pose.y+') rotate('+pose.rotate+' 560 560)');
   }};
  }
  function select(id,announce=false){if(!group.ids.includes(id))return;selected=id;elapsed=0;if(api){rig=id==="tai-chi"?taiChiPortrait():withLightweightIdle(api.makeClassicSkin(host,{id},`chapter-nivo-${++serial}`),host,id);host.querySelector('svg').setAttribute('aria-hidden','true');stage.dataset.ready='true'}world();text();resume();if(announce)section.querySelector('.chapter-announcement').textContent=looks[id][cn()?1:0]+t('selected')}
