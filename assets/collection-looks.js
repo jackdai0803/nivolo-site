@@ -1,3 +1,4 @@
+import {taiChiHomeMotion} from './tai-chi/motion.js';
 import { mountPaintedMotion } from './painted-motion.js?v=emberkeeper-20261129';
 import { accentPose } from './edition-motion.js?v=1';
 import {collections} from './nivo-collections.js?v=20261111-mythic';
@@ -50,7 +51,23 @@ for(const section of document.querySelectorAll('[data-chapter]')){
   stage.style.setProperty('--scene-top',colors[0]);
   stage.style.setProperty('--scene-bottom',colors[1]);
  }
- function select(id,announce=false){if(!group.ids.includes(id))return;selected=id;elapsed=0;if(api){rig=withLightweightIdle(api.makeClassicSkin(host,{id},`chapter-nivo-${++serial}`),host,id);host.querySelector('svg').setAttribute('aria-hidden','true');stage.dataset.ready='true'}world();text();resume();if(announce)section.querySelector('.chapter-announcement').textContent=looks[id][cn()?1:0]+t('selected')}
+ function taiChiPortrait(){
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 1120 1120');
+  const pair=document.createElementNS(ns,'g');svg.append(pair);
+  for(const coat of ['pearl','ink']){
+   const image=document.createElementNS(ns,'image');
+   image.setAttribute('href','assets/tai-chi/'+coat+'.webp');
+   image.setAttribute('x','90');image.setAttribute('width','940');image.setAttribute('height','1120');
+   pair.append(image);
+  }
+  host.replaceChildren(svg);
+  return {render(){const p=taiChiHomeMotion(reduced.matches?2050:elapsed);
+   pair.lastElementChild.setAttribute('opacity',p.ink);
+   pair.setAttribute('transform','translate(0 '+p.lift*1120+') rotate('+p.rotation+' 560 560)');
+  }};
+ }
+ function select(id,announce=false){if(!group.ids.includes(id))return;selected=id;elapsed=0;if(api){rig=id==="tai-chi"?taiChiPortrait():withLightweightIdle(api.makeClassicSkin(host,{id},`chapter-nivo-${++serial}`),host,id);host.querySelector('svg').setAttribute('aria-hidden','true');stage.dataset.ready='true'}world();text();resume();if(announce)section.querySelector('.chapter-announcement').textContent=looks[id][cn()?1:0]+t('selected')}
  async function load(){if(api)return;if(loading)return loading;loading=(async()=>{try{const module=await renderer();const image=new Image();image.src=new URL('./nivo-body.webp?v=feather-flick-20261129',import.meta.url);await image.decode();api=module;failed=false;select(selected);section.querySelectorAll('button').forEach(b=>b.disabled=false)}catch{failed=true;inspect.disabled=false;text()}finally{loading=null}})();return loading}
  buttons.forEach(button=>button.addEventListener('click',()=>select(button.dataset.chapterChoice,true)));
  pause.addEventListener('click',()=>{paused=!paused;text();resume()});

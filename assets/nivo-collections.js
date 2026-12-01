@@ -17,7 +17,8 @@ export const collections = [
       "porcelain",
       "jade",
       "kintsugi",
-      "gold"
+      "gold",
+      "tai-chi"
     ]
   },
   {

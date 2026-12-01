@@ -61,6 +61,7 @@
     "early-supporter": keepsakeScene("early-supporter", "halo"),
     porcelain: keepsakeScene("porcelain", "porcelain"),
     jade: keepsakeScene("jade", "jade"),
+    "tai-chi": { wide: "assets/painted-homes/tai-chi.webp", effect: "" },
     kintsugi: keepsakeScene("kintsugi", "kintsugi"),
     deepsea: { wide: "assets/scenes/deepsea.jpg", tall: "assets/scenes/deepsea-portrait.jpg", effect: "" },
     classic: { wide: "assets/scenes/classic.webp?v=2", tall: "assets/scenes/classic-portrait.webp?v=2", effect: "aurora" },

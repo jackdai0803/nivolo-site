@@ -10,6 +10,7 @@ export const looks = {
     glitch: ['Glitch', '故障', 'You went so far the ice started skipping. Almost nobody sees this one.', '你走得太远，冰面开始跳帧。几乎没人见过这一枚。', '#eee7f8'],
     porcelain: ['Porcelain', '青花瓷', 'Cobalt blossoms and a gently swaying hairpin.', '青花绽放，发簪轻轻摇曳。', '#edf5fe'],
     jade: ['Jade', '翡翠', 'A little jade dragon with soft horns and a gently curling tail.', '柔和的龙角、轻卷的尾巴，一只温润的翡翠小龙。', '#e2efe5'],
+    'tai-chi': ['Tai Chi', '太极', 'Ink and Pearl share a pond. Their matching icon brings the two colours together around Nivo’s face.', '墨与白同栖一池；配套图标以两色相融，衬出 Nivo 的脸庞。', '#e5e4df'],
     kintsugi: ['Kintsugi', '金缮', 'Quiet golden glints. Every repair belongs to the story.', '安静闪烁的金光，每一道修补都是故事的一部分。', '#eee9df'],
     focused: ['Focused', '专注', 'Nothing exists but the next small thing. Nivo is extremely busy and would rather not be disturbed.', '世界只剩下手边这一件小事。Nivo 非常忙，暂时不想被打扰。', '#e4edfc'],
     love: ['Love', '爱心', 'Somewhere in that first week a habit stops being a chore and starts being yours. He felt it before you did.', '第一周的某个瞬间，习惯不再是任务，而变成了你自己的东西。他比你先察觉。', '#f7e3ee'],
