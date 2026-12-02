@@ -494,7 +494,7 @@
     }
     overlay.querySelector(".ipop-close").setAttribute("aria-label", t("close"));
     overlay.querySelector(".ipop-dialog").setAttribute("aria-label", deepsea ? name : t("detail"));
-    pendant = false; // Jade uses the dragon icon as a tile.
+    pendant = false; // Jade now uses its approved dragon icon as a normal tile.
     ceramic = id === "porcelain" || id === "kintsugi";
     hatchling = id === "early-supporter";
     collectible = pendant || ceramic || hatchling;

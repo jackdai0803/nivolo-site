@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nivolo · Motion study</title>
+  <link rel="icon" href="../nivo-mark.png">
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="motion.js"></script>
+</head>
+<body>
+  <main class="study">
+    <header class="study-header">
+      <h1 data-copy="title">Motion study</h1>
+      <button class="language" type="button" data-language lang="zh-Hans">中文</button>
+    </header>
+
+    <div class="stage" role="img" aria-label="Nivo greets you in an icy landscape. Nivolo helps you pick a goal, log your progress, and collect opals for finished goals.">
+      <div class="night" aria-hidden="true"></div>
+      <p class="brand" aria-hidden="true"><img src="../nivo-mark.png" alt="">Nivolo</p>
+
+      <div class="story" aria-hidden="true">
+        <div class="beat" data-beat>
+          <p class="headline" data-copy="intro">Small steps<br><em>add up.</em></p>
+        </div>
+        <div class="beat" data-beat>
+          <p class="headline" data-copy="goal">Start with<br><em>one goal.</em></p>
+          <p class="caption" data-copy="goalDetail">Like learning to play a song.</p>
+        </div>
+        <div class="beat" data-beat>
+          <p class="headline" data-copy="log">Log a little<br><em>progress.</em></p>
+          <p class="caption" data-copy="logDetail">Fifteen minutes of guitar counts.</p>
+        </div>
+        <div class="beat" data-beat>
+          <p class="headline" data-copy="opal">Finish a goal.<br><em>Find an opal.</em></p>
+          <p class="caption" data-copy="opalDetail">Keep a piece of what you achieved.</p>
+        </div>
+      </div>
+
+      <div class="visual" aria-hidden="true">
+        <div class="nivo-slot">
+          <img class="nivo" src="../nivo-body.webp" alt="">
+        </div>
+        <div class="phone-slot">
+          <div class="phone">
+            <div class="screen">
+              <img src="../screens/current-home.webp" alt="">
+              <img class="log-screen" src="../screens/current-log-action.webp" alt="">
+              <i class="tap"></i>
+            </div>
+          </div>
+        </div>
+        <div class="opal-slot">
+          <div class="opal-halo"></div>
+          <img class="opal" src="../screens/current-gem-art.webp" alt="">
+          <i class="spark spark-high"></i>
+          <i class="spark spark-low"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="transport">
+      <button class="play" type="button" data-play disabled><span aria-hidden="true" class="play-icon"></span><span data-copy="play">Play</span></button>
+      <input type="range" min="0" max="9" step="0.01" value="0" aria-label="Playback position" data-seek disabled>
+      <time class="time" data-time>0:00 / 0:09</time>
+    </div>
+  </main>
+</body>
+</html>

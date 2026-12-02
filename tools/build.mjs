@@ -29,7 +29,9 @@ const PUBLISH = [
 const LEAVE = new Set(["assets/vendor/matter.min.js"]);
 
 const arg = process.argv[2];
-const dist = path.join(root, "dist");
+// Deployments can build in their own directory while the local preview keeps dist/.
+const dist = path.resolve(process.env.NIVOLO_BUILD_DIR || path.join(root, "dist"));
+if (dist === root) throw new Error("Build output must not replace the source directory.");
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist);
 
