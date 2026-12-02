@@ -51,11 +51,11 @@
 /* Match the landscape crops and mascot lighting to painted Home. */
 [data-painted-home] :is(.myth-scenery,.flower-scenery)>img{width:100%;height:100%;display:block;object-fit:cover}
 .chapter-stage[data-painted-home]::after{display:none}
-[data-painted-home] :is(.chapter-nivo,.myth-nivo,.flower-nivo)::before{
+[data-painted-home]:not([data-look="blaze"]) :is(.chapter-nivo,.myth-nivo,.flower-nivo)::before{
   content:"";position:absolute;inset:5% -5% 0;pointer-events:none;
   background:radial-gradient(ellipse at 50% 57%,rgba(255,249,225,.48) 5%,rgba(255,249,225,.29) 43%,transparent 72%);
 }
-[data-painted-home][data-night=true] :is(.chapter-nivo,.myth-nivo,.flower-nivo)::before{
+[data-painted-home][data-night=true]:not([data-look="blaze"]) :is(.chapter-nivo,.myth-nivo,.flower-nivo)::before{
   background:radial-gradient(ellipse at 50% 57%,rgba(183,214,255,.27) 5%,rgba(183,214,255,.13) 43%,transparent 72%);
 }
 [data-painted-home][data-night=true] :is(.chapter-world,.myth-scenery>img,.flower-scenery>img){object-position:center 25%}
@@ -65,5 +65,7 @@
 }
 [data-painted-home] :is(.chapter-nivo,.myth-nivo,.flower-nivo)>:is(svg,span){
   position:relative;
+}
+[data-painted-home]:not([data-look="blaze"]) :is(.chapter-nivo,.myth-nivo,.flower-nivo)>:is(svg,span){
   filter:drop-shadow(0 -.8px .65px rgba(255,254,240,.7)) drop-shadow(0 1px 1px rgba(28,42,53,.58)) drop-shadow(0 4px 3px rgba(24,43,52,.26));
 }
