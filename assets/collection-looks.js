@@ -1,12 +1,12 @@
 import { withHomeAction } from './home-action-art.js?v=home-character-motion-20261201';
 import { withPearlToss } from './pearl-toss.js?v=home-shell-toss-20261201';
-import {switchTaiChiCoat,withTaiChiCoat} from './tai-chi/motion.js?v=tai-chi-tap-20261201';
+import {switchTaiChiCoat,taiChiBlinkTime,withTaiChiCoat} from './tai-chi/motion.js?v=tai-chi-blink-20261201';
 import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
 import { welcomePose } from './edition-motion.js?v=home-character-motion-20261201';
 import {collections} from './nivo-collections.js?v=20261111-mythic';
 import {chapters,looks,destinations} from './collection-chapters-data.js?v=emberkeeper-20261129';
 import {unlocks,worlds} from './collection-unlocks.js?v=emberkeeper-20261129';
-import {createRig,applyClassicCoat,idleAt,neutralPose} from './nivo-rig.js?v=feather-flick-20261129';
+import {createRig,applyClassicCoat,blinkAt,idleAt,neutralPose} from './nivo-rig.js?v=feather-flick-20261129';
 import {withLightweightIdle} from './nivo-idle.js?v=feather-flick-20261129';
 const cn=()=>document.documentElement.lang.startsWith('zh');
 const copy={
@@ -50,7 +50,14 @@ for(const section of document.querySelectorAll('[data-chapter]')){
   inspect.textContent=t(failed?'retry':'inspect');
   section.querySelectorAll('[data-chapter-light]').forEach(button=>button.setAttribute('aria-pressed',String((button.dataset.chapterLight==='night')===night)));
  }
- function draw(){if(!rig)return;const pose=reduced.matches?neutralPose():welcomePose(idleAt(elapsed),selected,elapsed);pose.skinTimeMs=elapsed;pose.skinMotion=!reduced.matches;rig.render(pose)}
+ function draw(){
+  if(!rig)return;
+  const pose=reduced.matches?neutralPose():welcomePose(idleAt(elapsed),selected,elapsed);
+  if(selected==='tai-chi'&&!reduced.matches)pose.blink=blinkAt(taiChiBlinkTime(elapsed));
+  pose.skinTimeMs=elapsed;
+  pose.skinMotion=!reduced.matches;
+  rig.render(pose);
+ }
  function tick(now){frame=0;if(previous!==null)elapsed+=Math.min(50,now-previous);previous=now;draw();if(visible&&!paused&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick)}
  function resume(){motion?.setPaused(paused);cancelAnimationFrame(frame);frame=0;previous=null;draw();if(rig&&visible&&!paused&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick)}
  function world(){

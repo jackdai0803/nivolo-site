@@ -20,6 +20,9 @@ export function taiChiForeheadDot(fill) {
 const taiChiExchangeStart = 1380;
 const taiChiExchangeDuration = 3450;
 const taiChiExchangePeriod = taiChiExchangeDuration + 13000;
+export const taiChiBlinkDelay = 900;
+export const taiChiBlinkPeriod = 4600;
+export const taiChiBlinkTime = elapsed => elapsed % taiChiBlinkPeriod - taiChiBlinkDelay;
 const taiChiEase = progress => {
   const t = Math.max(0, Math.min(1, progress));
   return t * t * (3 - 2 * t);
