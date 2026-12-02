@@ -1908,14 +1908,7 @@ function flameCore(sway, lift) {
 //#region src/series/blaze-details.js
 function mountBlaze(svg, id) {
 	const ref = (name) => `url(#${id}-${name})`;
-	applyClassicCoat(svg, id, ["#ff6924", "#9e2030"], `
-    <defs>
-      <linearGradient id="${id}-feather-glow" gradientUnits="userSpaceOnUse" x1="360" y1="920" x2="923" y2="738">
-        <stop stop-color="#ffd56d"/><stop offset=".47" stop-color="#ff9b39"/><stop offset="1" stop-color="#ec4d26"/>
-      </linearGradient>
-    </defs>
-    <path fill="${ref("feather-glow")}" opacity=".85" d="M183 926 C386 980 669 951 877 785 C768 917 544 1030 290 994Z"/>
-    <path fill="#ff9a48" opacity=".48" d="M309 1020 C527 1038 737 959 861 858 C738 1008 553 1075 362 1064Z"/>`);
+	applyClassicCoat(svg, id, ["#ff6924", "#9e2030"]);
 	svg.querySelector("defs").insertAdjacentHTML("beforeend", `
     <linearGradient id="${id}-fire" gradientUnits="userSpaceOnUse" x1="268" y1="156" x2="495" y2="389">
       <stop stop-color="#ffec9b"/><stop offset=".33" stop-color="#ffba4f"/>
