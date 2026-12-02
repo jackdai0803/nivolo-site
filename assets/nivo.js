@@ -1,6 +1,6 @@
 import { accentPose } from './edition-motion.js?v=1';
 import { createRig, idleAt, neutralPose, smallWinAt, celebrationAt, SMALL_WIN_MS, CELEBRATION_MS } from './nivo-rig.js?v=feather-flick-20261129';
-import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=home-character-motion-20261201';
+import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=comet-blaze-20261202';
 import { withLightweightIdle } from './nivo-idle.js?v=feather-flick-20261129';
 
 const strings = {

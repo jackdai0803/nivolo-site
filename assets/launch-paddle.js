@@ -3,7 +3,7 @@ import { myths } from './mythic-catalog.js?v=20261118-sun-owl';
 import { makeMyth } from './mythic-art.js?v=art-20261202';
 import { idleAt, neutralPose } from './nivo-rig.js?v=feather-flick-20261129';
 
-import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=home-character-motion-20261201';
+import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=comet-blaze-20261202';
 import { withLightweightIdle } from './nivo-idle.js?v=feather-flick-20261129';
 import { makeFlower, flowers } from './flower-art.js?v=art-20261202';
 

@@ -1888,6 +1888,68 @@ function applySkinGesture(id, pose) {
 	return p;
 }
 //#endregion
+//#region src/series/blaze-flame.js
+function flameShape(sway, lift) {
+	return `M351 453 C281 433 242 390 248 337
+    C254 293 ${283 + sway * .34} 281 ${280 + sway * .45} 241
+    C${276 + sway * .7} ${206 - lift * .4} ${244 + sway} ${173 - lift} ${214 + sway} ${160 - lift}
+    C${291 + sway} ${155 - lift} ${366 + sway * .55} 192 392 246
+    C411 283 408 299 437 312 C449 288 451 267 437 249
+    C503 261 519 304 552 311 C593 322 632 302 658 289
+    C625 340 565 346 513 357 C446 372 396 407 351 453Z`;
+}
+function flameCore(sway, lift) {
+	return `M349 434 C296 402 281 361 297 320
+    C311 285 ${326 + sway * .43} 250 ${285 + sway * .75} ${209 - lift * .45}
+    C${353 + sway * .35} 228 357 276 374 310 C392 345 436 359 479 347
+    C430 367 389 395 349 434Z`;
+}
+//#endregion
+//#region src/series/blaze-details.js
+function mountBlaze(svg, id) {
+	const ref = (name) => `url(#${id}-${name})`;
+	applyClassicCoat(svg, id, ["#ff6924", "#9e2030"], `
+    <defs>
+      <linearGradient id="${id}-feather-glow" gradientUnits="userSpaceOnUse" x1="360" y1="920" x2="923" y2="738">
+        <stop stop-color="#ffd56d"/><stop offset=".47" stop-color="#ff9b39"/><stop offset="1" stop-color="#ec4d26"/>
+      </linearGradient>
+    </defs>
+    <path fill="${ref("feather-glow")}" opacity=".85" d="M183 926 C386 980 669 951 877 785 C768 917 544 1030 290 994Z"/>
+    <path fill="#ff9a48" opacity=".48" d="M309 1020 C527 1038 737 959 861 858 C738 1008 553 1075 362 1064Z"/>`);
+	svg.querySelector("defs").insertAdjacentHTML("beforeend", `
+    <linearGradient id="${id}-fire" gradientUnits="userSpaceOnUse" x1="268" y1="156" x2="495" y2="389">
+      <stop stop-color="#ffec9b"/><stop offset=".33" stop-color="#ffba4f"/>
+      <stop offset=".69" stop-color="#ff811d"/><stop offset="1" stop-color="#ec421b"/>
+    </linearGradient>
+    <linearGradient id="${id}-core" gradientUnits="userSpaceOnUse" x1="290" y1="220" x2="373" y2="425">
+      <stop stop-color="#fff3b9"/><stop offset=".62" stop-color="#ffd870"/><stop offset="1" stop-color="#ff9b42"/>
+    </linearGradient>`);
+	svg.querySelector("[data-part=\"motion\"]").insertAdjacentHTML("beforeend", `
+    <g aria-hidden="true">
+      <path data-comet-flame fill="${ref("fire")}"/>
+      <path data-comet-core fill="${ref("core")}"/>
+      <g data-comet-embers fill="#ffd271">
+        <path d="M184 229 Q206 234 207 254 Q191 250 184 229Z"/>
+        <circle cx="342" cy="143" r="9"/>
+        <path d="M701 239 Q715 221 727 228 Q721 241 701 239Z"/>
+      </g>
+    </g>`);
+	const flame = svg.querySelector("[data-comet-flame]");
+	const core = svg.querySelector("[data-comet-core]");
+	const embers = svg.querySelector("[data-comet-embers]");
+	return (pose, time, active, flicker = true) => {
+		const sway = active ? Math.sin(time / 210) * 10 - pose.sparkle * 28 : 0;
+		const lift = active ? Math.sin(time / 155) * 7 + pose.sparkle * 19 : 0;
+		const flutter = flicker && active ? 14 * Math.sin(time / 97) + 6 * Math.sin(time / 51) : 0;
+		const heat = flicker && active ? 12 * Math.sin(time / 123) + 7 * Math.sin(time / 67) : 0;
+		flame.setAttribute("d", flameShape(sway + flutter, lift + heat));
+		core.setAttribute("d", flameCore(sway + flutter * .6, lift + heat * .75));
+		core.setAttribute("opacity", String(flicker && active ? .88 + .1 * Math.sin(time / 125) : 1));
+		embers.setAttribute("transform", `translate(${sway * .55} ${-lift * 1.5})`);
+		embers.setAttribute("opacity", String(.75 + (active ? Math.cos(time / 210) * .15 : 0)));
+	};
+}
+//#endregion
 //#region src/series/renderer.js
 var group = (markup) => {
 	const node = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -1898,12 +1960,15 @@ function makeSeriesSkin(host, id, uid, { jadeDragon = true } = {}) {
 	const rig = createRig(host, _nivo_body_default, uid, "Nivo");
 	const svg = host.querySelector("svg");
 	svg.dataset.seriesSkin = id;
-	applyClassicCoat(svg, uid, ["#123e89", "#123e89"], surfaceArt(id, uid));
-	applyIconGradient(svg, uid, id);
 	const motion = svg.querySelector("[data-part=\"motion\"]");
-	const accessories = group(classicAccessories(id, uid));
-	accessories.dataset.seriesAccessories = id;
-	motion.append(accessories);
+	const blaze = id === "blaze" ? mountBlaze(svg, uid) : null;
+	if (!blaze) {
+		applyClassicCoat(svg, uid, ["#123e89", "#123e89"], surfaceArt(id, uid));
+		applyIconGradient(svg, uid, id);
+		const accessories = group(classicAccessories(id, uid));
+		accessories.dataset.seriesAccessories = id;
+		motion.append(accessories);
+	}
 	if (id === "porcelain") motion.prepend(group(porcelainHairpinBack(uid)));
 	if (id === "gold") motion.querySelector("[data-part=\"right-flipper\"]").append(group(pearlSeashell(uid)));
 	if (id === "party") {
@@ -1942,6 +2007,7 @@ function makeSeriesSkin(host, id, uid, { jadeDragon = true } = {}) {
 		sick?.(pose, skinGesturePhase(id, time, pose.skinReplay), gestureActive);
 		focused?.render(pose, time, active);
 		jade?.(time, active);
+		blaze?.(pose, time, active);
 		animate(time, active);
 	} };
 }
