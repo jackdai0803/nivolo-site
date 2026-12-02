@@ -1,6 +1,6 @@
 import { withHomeAction } from './home-action-art.js?v=home-character-motion-20261201';
 import { withPearlToss } from './pearl-toss.js?v=home-shell-toss-20261201';
-import {withTaiChiCoat} from './tai-chi/motion.js?v=home-character-motion-20261201';
+import {switchTaiChiCoat,withTaiChiCoat} from './tai-chi/motion.js?v=tai-chi-tap-20261201';
 import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
 import { welcomePose } from './edition-motion.js?v=home-character-motion-20261201';
 import {collections} from './nivo-collections.js?v=20261111-mythic';
@@ -23,9 +23,23 @@ for(const section of document.querySelectorAll('[data-chapter]')){
  const group=collections.find(c=>c.id===section.dataset.chapter),data=chapters[group.id];
  const stage=section.querySelector('.chapter-stage'),host=section.querySelector('.chapter-nivo'),background=section.querySelector('.chapter-world'),pause=section.querySelector('[data-chapter-pause]'),inspect=section.querySelector('.chapter-inspect');
  const buttons=[...section.querySelectorAll('[data-chapter-choice]')];
+ const coatButton=document.createElement('button');
+ coatButton.type='button';
+ coatButton.style.cssText='position:absolute;inset:24% 25% 17%;z-index:6;background:transparent;border:0;border-radius:50%;cursor:pointer';
+ stage.append(coatButton);
+ coatButton.addEventListener('click',()=>{
+  const ink=host.querySelector('[data-tai-chi-ink]');
+  if(!ink)return;
+  switchTaiChiCoat(Number(ink.getAttribute('opacity')));
+  draw();
+ });
  let selected=data.representative,night=false,paused=false,visible=false,api,rig,loading,failed=false,elapsed=0,previous=null,frame=0,motion;
  function text(){
   section.querySelectorAll('[data-chapter-copy]').forEach(el=>{const key=el.dataset.chapterCopy;el.textContent=key==='collection'?(cn()?group.zh:group.name):['title','intro'].includes(key)?data[key][cn()?1:0]:t(key)});
+  const taiChiReady=selected==='tai-chi'&&!!rig;
+  coatButton.hidden=!taiChiReady;
+  coatButton.setAttribute('aria-label',cn()?'切换 Nivo 的颜色':'Switch Nivo’s coat');
+  if(taiChiReady)stage.removeAttribute('role');else stage.setAttribute('role','img');
   const look=looks[selected],name=look[cn()?1:0];stage.setAttribute('aria-label',`${name} Nivo`);
   section.querySelector('.chapter-identity h3').textContent=name;section.querySelector('.chapter-identity img').src=icon(selected);
   section.querySelector('.chapter-note').textContent=failed?t('error'):look[cn()?3:2];

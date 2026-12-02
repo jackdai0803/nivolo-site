@@ -1,6 +1,15 @@
 // Pick once for each visit. Every Tai Chi rig reads the same coat.
 export let taiChiInk = Number(Math.random() < 0.5);
+let selectedInk = null;
+export const otherTaiChiCoat = ink => Number(ink < .5);
+
+export function switchTaiChiCoat(visibleInk) {
+  selectedInk = otherTaiChiCoat(selectedInk ?? visibleInk);
+  return selectedInk;
+}
+
 export function chooseTaiChiCoat() {
+  selectedInk = null;
   taiChiInk = Number(Math.random() < 0.5);
 }
 
@@ -62,7 +71,8 @@ export function withTaiChiCoat(rig, svg, uid, applyClassicCoat, getStartingInk =
     const startingInk = getStartingInk();
     const time = pose.taiChiTime;
     const exchange = taiChiExchangeAt(time ?? 0, startingInk);
-    if (pose.hideTaiChiEmblem) exchange.opacity = 0;
+    if (selectedInk !== null) exchange.ink = selectedInk;
+    if (pose.hideTaiChiEmblem || selectedInk !== null) exchange.opacity = 0;
     if (!drawEmblem && exchange.opacity) {
       const layer = document.createElementNS(svg.namespaceURI, 'g');
       svg.querySelector('[data-part="motion"]').before(layer);
