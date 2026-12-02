@@ -54,7 +54,7 @@
 
   <main id="main" tabindex="-1" class="page">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: November 23, 2026 · Applies to the Nivolo iOS app and nivolo.app</p>
+    <p class="updated">Last updated: December 1, 2026 · Applies to the Nivolo iOS app and nivolo.app</p>
 
     <p class="lede">Nivolo is a habit and goal app built to be private by default. It has no cloud account system, analytics, advertising, or trackers. Almost everything you create lives only on your iPhone. This policy explains the exceptions in detail — what leaves your device, when, who processes it, how long it is kept, and what you can ask us to do about it.</p>
 
@@ -65,6 +65,7 @@
       <p>If you voluntarily join the website launch list, we keep the email address you submit only long enough to send the one launch message. We do not run analytics, ads, or trackers, and we do not sell personal information.</p>
       <p>The limited Early Supporter icon is for our first 20 verified paying supporters. Our server verifies Apple-signed purchase records and keeps a hash of each winning subscription identifier; the public count contains no personal information.</p>
       <p>When the app syncs eligible icon unlocks, our server keeps a hash of the random installation ID and the unlocked icon IDs. The icon gallery shows totals across installations.</p>
+      <p>If you use <strong>Friends</strong>, your friends see a small profile (name, Nivo, level, streak and this week's action counts), and the messages you send them are stored on our server so they can read them. You can block or report anyone, and removing a friend deletes your chat. Section 3 has the details.</p>
     </div>
 
     <div class="toc" role="navigation" aria-label="Contents">
@@ -156,6 +157,11 @@
     <h3>Icon ownership counts</h3>
     <p>After setup, the app syncs eligible icon unlocks with our Cloudflare server when it is online. It sends the icon IDs and authenticates with its random installation ID. To count Deep-Sea ownership, the app can include an Apple-signed membership transaction, which the server verifies and discards. The server stores a hash of the random installation ID and the reported icon IDs so repeated syncs from that installation count once. The public gallery receives aggregate counts only. A reinstall or another device can count separately.</p>
 
+    <h3>Friends and chat</h3>
+    <p>Friends is optional and starts only when you open the Friends screen. The app then sends a small public profile to our Cloudflare server: your display name, the Nivo look you use, your level, current and best streak, goals completed, Krill earned and how many actions you logged on each day this week. Never your goals, steps or action text. The server gives you a random six-character friend code and keeps the profile, the code and your friend list against a SHA-256 hash of your random installation ID. Friends you add can see that profile.</p>
+    <p>You can send text messages and hearts to people on your friend list. Our server stores each message's text, time and heart, plus how far each of you has read, so the other person can see it and you can see "Seen". Each conversation keeps its latest 500 messages. A short word filter masks some offensive words before a message is saved. Messages are not end-to-end encrypted; they travel over HTTPS and are stored on Cloudflare. We do not read them unless one of you reports the conversation.</p>
+    <p>Removing or blocking a friend deletes your conversation with them from our server, and a blocked person cannot message you or add you again. If you report someone, they are blocked too, and a copy of your last 30 messages with them, both friend codes and display names, and the reason you chose is emailed to our support inbox and kept on our server so we can review it. Resetting the app erases your Friends profile, friend list, blocks and conversations from our server.</p>
+
     <p class="note">If a future version of the app adds a feature that transmits anything else, this policy will be updated before that version ships.</p>
 
     <h2 id="processors" class="anchor">4. Third parties we rely on</h2>
@@ -236,6 +242,10 @@
           <tr><td>Free-draft record against your random app ID</td><td>Kept while it is needed to apply the free limit. It holds a count and the last couple of session identifiers, nothing else.</td></tr>
           <tr><td>Early Supporter award</td><td>The hash of each of the 20 winning subscription identifiers and its award number is retained for the lifetime of the reward, so places are never reissued. No personal profile or email is included.</td></tr>
           <tr><td>Icon ownership records</td><td>Kept while the icon-count feature is in use so repeated unlock reports count once per installation. Each record stores the hashed installation ID and the reported icon IDs.</td></tr>
+          <tr><td>Friends profile, friend code and friend list (keyed by a hash of your random app ID)</td><td>Kept while you use Friends. Erased when you reset the app.</td></tr>
+          <tr><td>Chat messages, hearts and read positions</td><td>The latest 500 messages per conversation. Deleted when either of you removes or blocks the other, or when you reset the app.</td></tr>
+          <tr><td>Block list</td><td>Kept so a blocked person cannot add you again. Erased when you reset the app.</td></tr>
+          <tr><td>Chat reports</td><td>Kept, with the reported messages, for as long as needed to review the report and act on it.</td></tr>
           <tr><td>Your signed subscription record</td><td>Checked in memory on each request and then discarded; only the transaction identifier is used as a counter key, as above.</td></tr>
           <tr><td>Launch-list email address</td><td>Kept until the launch message is sent, then deleted after any necessary delivery follow-up. You can ask us to remove it at any time.</td></tr>
           <tr><td>Emails you send us for support</td><td>Kept in the developer's mailbox for as long as needed to help you and to keep a record of the conversation; you can ask us to delete the thread.</td></tr>
@@ -290,7 +300,7 @@
     <p>No method of transmission or storage is completely secure, and we cannot guarantee absolute security. If a breach ever affected data covered by this policy, we would post a notice on this page.</p>
 
     <h2 id="labels" class="anchor">15. App Store privacy labels</h2>
-    <p>This policy describes the data Nivolo handles for AI, purchases, support, and icon ownership counts. Nivolo does not use this data for tracking. If you spot a discrepancy with the App Store privacy label, please contact us.</p>
+    <p>This policy describes the data Nivolo handles for AI, Friends and chat, purchases, support, and icon ownership counts. Nivolo does not use this data for tracking. If you spot a discrepancy with the App Store privacy label, please contact us.</p>
 
     <h2 id="website" class="anchor">16. This website</h2>
     <p>nivolo.app is hosted on Cloudflare. It sets <strong>no cookies</strong> and runs <strong>no analytics</strong>. The only form that stores personal information is the optional launch list: when you submit it, we keep the email address, submission time and the fact that it came from nivolo.app so we can send the one launch message.</p>
