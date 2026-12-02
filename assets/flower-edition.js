@@ -75,7 +75,7 @@ if(section){
  async function load(){
   if(api||loading)return;loading=true;section.querySelector('.flower-retry').hidden=true;
   try{
-   api=await import('./flower-art.js?v=feather-flick-20261129');
+   api=await import('./flower-art.js?v=art-20261202');
    const image=new Image();image.src=new URL('./nivo-body.webp?v=feather-flick-20261129',import.meta.url).href;await image.decode();
    render();choices.forEach(b=>b.disabled=false);section.querySelector('.flower-controls').hidden=false;
   }catch{api=null;section.querySelector('.flower-retry').hidden=false;}finally{loading=false;}

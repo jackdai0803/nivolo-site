@@ -82,7 +82,7 @@ if (section) {
     if (api || loading) return loading;
     loading = (async () => {
       try {
-        api = await import('./mythic-art.js?v=painted-homes-20261130');
+        api = await import('./mythic-art.js?v=art-20261202');
         const image = new Image(); image.src = new URL('./nivo-body.webp?v=feather-flick-20261129', import.meta.url); await image.decode();
         failed = false; select(selected.id);
         section.querySelectorAll('button').forEach(button => button.disabled = false);

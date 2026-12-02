@@ -4,7 +4,7 @@
 .krill-specimen > img { display: block; width: 84px; height: 84px; object-fit: contain; }
 .krill-specimen h4 { font: 800 23px/1.1 var(--font-display); letter-spacing: -.025em; margin: 0 0 8px; }
 .krill-specimen p { color: #5b6168; font-size: 13px; line-height: 1.5; margin: 0; }
-.krill-tag { align-self: start; white-space: nowrap; border-radius: 30px; padding: 5px 8px; font-size: 10px; font-weight: 700; color: #6d501a; background: #fff5d9; }
+.krill-tag { align-self: start; white-space: nowrap; border-radius: 30px; padding: 5px 8px; font-size: 12px; font-weight: 700; color: #6d501a; background: #fff5d9; }
 .krill-specimen--deepsea { background: #101722; color: #f4fcff; border-color: #223444; }
 .krill-specimen--deepsea p { color: #b8cedb; }
 .krill-specimen--deepsea .krill-tag { background: #173642; color: #a6f1f4; }
@@ -13,8 +13,8 @@
 @media (max-width: 600px) {
   .krill-specimen { grid-template-columns: 68px minmax(0,1fr); gap: 12px; padding: 18px; position: relative; }
   .krill-specimen > img { width: 68px; height: 68px; }
-  .krill-specimen h4 { font-size: 21px; margin-top: 22px; }
-  .krill-tag { position: absolute; top: 13px; right: 15px; font-size: 9px; }
+  .krill-specimen h4 { font-size: 21px; margin-top: 30px; }
+  .krill-tag { position: absolute; top: 13px; right: 15px; font-size: 12px; }
 }
 
 /* The optional Plus mascot appears beside the benefits it belongs to. */
