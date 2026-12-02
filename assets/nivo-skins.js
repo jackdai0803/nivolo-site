@@ -19,7 +19,7 @@ var [shoulderStart, shoulderControl, shoulderEnd] = [
 	[252, 710],
 	[297, 780]
 ];
-var leftTip = `M0 ${shoulderStart[1]} H${shoulderStart[0]} Q${shoulderControl.join(" ")} ${shoulderEnd.join(" ")} C316 810 318 860 333 888 C343 902 351 913 351 920 H0 Z`;
+var leftTip = `M0 ${shoulderStart[1]} H${shoulderStart[0]} Q${shoulderControl.join(" ")} ${shoulderEnd.join(" ")} C316 810 318 860 333 888 C334 890 333 894 330 898 H0 Z`;
 var rightTip = "M985 640 H1254 V910 H934 C961 852 984 737 985 640 Z";
 var leftWing = "M310 755 C290 752 257 772 229 803 C204 828 192 853 211 875 C231 900 275 902 310 884 C335 869 349 843 344 811 C339 783 325 762 310 755 Z";
 var rightWing = "M969 716 C993 721 1023 757 1045 795 C1065 828 1075 852 1057 871 C1036 892 995 882 964 866 C936 851 927 821 933 785 C937 751 950 725 969 716 Z";
@@ -34,8 +34,19 @@ var ease = (n) => {
 };
 var splashWinkCrease = "M-21.6 2 Q-3.6 -12 21 1 M17.4 1 l6 -4";
 var splashWinkCheek = "M12 12 q5.4 3 9 -1";
+// Keep Emberkeeper's original pupil and highlight still while the lids narrow.
+function keeperLidPath(closure, happy) {
+  const top = -145 + 168 * closure;
+  const bottom = 145 - 119 * closure;
+  const curve = (22 - 57 * happy) * closure;
+  const rounding = 1 - closure;
+  return `M-140 ${top} Q0 ${top + curve - 22 * rounding} 140 ${top}
+    L140 ${bottom} Q0 ${bottom + curve + 14 * rounding} -140 ${bottom}Z`;
+}
+
 function createRig(container, source, id, label, appearance = "classic") {
 	const deepsea = appearance === "deepsea";
+	const keeper = appearance === "melting";
 	const artwork = source;
 	const eyes = EYES;
 	const leftCut = leftTip;
@@ -86,17 +97,23 @@ function createRig(container, source, id, label, appearance = "classic") {
       <clipPath id="${id}-beak-window"><path d="${beakWindow}"/></clipPath>
       <clipPath id="${id}-left-wing"><path d="${leftWindow}"/></clipPath>
       <clipPath id="${id}-right-wing"><path d="${rightWindow}"/></clipPath>
+      <clipPath id="${id}-tail-tip"><path d="M0 902H332L548 1190H0Z"/></clipPath>
+      <clipPath id="${id}-torso"><path d="M0 0H1254V1254H0V1190H546L330 902H0Z"/></clipPath>
       ${eyes.map((e) => `<clipPath id="${id}-${e.name}-eye">${ellipse(e)}</clipPath>`).join("")}
+      ${keeper ? eyes.map(eye => `<clipPath id="${id}-${eye.name}-keeper-lids" clipPathUnits="userSpaceOnUse">
+        <path data-part="${eye.name}-keeper-lids" transform="translate(${eye.cx} ${eye.cy}) rotate(-17)" d="${keeperLidPath(0, 0)}"/>
+      </clipPath>`).join('') : ''}
       ${mask("body-mask", `<path d="${leftCut}" fill="black" stroke="white" stroke-width="0"/><path d="${rightCut}" fill="black" stroke="white" stroke-width="0"/>`)}
     </defs>
     <g class="character" data-part="motion" ${deepsea ? `filter="url(#${id}-ocean-light)"` : ""}>
       <g data-part="left-flipper">${image(`clip-path="url(#${id}-left-wing)"`)}</g>
       <g data-part="right-flipper">${image(`clip-path="url(#${id}-right-wing)"`)}</g>
       <!-- The torso covers rotating roots; the original white face lives here. -->
-      <g data-part="body">${image(`mask="url(#${id}-body-mask)"`)}</g>
+      <g data-part="body"><g data-part="tail">${image(`clip-path="url(#${id}-tail-tip)"`)}</g>
+        <g clip-path="url(#${id}-torso)">${image(`mask="url(#${id}-body-mask)"`)}</g></g>
       ${eyes.map((e) => `<g data-part="${e.name}-eye-assembly">
         ${ellipse(e, `fill="#ffffff"`)}
-        <g data-part="${e.name}-eye">${image(`clip-path="url(#${id}-${e.name}-eye)"`)}</g>
+        <g data-part="${e.name}-eye"${keeper ? ` clip-path="url(#${id}-${e.name}-keeper-lids)"` : ''}>${image(`clip-path="url(#${id}-${e.name}-eye)"`)}</g>
         <path data-part="${e.name}-lid" fill="none" stroke="#111111" stroke-width="16" stroke-linecap="round" opacity="0" transform="translate(${e.cx} ${e.cy}) rotate(-17)" d="M-59 8 Q0 38 59 8"/>
         ${e.name === "right" ? `<g data-part="wink-crease" transform="translate(${e.cx} ${e.cy}) rotate(-17) scale(${e.rx / 30})" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0">
           <path d="${splashWinkCrease}" stroke-width="4.2"/><path d="${splashWinkCheek}" stroke-width="1.8" opacity=".32"/>
@@ -128,6 +145,8 @@ function createRig(container, source, id, label, appearance = "classic") {
 			nodes["left-flipper"].setAttribute("transform", `translate(0 ${pose.leftY || 0}) rotate(${pose.left} 320 815)`);
 			nodes["right-flipper"].setAttribute("transform", `translate(0 ${pose.rightY || 0}) rotate(${pose.right} 965 785)`);
 			nodes.body.setAttribute("clip-path", pose.peek ? `url(#${id}-perch-edge)` : "none");
+			const tailBend = Math.max(-.2, Math.min(.24, -pose.y*.0018+(pose.left-pose.right)*.0012));
+			nodes.tail.setAttribute("transform", `matrix(1 ${tailBend} 0 ${1-.75*tailBend} 0 ${344.5*tailBend})`);
 			if (pose.peek) for (const [part, x, y] of [[
 				"left-flipper",
 				320,
@@ -145,8 +164,13 @@ function createRig(container, source, id, label, appearance = "classic") {
 				const openness = Math.max(.01, 1 - closure);
 				const creaseAmount = ease((closure - .54) / .43);
 				const node = nodes[`${eye.name}-eye`];
-				node.setAttribute("transform", `${axis} scale(1 ${openness}) rotate(17) translate(${-eye.cx} ${-eye.cy})`);
-				node.setAttribute("opacity", String(1 - ease((closure - .72) / .26)));
+				if (keeper) {
+					nodes[`${eye.name}-keeper-lids`].setAttribute('d', keeperLidPath(closure, pose.happy));
+					node.setAttribute('opacity', String(1 - ease((closure - .82) / .16)));
+				} else {
+					node.setAttribute("transform", `${axis} scale(1 ${openness}) rotate(17) translate(${-eye.cx} ${-eye.cy})`);
+					node.setAttribute("opacity", String(1 - ease((closure - .72) / .26)));
+				}
 				const lid = nodes[`${eye.name}-lid`];
 				lid.setAttribute("opacity", String(winking ? 0 : creaseAmount));
 				lid.setAttribute("transform", axis);
@@ -192,7 +216,8 @@ function applyClassicCoat(svg, uid, colors, markings = "") {
  <filter id="${uid}-plumage-selection" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="${plumageCoverage}"/><feFuncG type="table" tableValues="${plumageCoverage}"/><feFuncB type="table" tableValues="${plumageCoverage}"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter>
  <mask id="${uid}-plumage-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254" style="mask-type:luminance"><use href="#${uid}-classic-source" filter="url(#${uid}-plumage-selection)"/>${EYES.map((e) => `<ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.rx + 14}" ry="${e.ry + 14}" fill="#000"/>`).join("")}<path d="M574 661Q565 621 600 592Q661 546 739 595L737 632Q737 714 660 716Q612 710 591 665Z" fill="#000"/></mask>
  <linearGradient id="${uid}-coat-gradient" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient>
- <g id="${uid}-art" style="isolation:isolate" mask="url(#${uid}-coat-silhouette)"><use href="#${uid}-classic-source" filter="url(#${uid}-opaque-art)"/><g mask="url(#${uid}-plumage-mask)"><rect width="1254" height="1254" fill="url(#${uid}-coat-gradient)"/><g>${markings}</g></g></g>`));
+ <radialGradient id="${uid}-coat-light" gradientUnits="userSpaceOnUse" cx="510" cy="403" r="704" gradientTransform="translate(510 403) scale(.83 1) translate(-510 -403)"><stop stop-color="#ffffff" stop-opacity=".065"/><stop offset=".53" stop-color="#ffffff" stop-opacity="0"/><stop offset=".74" stop-color="#24364b" stop-opacity=".035"/><stop offset="1" stop-color="#15263a" stop-opacity=".18"/></radialGradient>
+ <g id="${uid}-art" style="isolation:isolate" mask="url(#${uid}-coat-silhouette)"><use href="#${uid}-classic-source" filter="url(#${uid}-opaque-art)"/><g mask="url(#${uid}-plumage-mask)"><rect width="1254" height="1254" fill="url(#${uid}-coat-gradient)"/><g>${markings}</g><rect width="1254" height="1254" fill="url(#${uid}-coat-light)"/></g></g>`));
 	for (const part of [
 		"left-eye",
 		"right-eye",
@@ -270,7 +295,7 @@ function applyJade(svg, uid) {
 }
 //#endregion
 //#region \0nivo-body
-var _nivo_body_default = new URL("./nivo-body.webp", "" + import.meta.url).href;
+var _nivo_body_default = new URL("./nivo-body.webp?v=feather-flick-20261129", "" + import.meta.url).href;
 //#endregion
 //#region src/series/detective-details.js
 function detectiveCap(uid) {
@@ -866,6 +891,12 @@ var fx$1 = (kind, art, x = 0, y = 0, phase = 0) => `<g data-effect="${kind}" dat
 var star = (x, y, s = 1, color = "#ffdc83") => fx$1("twinkle", `<path transform="translate(${x} ${y}) scale(${s})" d="M0-22 7-7 22 0 7 7 0 22-7 7-22 0-7-7Z" fill="${color}"/>`, x, y, (x + y) % 7 / 7);
 var heart = (x, y, s = 1) => fx$1("heart", `<path transform="translate(${x} ${y}) scale(${s})" d="M0 24C-48-6-35-38-13-30Q0-27 0-15Q0-27 13-30C35-38 48-6 0 24Z" fill="#ec85bb"/>`, x, y, x % 11 / 11);
 var cheeks = (color = "#f2a6b2") => `<g fill="${color}" data-accessory="cheeks"><ellipse cx="410" cy="715" rx="29" ry="12" transform="rotate(-17 410 715)"/><ellipse cx="880" cy="624" rx="28" ry="12" transform="rotate(-17 880 624)"/></g>`;
+function blazeFlameOutline({ lean = 0, rise = 0, curl = 0, sideLean = 0, sideRise = 0, leftLean = 0, leftRise = 0 } = {}) {
+	return `M365 421C340 365 ${366 + leftLean * .4} ${300 - leftRise * .4} ${424 + leftLean} ${255 - leftRise}C${406 + leftLean} ${275 - leftRise} 432 270 455 242C${498 - curl * .5} ${201 - rise * .3} ${527 - curl} ${180 - rise * .6} ${554 + lean * .6} ${153 - rise}Q${580 + lean + curl * .3} ${128 - rise} ${567 + lean} ${114 - rise}C${651 + lean * .4 - curl} ${169 - rise * .5} ${685 - curl * .5} 231 659 282C${704 + sideLean * .3} 270 ${730 + sideLean} ${225 - sideRise} ${719 + sideLean} ${190 - sideRise}C${785 + sideLean * .4} ${242 - sideRise * .5} 819 300 800 353Q575 285 365 421Z`;
+}
+function blazeFlameCore(lean = 0, rise = 0, curl = 0) {
+	return `M435 387Q412 347 454 312Q446 352 485 335C${525 - curl * .3} 311 ${566 - curl} ${273 - rise * .4} ${563 + lean} ${224 - rise}Q${630 + lean * .4 - curl} ${268 - rise * .5} 606 321Q652 318 ${674 + lean * .3} ${279 - rise * .3}Q706 316 690 344Q552 320 435 387Z`;
+}
 function classicAccessories(id, uid) {
 	const extra = extraSkinDetails(id, uid);
 	if (extra !== null) return extra;
@@ -913,9 +944,9 @@ function classicAccessories(id, uid) {
   ${star(600, 367, .3, "#f4fcff")}${star(821, 388, .28, "#e7faff")}
  </g>${cheeks()}`;
 		case "early-supporter": return `<g data-accessory="halo" data-effect="halo" data-x="630" data-y="151"><ellipse cx="630" cy="151" rx="146" ry="30" transform="rotate(-10 630 151)" fill="none" stroke="#ffdc64" stroke-width="12"/>${star(823, 105, .75)}</g>`;
-		case "blaze": return `<g data-accessory="flame-crest" data-effect="flame" data-x="590" data-y="370">
-  <path d="M365 421C340 365 366 300 424 255C406 275 432 270 455 242C498 201 527 180 554 153Q580 128 567 114C651 169 685 231 659 282C704 270 730 225 719 190C785 242 819 300 800 353Q575 285 365 421Z" fill="#ffb51c"/>
-  <path d="M435 387Q412 347 454 312Q446 352 485 335C525 311 566 273 563 224Q630 268 606 321Q652 318 674 279Q706 316 690 344Q552 320 435 387Z" fill="#ffeb87"/>
+		case "blaze": return `<g data-accessory="flame-crest" data-effect="flame">
+  <path d="${blazeFlameOutline()}" fill="#ffb51c"/>
+  <path d="${blazeFlameCore()}" fill="#ffeb87"/>
  </g>${fx$1("ember", "<circle cx=\"790\" cy=\"226\" r=\"8\" fill=\"#ffd769\"/>", 790, 226, .2)}${fx$1("ember", "<circle cx=\"405\" cy=\"228\" r=\"6\" fill=\"#ffd769\"/>", 405, 228, .7)}`;
 		case "sick": return `${cheeks("#efa0a3")}<g data-accessory="thermometer" transform="translate(713 665) rotate(-48)"><rect x="-10" y="0" width="21" height="129" rx="10" fill="#fff8ed" stroke="#b5b29d" stroke-width="4"/>${fx$1("liquid", "<path d=\"M0 67v44\" stroke=\"#df6875\" stroke-width=\"7\" stroke-linecap=\"round\"/>", 0, 111)}<circle cy="118" r="8" fill="#df6875"/></g>`;
 		case "detective": return `${detectiveCap(uid)}<g data-accessory="monocle"><ellipse cx="799" cy="511" rx="112" ry="116" fill="none" stroke="#d0b995" stroke-width="9"/><circle cx="909" cy="534" r="8" fill="#b69a76"/><path data-effect="chain" d="M909 540Q951 698 918 792" fill="none" stroke="#d0b995" stroke-width="6"/>${star(899, 457, .5, "#fff0b7")}</g>`;
@@ -927,7 +958,7 @@ function classicAccessories(id, uid) {
 		case "turbo": return `<path d="m984 397 28-39-3 30 28-8-32 43 5-32Z" fill="#ffc547"/>${fx$1("speed", "<path d=\"M171 668h86M172 713h68\" stroke=\"#eda5ca\" stroke-width=\"9\" stroke-linecap=\"round\"/>", 215, 691, .2)}${fx$1("speed", "<path d=\"M1020 562h64\" stroke=\"#eda5ca\" stroke-width=\"9\" stroke-linecap=\"round\"/>", 1052, 562, .65)}`;
 		case "peekaboo": return fx$1("twinkle", "<path d=\"m265 458-12-22M238 489l-21-7M1030 407l15-19M1044 439l21-5\" stroke=\"#e3ec9c\" stroke-width=\"10\" stroke-linecap=\"round\"/>", 640, 470, .3);
 		case "ghost": return `${star(1034, 475, .75, "#9bc5ff")}${star(257, 640, .55, "#9bc5ff")}`;
-		case "melting": return fx$1("drop", "<path d=\"M439 923q-25 37 0 37t0-37\" fill=\"#ed8eb9\"/>", 439, 923, .2) + fx$1("drop", "<path d=\"M845 916q-20 31 0 31t0-31\" fill=\"#ed8eb9\"/>", 845, 916, .65);
+		case "melting": return "";
 		case "snowy": return fx$1("confetti", "<circle cx=\"1032\" cy=\"500\" r=\"10\" fill=\"#b9e9ff\"/>", 1032, 500, .2) + fx$1("confetti", "<circle cx=\"253\" cy=\"626\" r=\"8\" fill=\"#b9e9ff\"/>", 253, 626, .7);
 		case "gold": return star(462, 902, .65, "#fff0b1") + star(831, 952, .42, "#fff0b1");
 		case "porcelain": return porcelainHairpin(uid) + star(839, 962, .45, "#fff") + star(406, 415, .32, "#fff");
@@ -1075,9 +1106,9 @@ var palettes = {
 		"#b937f8"
 	],
 	melting: [
-		"#de7552",
-		"#f58c68",
-		"#ffaf8c"
+		"#182940",
+		"#304c65",
+		"#546778"
 	],
 	sick: [
 		"#387158",
@@ -1242,6 +1273,22 @@ function createSkinMotion(svg) {
 	return function renderSkinMotion(time = 0, active = false) {
 		const t = active ? time / 1e3 : 0;
 		for (const { node, kind, x, y, phase } of parts) {
+			if (kind === "flame") {
+				const lean = 26 * Math.sin(t * 5.3) + 8 * Math.sin(t * 11.7);
+				const rise = 25 * Math.sin(t * 7.1) + 9 * Math.sin(t * 12.3);
+				const curl = 19 * Math.sin(t * 5.3 - .7) * Math.min(1, t * 3);
+				node.firstElementChild.setAttribute("d", blazeFlameOutline({
+					lean,
+					rise,
+					curl,
+					sideLean: 17 * Math.sin(t * 6.7) + 5 * Math.sin(t * 13.1),
+					sideRise: 22 * Math.sin(t * 8.3) + 7 * Math.sin(t * 14.7),
+					leftLean: 12 * Math.sin(t * 7.7),
+					leftRise: 17 * Math.sin(t * 9.1)
+				}));
+				node.lastElementChild.setAttribute("d", blazeFlameCore(17 * Math.sin(t * 6.1) + 5 * Math.sin(t * 12.7), 23 * Math.sin(t * 8.9), 13 * Math.sin(t * 7.3)));
+				continue;
+			}
 			const wave = Math.sin(t * Math.PI * 2 / 3.6 + phase), slow = Math.sin(t * Math.PI * 2 / 5.2 + phase);
 			let dx = 0, dy = 0, sx = 1, sy = 1, rotate = 0, opacity = kind === "kintsugi-glow" ? 0 : kind === "turbo-glow" ? .72 : kind === "turbo-charge" ? .18 : kind === "turbo-spark" ? .82 : 1;
 			if (active) switch (kind) {
@@ -1377,11 +1424,6 @@ function createSkinMotion(svg) {
 					opacity = .85 * clamp(p / .14) * clamp((1 - p) / .25);
 					break;
 				}
-				case "flame":
-					sx = 1 + wave * .018;
-					sy = 1 + wave * .045;
-					rotate = slow * .6;
-					break;
 				case "ember": {
 					const p = (t / 3.8 + phase) % 1;
 					dx = 8 * Math.sin(p * Math.PI);
@@ -1527,8 +1569,8 @@ var SKIN_MOTIONS = {
 		1.2
 	],
 	melting: [
-		"Soft settle",
-		"软软落定",
+		"Shelter the flame",
+		"护住火光",
 		"settle",
 		2
 	],
@@ -1921,7 +1963,542 @@ function makeSeriesSkin(host, id, uid, { jadeDragon = true } = {}) {
 	} };
 }
 //#endregion
-//#region src/series/catalog.js
+//#region src/myths/catalog.js
+var myths = [
+	{
+		id: "anubis",
+		name: "Anubis",
+		zh: "阿努比斯",
+		origin: "Egyptian mythology",
+		role: "A quiet guardian",
+		colors: [
+			"#18233c",
+			"#303b52",
+			"#687387"
+		],
+		accent: "#b58a43",
+		scene: ["#eee6d6", "#d6c8b0"],
+		night: ["#182237", "#263447"],
+		note: "Tall jackal ears, a lapis-and-gold collar, and a gently swaying ankh."
+	},
+	{
+		id: "horus",
+		name: "Horus",
+		zh: "荷鲁斯",
+		origin: "Egyptian mythology",
+		role: "A little sky keeper",
+		colors: [
+			"#193b79",
+			"#326ba4",
+			"#83b6c4"
+		],
+		accent: "#547ba4",
+		scene: ["#e2edf4", "#b8d4e4"],
+		night: ["#122944", "#274b65"],
+		note: "Falcon markings, layered golden feathers, and a small, proud wing stretch."
+	},
+	{
+		id: "athena",
+		name: "Athena",
+		zh: "雅典娜",
+		origin: "Greek mythology",
+		role: "Wisdom, one step at a time",
+		colors: [
+			"#526252",
+			"#7f9075",
+			"#c7cbb0"
+		],
+		accent: "#7f7950",
+		scene: ["#edf0e5", "#d5ddc6"],
+		night: ["#222d2a", "#3a4840"],
+		note: "A fitted bronze helmet, an olive cloak, and an owl who peeks out to say hello."
+	},
+	{
+		id: "poseidon",
+		name: "Poseidon",
+		zh: "波塞冬",
+		origin: "Greek mythology",
+		role: "A gentler kind of tide",
+		colors: [
+			"#276b69",
+			"#53a99b",
+			"#b0ddd0"
+		],
+		accent: "#42857d",
+		scene: ["#dff0ea", "#b8dad1"],
+		night: ["#163532", "#28544c"],
+		note: "A coral crown, a miniature trident, and sea-glass bubbles drifting upward."
+	},
+	{
+		id: "artemis",
+		name: "Artemis",
+		zh: "阿尔忒弥斯",
+		origin: "Greek mythology",
+		role: "Follow your own little star",
+		colors: [
+			"#354e60",
+			"#598077",
+			"#a9c4ae"
+		],
+		accent: "#607c91",
+		scene: ["#e8ebf3", "#c6cfdf"],
+		night: ["#192739", "#2a3d51"],
+		note: "A silver crescent, a forest cloak, and a moon bow with a wrapped grip and a golden arrow."
+	},
+	{
+		id: "apollo",
+		name: "Apollo",
+		zh: "阿波罗",
+		origin: "Greek mythology",
+		role: "A little light to carry",
+		colors: [
+			"#b96c3e",
+			"#df9c61",
+			"#f4ce93"
+		],
+		accent: "#b77c3c",
+		scene: ["#fff0d5", "#f2d3a8"],
+		night: ["#372d32", "#60443a"],
+		note: "A sunburst diadem, warm apricot plumage, and a tiny lyre with softly glowing strings."
+	},
+	{
+		id: "zeus",
+		name: "Zeus",
+		zh: "宙斯",
+		origin: "Greek mythology",
+		role: "A little courage in the clouds",
+		colors: [
+			"#4a6285",
+			"#8faac1",
+			"#e1ebef"
+		],
+		accent: "#7185a1",
+		scene: ["#edf1f6", "#c3d1e1"],
+		night: ["#19253a", "#354961"],
+		note: "A golden laurel, a cloud-white sash, and a bold little lightning bolt with a gentle glint."
+	},
+	{
+		id: "medusa",
+		name: "Medusa",
+		zh: "美杜莎",
+		origin: "Greek mythology",
+		role: "A softer side of the legend",
+		colors: [
+			"#163e38",
+			"#3f7964",
+			"#98ba88"
+		],
+		accent: "#8b8455",
+		scene: ["#eaf0e1", "#c9d5b9"],
+		night: ["#1d302b", "#3c5140"],
+		note: "A crown of five curled serpents, emerald plumage, and a delicate jade scale pattern."
+	},
+	{
+		id: "hades",
+		name: "Hades",
+		zh: "哈迪斯",
+		origin: "Greek mythology",
+		role: "Even the shadows need a friend",
+		colors: [
+			"#242132",
+			"#514059",
+			"#948095"
+		],
+		accent: "#7b668a",
+		scene: ["#e9e4ed", "#c9bdcf"],
+		night: ["#211c2d", "#42334d"],
+		note: "An obsidian crown, a plum cloak, and the three-headed shadow of Cerberus watching quietly behind."
+	}
+];
+var zh = {
+	"Compare previous": "对比上一版",
+	"Character eyes": "神话眼色",
+	"Previous": "上一版",
+	"Refitted": "重新贴合",
+	"New design": "新增造型",
+	"Every look keeps Classic’s eye shapes, highlights, beak, and proportions.": "每款造型都保留经典 Nivo 的眼形、高光、鸟喙和比例。",
+	"Mythic Edition": "神话系列",
+	"Nine little legends.": "九位小小传奇。",
+	"A familiar face. A world of stories.": "熟悉的面孔，新的传说。",
+	"Greek and Egyptian stories, imagined as nine little Nivos.": "来自希腊与埃及的故事，化作九只小小 Nivo。",
+	"Collection study": "系列预览",
+	"Replay together": "同步重播",
+	"Pause": "暂停",
+	"Play": "播放",
+	"Day": "日间",
+	"Midnight": "午夜",
+	"Preview controls": "预览控制",
+	"Matching icon": "配套图标",
+	"Greek mythology": "希腊神话",
+	"Egyptian mythology": "埃及神话",
+	"Classic": "经典",
+	"The original, kept close.": "始终保留最初的模样。",
+	"Every look keeps Classic’s original face, eyes, beak, and proportions.": "每款造型都保留经典 Nivo 原有的面孔、眼睛、鸟喙和比例。",
+	"Design preview · Prices and unlocks are not assigned yet.": "设计预览 · 价格与解锁方式尚未设定。",
+	"A quiet guardian": "安静的守护者",
+	"A little sky keeper": "小小天空守护者",
+	"Wisdom, one step at a time": "一步一步，积攒智慧",
+	"A gentler kind of tide": "温柔的潮汐",
+	"Follow your own little star": "追随属于你的小星星",
+	"A little light to carry": "带上一点光",
+	"Even the shadows need a friend": "影子也需要一个朋友",
+	"An obsidian crown, a plum cloak, and the three-headed shadow of Cerberus watching quietly behind.": "黑曜石王冠、暗紫色披风，身后是静静守护的三头犬刻耳柏洛斯之影。",
+	"A softer side of the legend": "传说也有温柔的一面",
+	"A crown of five curled serpents, emerald plumage, and a delicate jade scale pattern.": "五条卷曲小蛇组成的冠冕、翡翠色羽毛，还有细致的玉色鳞纹。",
+	"A little courage in the clouds": "云端的一点勇气",
+	"A golden laurel, a cloud-white sash, and a bold little lightning bolt with a gentle glint.": "金色月桂冠、云白色绶带，还有轻轻闪光的小闪电。",
+	"Tall jackal ears, a lapis-and-gold collar, and a gently swaying ankh.": "高高的胡狼耳，青金石与黄金项圈，以及轻轻摇摆的生命之符。",
+	"Falcon markings, layered golden feathers, and a small, proud wing stretch.": "猎鹰纹饰、层叠金羽，再自豪地舒展一下翅膀。",
+	"A fitted bronze helmet, an olive cloak, and an owl who peeks out to say hello.": "贴合的青铜头盔、橄榄色披风，还有探头打招呼的小猫头鹰。",
+	"A coral crown, a miniature trident, and sea-glass bubbles drifting upward.": "珊瑚王冠、迷你三叉戟，还有缓缓升起的海玻璃色气泡。",
+	"A silver crescent, a forest cloak, and a moon bow with a wrapped grip and a golden arrow.": "银色月牙、森林披风，还有带缠绕握柄和金色箭矢的月光弓。",
+	"A sunburst diadem, warm apricot plumage, and a tiny lyre with softly glowing strings.": "日芒头冠、温暖杏色羽毛，以及琴弦柔柔发光的小里拉琴。"
+};
+for (const myth of myths) zh[myth.name] = myth.zh;
+Object.assign(zh, {
+	"Golden ward": "金色守护",
+	"The ankh lights up as a golden ward expands behind Anubis.": "生命之符亮起，金色护盾在阿努比斯身后展开。",
+	"Sky wings": "天空之翼",
+	"Golden wings open as Horus rises above a trail of feathers.": "金色羽翼展开，荷鲁斯随飘落的羽毛轻轻升起。",
+	"Owl’s ward": "灵鸮守护",
+	"A shield of light and olive leaves gathers around Athena and her owl.": "光之盾与橄榄叶环绕雅典娜和她的小猫头鹰。",
+	"Tide call": "潮汐召唤",
+	"The trident lifts, drawing a curling wave and a spray of sea glass.": "三叉戟举起，唤来卷曲的浪潮与海玻璃般的水珠。",
+	"Moonshot": "月光之箭",
+	"Artemis draws her silver bow and releases an arrow toward the moon.": "阿尔忒弥斯拉开银弓，向月亮射出一支箭。",
+	"Sun song": "太阳之歌",
+	"A golden melody rises from the lyre as the sun opens behind Apollo.": "金色旋律从里拉琴升起，阿波罗身后绽开日光。",
+	"Thunder call": "雷霆召唤",
+	"Storm clouds gather and a golden lightning fork answers Zeus’s bolt.": "雷云汇聚，一道金色闪电回应宙斯手中的雷霆。",
+	"Stone spell": "石之咒",
+	"The snakes stir as jade ripples lift little stone fragments into the air.": "小蛇轻轻摆动，翡翠色涟漪托起一片片碎石。",
+	"Shadow guardian": "暗影守护",
+	"Cerberus grows behind Hades as a violet gate and quiet embers appear.": "紫色门影与微光浮现，刻耳柏洛斯在哈迪斯身后展开守护。",
+	"View {name} power": "查看{name}的专属能力",
+	"View power": "查看专属能力",
+	"Replay power": "重播能力",
+	"Close preview": "关闭预览",
+	"Power preview": "能力预览",
+	"Still preview": "静态预览",
+	"Motion is reduced on this device.": "此设备已开启减少动态效果。",
+	"Sound off": "声音关闭",
+	"Sound on": "声音开启",
+	"Ready to replay": "可以再次播放",
+	"Playing": "播放中",
+	"Paused": "已暂停",
+	"Tap a character to see their power.": "点击角色，查看专属能力。",
+	"Previous look": "上一版造型"
+});
+Object.assign(zh, {
+	"Home backgrounds": "首页背景",
+	"Preview Home": "预览首页",
+	"Choose a character": "选择角色",
+	"Background only": "仅看背景",
+	"Show app layout": "显示首页布局",
+	"Save background": "保存背景",
+	"Home layout study. Your goals stay in focus, with scenery around the edges.": "首页布局预览。景色环绕四周，让目标始终清晰。",
+	"A little progress, every day": "每天进步一点点",
+	"Today": "今天",
+	"Your next small step": "你的下一个小步骤",
+	"Read a little": "读一点书",
+	"Read two pages": "读两页书",
+	"Log action": "记录行动",
+	"Home": "首页",
+	"Rewards": "奖励",
+	"Profile": "我的",
+	"Sands of eternity": "永恒之沙",
+	"Warm dunes, sandstone gateways, and a sky of tiny gold stars.": "温暖沙丘、砂岩门廊，还有点点金色星光。",
+	"Above the Nile": "尼罗河之上",
+	"A wide blue river, sunlit cliffs, and papyrus beneath a winged sun.": "宽阔蓝河、日照崖壁，翼日之下摇曳着纸莎草。",
+	"The olive courtyard": "橄榄庭院",
+	"Pale columns, silver olive branches, and a peaceful mosaic courtyard.": "浅色石柱、银绿橄榄枝，还有宁静的马赛克庭院。",
+	"The coral sanctuary": "珊瑚圣殿",
+	"Sunbeams reach an underwater temple through turquoise water and coral.": "阳光穿过碧蓝海水与珊瑚，照向水下神殿。",
+	"The silver grove": "银月林间",
+	"A crescent moon watches over pine trees, silver leaves, and a still lake.": "弯月守望松林、银色叶片与静谧湖面。",
+	"The golden terrace": "金色露台",
+	"Warm sunshine, laurel trees, and marble steps above a golden valley.": "暖阳、月桂与大理石台阶，俯瞰金色山谷。",
+	"A palace in the clouds": "云上宫殿",
+	"Marble pillars and quiet thunderclouds float above the distant mountains.": "大理石柱与宁静雷云，漂浮在远山之上。",
+	"The jade garden": "翡翠花园",
+	"Ivy winds through weathered pillars, jade stones, and a mossy garden.": "常春藤绕过斑驳石柱、玉石与苔藓花园。",
+	"The quiet underworld": "静谧冥界",
+	"An obsidian gateway, a violet river, and soft lanterns light the way home.": "黑曜石门、紫色河流与柔和灯火，照亮归途。"
+});
+//#endregion
+//#region src/flowers/editions.js
+var newEditions = [
+	{
+		id: "white-lotus",
+		name: "White Lotus",
+		zh: "白荷",
+		title: "Moonlit Lotus",
+		colors: [
+			"#f4f5e7",
+			"#b5d4cb",
+			"#4f8f87"
+		],
+		accent: "#39786d",
+		note: "Pearl-to-teal plumage and an upright lotus fan above a still pond.",
+		scene: [
+			"#8aa6ba",
+			"#bdcedb",
+			"#7ea9a2"
+		],
+		night: [
+			"#142b3e",
+			"#244957",
+			"#345f62"
+		]
+	},
+	{
+		id: "tree-peony",
+		name: "Tree Peony",
+		zh: "牡丹",
+		title: "Peony Courtyard",
+		colors: [
+			"#401e4a",
+			"#782752",
+			"#c06991"
+		],
+		accent: "#9a3b65",
+		note: "Deep mulberry plumage and a full magenta peony in a moon-gate courtyard.",
+		scene: [
+			"#f4dfd9",
+			"#f8efdf",
+			"#b4bc9c"
+		],
+		night: [
+			"#32243d",
+			"#583b50",
+			"#775866"
+		]
+	},
+	{
+		id: "magnolia",
+		name: "Magnolia",
+		zh: "玉兰",
+		title: "Magnolia After Rain",
+		colors: [
+			"#f8f5f3",
+			"#dfd6eb",
+			"#a59dbc"
+		],
+		accent: "#776a9c",
+		note: "Porcelain-lilac plumage and sculpted ivory magnolia cups after rain.",
+		scene: [
+			"#94a8bb",
+			"#becbd5",
+			"#b5c0ca"
+		],
+		night: [
+			"#242b49",
+			"#3b4860",
+			"#646c82"
+		]
+	},
+	{
+		id: "orchid",
+		name: "Orchid",
+		zh: "兰花",
+		title: "Orchid Rain",
+		colors: [
+			"#cee0d9",
+			"#6d9e94",
+			"#315e61"
+		],
+		accent: "#4a786b",
+		note: "Ink-jade plumage, a slender orchid spray, and long ribbon leaves.",
+		scene: [
+			"#9eaf98",
+			"#c2cfb3",
+			"#9db5a1"
+		],
+		night: [
+			"#182e2b",
+			"#2a4842",
+			"#4a645a"
+		]
+	},
+	{
+		id: "osmanthus",
+		name: "Osmanthus",
+		zh: "桂花",
+		title: "Osmanthus Moon",
+		colors: [
+			"#fff0ce",
+			"#e7c57d",
+			"#b18b51"
+		],
+		accent: "#9a702c",
+		note: "Honey-gold plumage and tiny four-petal clusters under an autumn moon.",
+		scene: [
+			"#aebfa8",
+			"#d0dbc2",
+			"#c2ab78"
+		],
+		night: [
+			"#302a36",
+			"#57434a",
+			"#8b6a49"
+		]
+	},
+	{
+		id: "crabapple",
+		name: "Flowering Crabapple",
+		zh: "海棠",
+		title: "Crabapple Dawn",
+		colors: [
+			"#fff1d9",
+			"#efbd9e",
+			"#cf846f"
+		],
+		accent: "#a55578",
+		note: "Apricot plumage and a hanging coral bud spray beside a dawn-lit lattice.",
+		scene: [
+			"#bda6b6",
+			"#dec8d0",
+			"#c0b49b"
+		],
+		night: [
+			"#34263e",
+			"#5f3c55",
+			"#7f6175"
+		]
+	},
+	{
+		id: "peony",
+		name: "Peony",
+		zh: "芍药",
+		title: "Dew-kissed Peony",
+		colors: [
+			"#eee0ef",
+			"#c6a0c8",
+			"#8e658f"
+		],
+		accent: "#ac4f72",
+		note: "Dusty mauve plumage and a wide, open blush bloom with a golden heart.",
+		scene: [
+			"#adbfba",
+			"#d0dbd0",
+			"#aeb9ac"
+		],
+		night: [
+			"#322c45",
+			"#514359",
+			"#78637b"
+		]
+	},
+	{
+		id: "spider-lily",
+		name: "Red Spider Lily",
+		zh: "彼岸花",
+		title: "Crimson Dusk",
+		colors: [
+			"#1f2948",
+			"#343c66",
+			"#666084"
+		],
+		accent: "#aa3b50",
+		note: "Midnight-indigo plumage and fine crimson curls above a misty dusk river.",
+		scene: [
+			"#c3b7c3",
+			"#e5c6c4",
+			"#8a7484"
+		],
+		night: [
+			"#171c30",
+			"#35283e",
+			"#603b51"
+		]
+	}
+];
+var firstScenes = {
+	"plum-blossom": {
+		title: "Plum Blossom in Snow",
+		scene: [
+			"#aaa6bf",
+			"#dad1df",
+			"#bcc7d5"
+		],
+		night: [
+			"#202e47",
+			"#3a506e",
+			"#78899f"
+		]
+	},
+	jasmine: {
+		title: "Jasmine Morning",
+		scene: [
+			"#97b0ae",
+			"#c4d5cd",
+			"#9eb8a0"
+		],
+		night: [
+			"#202e30",
+			"#354846",
+			"#65806a"
+		]
+	},
+	camellia: {
+		title: "Camellia Garden",
+		scene: [
+			"#e8d8d6",
+			"#f6e9df",
+			"#9cb5a4"
+		],
+		night: [
+			"#282a38",
+			"#4d3848",
+			"#79505d"
+		]
+	}
+};
+//#endregion
+//#region src/flowers/catalog.js
+var flowers = [
+	{
+		id: "plum-blossom",
+		name: "Plum Blossom",
+		zh: "梅花",
+		colors: [
+			"#edf5f7",
+			"#bdd7e4",
+			"#7094b7"
+		],
+		accent: "#a34767",
+		note: "Icy blue plumage, a pink five-petal branch, and fresh winter snow."
+	},
+	{
+		id: "jasmine",
+		name: "Jasmine",
+		zh: "茉莉",
+		colors: [
+			"#fff8df",
+			"#e4e9bd",
+			"#9cb982"
+		],
+		accent: "#507554",
+		note: "Warm cream plumage and a trailing spray of small white jasmine flowers."
+	},
+	{
+		id: "camellia",
+		name: "Camellia",
+		zh: "山茶",
+		colors: [
+			"#842d31",
+			"#bd4c49",
+			"#ee9478"
+		],
+		accent: "#a4384d",
+		note: "Terracotta plumage, a compact coral rosette, and glossy evergreen leaves."
+	},
+	...newEditions
+].map((f) => ({
+	...firstScenes[f.id],
+	...f
+}));
+myths.map((myth) => myth.id), flowers.map((flower) => flower.id);
 var SERIES_WORLDS = {
 	porcelain: {
 		day: ["#edf5fe", "#f9f8f1"],
@@ -1966,11 +2543,11 @@ var SERIES_WORLDS = {
 		note: "Soft rain, little puddles, and a companion for cloudy days."
 	},
 	melting: {
-		day: ["#fae7dc", "#fff4e9"],
-		night: ["#36272c", "#493336"],
-		ink: "#e3a17f",
-		motif: "ripple",
-		note: "Peach sorbet, melting drips, and ripples that slowly settle."
+		day: ["#c9d9df", "#f3e4c9"],
+		night: ["#192b41", "#354f60"],
+		ink: "#ce985d",
+		motif: "spark",
+		note: "A watch hut in a snowy pass. A copper lantern glows beside the door."
 	},
 	blaze: {
 		day: ["#ffe7ce", "#fff6e8"],
@@ -2052,94 +2629,47 @@ var SERIES_WORLDS = {
 };
 var hasSeriesWorld = (id) => Object.hasOwn(SERIES_WORLDS, id);
 //#endregion
+//#region src/assets/emberkeeper.svg?raw
+var emberkeeper_default = "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 256 256\">\n  <defs>\n    <linearGradient id=\"night\" x2=\".65\" y2=\"1\"><stop stop-color=\"#182940\"/><stop offset=\".62\" stop-color=\"#304c65\"/><stop offset=\"1\" stop-color=\"#546778\"/></linearGradient>\n    <radialGradient id=\"light\"><stop stop-color=\"#ffc176\" stop-opacity=\".94\"/><stop offset=\".46\" stop-color=\"#ffab56\" stop-opacity=\".46\"/><stop offset=\"1\" stop-color=\"#ff9c4a\" stop-opacity=\"0\"/></radialGradient>\n    <linearGradient id=\"wool\" x2=\".8\" y2=\"1\"><stop stop-color=\"#29445a\"/><stop offset=\".54\" stop-color=\"#47727b\"/><stop offset=\"1\" stop-color=\"#223e55\"/></linearGradient>\n    <linearGradient id=\"copper\" x2=\".82\" y2=\"1\"><stop stop-color=\"#b06647\"/><stop offset=\".45\" stop-color=\"#f9c384\"/><stop offset=\".7\" stop-color=\"#c18157\"/><stop offset=\"1\" stop-color=\"#82503f\"/></linearGradient>\n    <linearGradient id=\"glass\" x2=\".3\" y2=\"1\"><stop stop-color=\"#814939\"/><stop offset=\".55\" stop-color=\"#f2a052\"/><stop offset=\"1\" stop-color=\"#ffe098\"/></linearGradient>\n  </defs>\n  <rect data-sky=\"\" width=\"256\" height=\"256\" fill=\"url(#night)\"/>\n  <g data-portrait=\"\">\n    <path data-scarf-tails=\"\" d=\"M42 173Q63 193 106 201L69 225Q45 224 31 211L43 198Q38 187 42 173ZM123 202Q174 200 214 172L226 205Q201 223 154 226Z\" fill=\"url(#wool)\" stroke=\"#203b50\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n    <image xlink:href=\"CLASSIC_FACE\" width=\"256\" height=\"256\"/>\n    <g data-scarf=\"\" stroke-linejoin=\"round\">\n      <path d=\"M17 143C35 177 70 193 126 195C178 197 219 177 240 143C238 160 228 177 213 188C185 209 149 213 125 212C70 211 34 191 20 164Q15 155 17 143Z\" fill=\"url(#wool)\" stroke=\"#213d50\" stroke-width=\"1.7\"/>\n      <path d=\"M27 162C47 188 81 204 126 205C164 205 205 195 227 166\" fill=\"none\" stroke=\"#93b6af\" stroke-width=\"1.7\" stroke-dasharray=\"3.4 4.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"141\" cy=\"203\" r=\"4.2\" fill=\"url(#copper)\" stroke=\"#674a3d\" stroke-width=\"1\"/>\n    </g>\n  </g>\n  <g transform=\"translate(5 34)\">\n  <g data-lantern=\"\">\n    <ellipse data-glow=\"\" cx=\"203\" cy=\"183\" rx=\"67\" ry=\"70\" fill=\"url(#light)\"/>\n    <g stroke=\"#593c38\" stroke-width=\"2.7\" stroke-linejoin=\"round\">\n      <path d=\"M188 151Q179 133 190 121Q202 111 213 122Q222 132 215 151\" fill=\"none\" stroke-width=\"6\"/>\n      <path d=\"M188 148Q182 132 192 123Q202 115 212 125\" fill=\"none\" stroke=\"#dfa375\" stroke-width=\"2.4\"/>\n      <path d=\"M181 157H224L221 199Q204 211 185 199Z\" fill=\"url(#glass)\"/>\n      <path data-flame=\"\" d=\"M204 197C187 194 190 184 195 176Q195 183 200 184Q204 176 201 164C218 176 219 192 204 197Z\" fill=\"#fff1ac\" stroke=\"none\"/>\n      <path d=\"M187 158L190 198M219 158L216 198\" stroke=\"url(#copper)\" stroke-width=\"3.2\"/>\n      <path d=\"M175 158L186 146L192 142H213L219 147L230 158Q204 164 175 158Z\" fill=\"url(#copper)\"/>\n      <path d=\"M184 198Q203 204 222 198L225 205Q207 215 182 207Z\" fill=\"url(#copper)\"/>\n    </g>\n  </g>\n  </g>\n</svg>\n";
+//#endregion
 //#region src/nivoMelting.js
-function icecreamArtwork(uid) {
-	return `<g data-accessory="melting-icecream">
-  <defs>
-   <linearGradient id="${uid}-scoop" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fff2d8"/><stop offset=".55" stop-color="#ffd8ba"/><stop offset="1" stop-color="#f4b492"/></linearGradient>
-   <linearGradient id="${uid}-cone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6d494"/><stop offset="1" stop-color="#dba060"/></linearGradient>
-   <clipPath id="${uid}-waffle"><path d="M721 254Q773 278 830 288L829 155Q828 147 822 153Z"/></clipPath>
-  </defs>
-  <path d="M721 254Q773 278 830 288L829 155Q828 147 822 153Z" fill="url(#${uid}-cone)" stroke="#d69d65" stroke-width="4" stroke-linejoin="round"/>
-  <g clip-path="url(#${uid}-waffle)" fill="none" stroke="#c58a53" stroke-width="4" opacity=".6">
-   <path d="M712 190 858 264M706 220 851 294M732 170 858 234M759 150 858 204M726 300 847 171M706 278 827 149M751 312 872 183"/>
-  </g>
-  <path d="M730 253 818 170" stroke="#ffe5b3" stroke-width="5" stroke-linecap="round" opacity=".75"/>
-  <path d="M667 322C653 304 665 282 686 280C689 255 715 244 738 254C754 231 787 233 804 251C833 242 861 259 864 285C890 287 906 310 895 332C915 354 894 376 873 369C860 387 835 381 822 367Q809 363 808 383L807 398Q805 412 793 410Q781 409 782 394L784 371Q764 375 745 366Q733 364 732 379L730 389Q726 403 715 398Q705 395 710 380L713 363C688 372 671 360 675 345Q652 343 667 322Z" fill="url(#${uid}-scoop)"/>
-  <path d="M686 296Q694 275 718 278M750 263Q771 251 789 265M848 283Q867 286 872 303" fill="none" stroke="#fff8e9" stroke-width="10" stroke-linecap="round" opacity=".85"/>
-  <path d="M683 337Q698 345 712 337M752 347Q767 351 779 343M836 347Q851 353 864 345" fill="none" stroke="#ecaa8d" stroke-width="5" stroke-linecap="round" opacity=".6"/>
- </g>`;
+function keeperArtwork(uid, face = "") {
+	return emberkeeper_default.replaceAll("id=\"", "id=\"" + uid + "-").replaceAll("url(#", "url(#" + uid + "-").replace(/<rect data-sky[^>]+\/>/, "").replace(/<image[^>]+\/>/, face ? "<image href=\"" + face + "\" width=\"256\" height=\"256\"/>" : "");
+}
+function keeperHomeScarf(uid) {
+  return `
+    <path d="M388 758Q431 774 469 784L433 860Q404 858 385 846L391 812L372 824L363 816Z" fill="url(#${uid}-wool)" stroke="#243e50" stroke-width="5"/>
+    <path d="M327 665C354 745 434 789 551 784C694 788 845 732 915 612Q927 591 931 566Q946 584 942 606C931 722 743 829 560 829C441 832 352 797 328 729Q317 698 327 665Z" fill="url(#${uid}-wool)" stroke="#243e50" stroke-width="5"/>
+    <path d="M337 709C377 794 460 816 557 815C707 815 855 746 915 657" fill="none" stroke="#98b9b0" stroke-width="4.4" stroke-dasharray="9 12" stroke-linecap="round"/>
+    <circle cx="648" cy="807" r="10" fill="url(#${uid}-copper)" stroke="#684c40" stroke-width="3"/>`;
 }
 function mountMeltingSkin(svg, uid) {
-	svg.querySelector("defs").insertAdjacentHTML("beforeend", `<linearGradient id="${uid}-frost" gradientUnits="userSpaceOnUse" x1="0" y1="845" x2="0" y2="1080"><stop stop-color="#edf8fa" stop-opacity="0"/><stop offset=".3" stop-color="#edf8fa" stop-opacity=".12"/><stop offset=".68" stop-color="#e2f3f6" stop-opacity=".8"/><stop offset="1" stop-color="#c4e6ed"/></linearGradient>`);
-	applyClassicCoat(svg, uid, ["#de7958", "#ffc39a"], `<rect y="845" width="1254" height="409" fill="url(#${uid}-frost)"/>`);
-	const motion = svg.querySelector("[data-part=\"motion\"]");
-	motion.insertAdjacentHTML("beforeend", icecreamArtwork(uid));
-	motion.insertAdjacentHTML("afterbegin", `<g data-accessory="thaw-edge" fill="#c4e6ed">
-  <path d="M466 1018Q491 1028 516 1037L509 1071Q506 1089 490 1087Q473 1085 474 1069Z"/>
-  <path d="M602 1042H665L657 1091Q653 1113 632 1111Q611 1109 610 1090Z"/>
-  <path d="M748 1010 798 993 789 1044Q786 1064 769 1065Q752 1064 752 1047Z"/>
- </g>`);
-	motion.insertAdjacentHTML("beforeend", `<g data-accessory="thaw-drop" transform="translate(776 1077)"><path d="M0-12C-4-5-11 2-11 8A11 11 0 0 0 11 8C11 2 4-5 0-12Z" fill="#c4e9f1"/><path d="M-4 5V9" stroke="white" stroke-width="3" stroke-linecap="round"/></g>`);
-	const ground = document.createElementNS("http://www.w3.org/2000/svg", "g");
-	ground.innerHTML = "<ellipse cx=\"636\" cy=\"1165\" rx=\"207\" ry=\"26\" fill=\"#b8dce5\" opacity=\".4\"/><ellipse data-ripple cx=\"776\" cy=\"1165\" rx=\"25\" ry=\"5\" fill=\"none\" stroke=\"#a3d5e2\" stroke-width=\"4\" opacity=\".4\"/>";
-	motion.before(ground);
-	const drop = motion.querySelector("[data-accessory=\"thaw-drop\"]"), ripple = ground.querySelector("[data-ripple]");
-	motion.after(drop);
-	const clamp = (value) => Math.max(0, Math.min(1, value));
-	const smooth = (value) => {
-		const p = clamp(value);
-		return p * p * (3 - 2 * p);
-	};
-	const lowerParts = [
-		motion.querySelector("[data-accessory=\"thaw-edge\"]"),
-		drop,
-		ground
-	];
-	let release = null, previousTime = -1;
+	applyClassicCoat(svg, uid, ["#263f55", "#617d85"], "");
+	const body = svg.querySelector("[data-part=\"body\"]");
+	const flipper = svg.querySelector("[data-part=\"right-flipper\"]");
+	const art = new DOMParser().parseFromString(keeperArtwork(uid + "-keeper"), "image/svg+xml");
+	svg.querySelector("defs").append(...Array.from(art.querySelector("defs").children));
+	const scarf = art.querySelector("[data-scarf]");
+	scarf.innerHTML = keeperHomeScarf(uid + "-keeper");
+	body.append(scarf);
+	const lantern = art.querySelector("[data-lantern]");
+	const holder = lantern.parentNode;
+	holder.setAttribute("transform", "translate(1054 847) scale(2.05) translate(-202 -118)");
+	flipper.prepend(holder);
+	const glow = lantern.querySelector("[data-glow]");
 	return (time, active, peek = false) => {
-		for (const node of lowerParts) node.setAttribute("visibility", peek ? "hidden" : "visible");
-		const p = time % 4400 / 4400;
-		const attached = new DOMPoint(776, 1077).matrixTransform(motion.transform.baseVal.consolidate().matrix);
-		if (time < previousTime || p < .3) release = null;
-		previousTime = time;
-		if (!release && p >= .3) release = {
-			x: attached.x,
-			y: attached.y
-		};
-		const origin = release || attached;
-		const grow = smooth(p / .3), fall = clamp((p - .3) / .2), land = smooth((p - .5) / .06);
-		let x = attached.x, y = attached.y, sx = .15 + .85 * grow, sy = .15 + .85 * grow, opacity = smooth(p / .12);
-		if (p >= .3) {
-			x = origin.x;
-			y = origin.y + (1144 - origin.y) * fall * fall + 18 * land;
-			sx = 1 - .12 * Math.sin(fall * Math.PI) + .45 * land;
-			sy = 1 + .18 * Math.sin(fall * Math.PI) - .85 * land;
-			opacity = 1 - land;
-		}
-		if (!active) {
-			x = attached.x;
-			y = attached.y;
-			sx = .7;
-			sy = .7;
-			opacity = .75;
-		}
-		drop.setAttribute("transform", `translate(${x} ${y}) scale(${sx} ${sy})`);
-		drop.setAttribute("opacity", opacity);
-		const spread = clamp((p - .5) / .38), expansion = 1 - (1 - spread) ** 3;
-		ripple.setAttribute("cx", String(origin.x));
-		ripple.setAttribute("rx", String(8 + 44 * expansion));
-		ripple.setAttribute("ry", String(2 + 7 * expansion));
-		ripple.setAttribute("opacity", active ? .55 * smooth(spread / .14) * (1 - smooth(spread)) : .3);
+		const phase = active ? time / 640 : 0;
+		holder.setAttribute("visibility", peek ? "hidden" : "visible");
+		lantern.setAttribute("transform", "rotate(" + Math.sin(phase) * 3.5 + " 202 118)");
+		glow.setAttribute("opacity", String(.84 + .12 * Math.cos(phase * 2)));
 	};
 }
 function meltingPose(pose, time) {
-	const settle = Math.sin(time % 4400 / 4400 * Math.PI) ** 2;
+	const shelter = (1 - Math.cos(time / 1050)) / 2;
 	return {
 		...pose,
-		y: pose.y + 6 * settle,
-		sx: pose.sx * (1 + .012 * settle),
-		sy: pose.sy * (1 - .01 * settle)
+		x: pose.x + 4 * shelter,
+		rotate: (pose.rotate || 0) + 2 * shelter
 	};
 }
 //#endregion
@@ -2152,7 +2682,7 @@ var skins = {
 		offset: 1.88
 	},
 	melting: {
-		coat: ["#db855c", "#ffc599"],
+		coat: ["#263f55", "#617d85"],
 		duration: 2,
 		period: 9.3,
 		offset: 2.82
@@ -2284,7 +2814,7 @@ var heroLooks = [
 	},
 	{
 		"id": "melting",
-		"name": "Melting"
+		"name": "Emberkeeper"
 	},
 	{
 		"id": "sick",

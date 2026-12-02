@@ -27,10 +27,10 @@
   <meta name="twitter:image" content="https://nivolo.app/assets/og-image-nivo.png" />
   <meta name="twitter:image:alt" content="Nivolo — the cozy habit app, with Nivo the penguin" />
 
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=5" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5" />
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=5" />
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=5" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=feather-flick-20261129" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=feather-flick-20261129" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=feather-flick-20261129" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=feather-flick-20261129" />
   <link rel="apple-touch-icon" href="assets/app-icon.png" />
   <!-- No font preload, on purpose. Measured on a slow phone, preloading the
        two headline fonts brought them in 0.27s sooner but held the first
@@ -53,20 +53,20 @@
     @font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 106.7%; ascent-override: 90.79%; descent-override: 22.61%; line-gap-override: 0%; }
   </style>
   <link rel="stylesheet" href="assets/fonts/nunito.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=20261123-bolder-type" />
+  <link rel="stylesheet" href="styles.css?v=icon-travel-20261130" />
   <link rel="stylesheet" href="assets/contact.css?v=20261123-bolder-type" />
   <link rel="stylesheet" href="assets/plus/dive/motion.css?v=1" />
   <link rel="stylesheet" href="assets/editorial-concept.css?v=20261123-bolder-type" />
-  <link rel="stylesheet" href="assets/app-screens.css?v=6" />
-  <link rel="stylesheet" href="assets/nivo.css?v=20261118-edition-motion" />
+  <link rel="stylesheet" href="assets/app-screens.css?v=7" />
+  <link rel="stylesheet" href="assets/nivo.css?v=20261124-larger-hero" />
   <link rel="stylesheet" href="assets/collection-looks.css?v=20261123-bolder-type" />
-  <link rel="stylesheet" href="assets/app-opals.css?v=4341c62dc7e7" />
+  <link rel="stylesheet" href="assets/app-opals.css?v=9228edbb5ad9" />
   <link rel="stylesheet" href="assets/keepsakes.css?v=20261123-bolder-type" />
   <link rel="stylesheet" href="assets/flower-edition.css?v=20261123-bolder-type" />
   <link rel="stylesheet" href="assets/krill.css?v=4" />
   <link rel="stylesheet" href="assets/early-supporter.css?v=20261110-icon-only" />
   <link rel="stylesheet" href="assets/impact.css?v=20261123-bolder-type" />
-  <link rel="stylesheet" href="assets/first-step-demo.css?v=20261124-goal-emoji" />
+  <link rel="stylesheet" href="assets/home-story.css?v=1" />
 
   <script type="application/ld+json">
 {
@@ -149,7 +149,7 @@
   ]
 }
   </script>
-<!-- Nivolo release: goal-emoji-main-20261124 -->
+<!-- Nivolo release: home-character-motion-20261201 -->
   <link rel="stylesheet" href="assets/mythic-edition.css?v=20261123-bolder-type" />
 </head>
 <body class="short-home premium-home">
@@ -157,7 +157,7 @@
 
   <nav>
     <div class="nav-pill">
-      <a class="logo" href="/"><span class="logo-mark"><img src="assets/nivo-mark.png?v=1" width="128" height="128" alt="" /></span>nivolo</a>
+      <a class="logo" href="/"><span class="logo-mark"><img src="assets/nivo-mark.png?v=feather-flick-20261129" width="128" height="128" alt="" /></span>nivolo</a>
       <div class="nav-links">
         <a class="nav-plain" href="#features">Features</a>
         <a class="nav-plain" href="#pricing">Pricing</a>
@@ -186,7 +186,7 @@
     <h1 class="editorial-lockup" id="editorial-title" aria-label="Nivolo">
       <span>Nivolo</span>
       <span class="editorial-lockup-mark" aria-hidden="true">
-        <span class="site-nivo" data-nivo data-nivo-cycle><svg viewBox="90 40 1120 1120"><image href="assets/nivo-body.webp" width="1254" height="1254" /></svg></span>
+        <span class="site-nivo" data-nivo data-nivo-cycle><svg viewBox="90 40 1120 1120"><image href="assets/nivo-body.webp?v=feather-flick-20261129" width="1254" height="1254" /></svg></span>
       </span>
     </h1>
 
@@ -194,7 +194,7 @@
 
     <div class="editorial-actions">
       <a class="nav-cta btn-moonlit" data-store href="/launch"><span data-live="Get the app" data-soon="Join the launch list" data-site-store-label>Join the launch list</span></a>
-      <a class="editorial-how" href="#try-nivolo" data-site-copy="heroHow">Try a small step ↓</a>
+      <a class="editorial-how" href="#try-nivolo" data-story-copy="link">See how it works ↓</a>
     </div>
 
     <p class="hero-reassurance" data-site-copy="heroReassurance">Free core tools · No account required</p>
@@ -203,49 +203,35 @@
       <button type="button" class="nivo-sound" data-nivo-sound aria-pressed="false"><span aria-hidden="true">♪</span> <span data-nivo-sound-label></span></button>
     </div>
 
-    <article class="editorial-feature editorial-feature--demo" id="try-nivolo" aria-labelledby="editorial-feature-title">
-      <div class="editorial-orb editorial-orb--one" aria-hidden="true"></div>
-      <div class="editorial-orb editorial-orb--two" aria-hidden="true"></div>
-      <div class="editorial-orb editorial-orb--three" aria-hidden="true"></div>
-      <div class="editorial-ribbon editorial-ribbon--one" aria-hidden="true"></div>
-      <div class="editorial-ribbon editorial-ribbon--two" aria-hidden="true"></div>
-
-      <div class="editorial-feature-copy">
-        <p class="editorial-feature-meta" data-site-copy="previewEyebrow">ONE SMALL STEP, TODAY</p>
-        <h2 class="editorial-sticker" id="editorial-feature-title">
-          <span data-site-copy="previewTitleFirst">Starting is</span>
-          <span data-site-copy="previewTitleSecond">the hard part.</span>
-        </h2>
-        <p class="editorial-feature-intro" data-site-copy="previewBody">Give Nivo one small action. See what happens next.</p>
-        <div class="editorial-feature-tags" aria-label="Nivolo highlights">
-          <span data-site-copy="previewStep">One clear step</span>
-          <span data-site-copy="previewStreak">Kinder streaks</span>
-          <span data-site-copy="previewRest">Rest without guilt</span>
-        </div>
-      </div>
-
-      <div class="first-step-demo" data-first-step-demo role="region" aria-labelledby="demo-title">
-        <div class="demo-topline"><span data-demo-copy="eyebrow">A LITTLE PREVIEW</span><span aria-hidden="true">01 — 03</span></div>
-        <div class="demo-scene">
-          <span class="site-nivo demo-nivo" data-nivo data-nivo-cycle data-demo-nivo aria-hidden="true"><svg viewBox="90 40 1120 1120"><image href="assets/nivo-body.webp" width="1254" height="1254" /></svg></span>
-          <p class="demo-message" data-demo-message>Big plans. Tiny first step.</p>
-        </div>
-        <div class="demo-goal-heading"><span class="demo-goal-icon" aria-hidden="true">♫</span><div><p data-demo-copy="example">EXAMPLE GOAL</p><h2 id="demo-title" data-demo-copy="goal">Play my first guitar chord</h2></div></div>
-        <div class="demo-progress-heading"><span data-demo-copy="progress">Your progress</span><span data-demo-count>0 of 3 small steps</span></div>
-        <div class="demo-progress" role="progressbar" aria-label="Your progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span></span></div>
-        <div class="demo-next"><span class="demo-step-check" aria-hidden="true">1</span><div><p data-demo-action-label>YOUR NEXT SMALL STEP</p><h3 data-demo-action>Practise finger placement</h3></div></div>
-        <button class="demo-log btn-moonlit" type="button" data-demo-log disabled>Log my first small step <span aria-hidden="true">→</span></button>
-        <div class="demo-keepsake">
-          <div><p data-demo-shelf-title>A little keepsake, ahead.</p><span data-demo-shelf-note>Finish the goal. Keep its gem.</span></div>
-          <div class="demo-shelf" aria-hidden="true"><span class="demo-shelf-outline"></span><span class="demo-earned-gem" data-app-opal data-opal-goal="first-guitar-chord" data-opal-texture="rings" data-opal-size="64" data-opal-static></span></div>
-        </div>
-        <p class="demo-status" role="status" aria-live="polite" aria-atomic="true"></p>
-        <div class="demo-outcome-link">
-        <a class="demo-own-goal" data-demo-own data-store href="/launch" hidden><span data-demo-copy="ownGoal">Make room for your own goal</span><span aria-hidden="true">↗</span></a>
-        <p class="demo-note" data-demo-copy="note">Just a preview. Your own journey starts in the app.</p>
-        </div>
-      </div>
-    </article>
+    <section class="home-story" id="try-nivolo" aria-labelledby="how">
+      <h2 id="how" data-story-copy="title">Small steps add up.</h2>
+      <ol class="home-story-steps">
+        <li>
+          <div class="story-illustration story-landscape" aria-hidden="true">
+            <img class="story-nivo" src="assets/nivo-body.webp?v=feather-flick-20261129" width="840" height="840" alt="">
+          </div>
+          <h3 data-story-copy="goal">Choose a goal</h3>
+          <p data-story-copy="goalBody">Pick something you’d love to do, like playing your first song on guitar.</p>
+        </li>
+        <li>
+          <div class="story-illustration story-practice" aria-hidden="true">
+            <div class="story-entry"><img src="assets/screens/current-action-card.webp?v=0b50498bef2a" width="786" height="1534" alt=""><span class="story-time" data-story-copy="minutes">15 min</span></div>
+          </div>
+          <h3 data-story-copy="log">Log a little practice</h3>
+          <p data-story-copy="logBody">Practiced chord changes for 15 minutes? That counts.</p>
+        </li>
+        <li>
+          <div class="story-illustration story-keepsake">
+            <button class="story-gem-button step-art--gem" type="button">
+              <span data-app-opal data-opal-size="124" aria-hidden="true"><img src="assets/screens/current-gem-art.webp" width="124" height="124" alt=""></span>
+              <span data-story-copy="another">Try another opal</span>
+            </button>
+          </div>
+          <h3 data-story-copy="keep">Keep the opal</h3>
+          <p data-story-copy="keepBody">When you can play the song, finish the goal. Its opal is yours to keep.</p>
+        </li>
+      </ol>
+    </section>
 
     <div class="editorial-proof" aria-label="Nivolo product facts">
       <span data-site-copy="proofPrivate">Private by default</span>
@@ -288,41 +274,8 @@
     </div>
   </section>
 
-  <section class="section steps-section" id="how">
+  <section class="section steps-section">
     <div class="wrap">
-      <div class="section-head reveal" data-stagger="60">
-        <h2 class="section-title section-title--with-nivo">Three tiny moves.<br />Then <span class="section-nivo-mark section-nivo-mark--approved"><span class="site-nivo" data-nivo aria-label="Nivo" role="img"><svg viewBox="90 40 1120 1120" aria-hidden="true"><image href="assets/nivo-body.webp" width="1254" height="1254" /></svg></span></span> keeps the rhythm.</h2>
-        <p class="section-sub">No setup weekend, no spreadsheet. Give Nivolo one useful action and let the habit grow from there.</p>
-      </div>
-      <ol class="steps reveal" data-stagger="50">
-        <li class="step">
-          <div class="step-art step-art--screen step-art--goal" aria-hidden="true">
-            <img class="step-app-screen" src="assets/screens/current-new-goal.webp?v=12a101f01b83" width="393" height="852" loading="lazy" alt="" />
-          </div>
-          <span class="step-num">1</span>
-          <h3>Name the goal</h3>
-          <p data-site-copy="goalPlanning">Name what matters and choose your next small steps. With Plus, Nivo can draft a plan to help you begin.</p>
-        </li>
-        <li class="step">
-          <div class="step-art step-art--screen step-art--action" aria-hidden="true">
-            <img class="step-app-screen" src="assets/screens/current-action-card.webp?v=c9406ac47cef" width="393" height="852" loading="lazy" alt="" />
-          </div>
-          <span class="step-num">2</span>
-          <h3>Log one action a day</h3>
-          <p>Fifteen minutes of guitar. One short run. Tap it in, earn your Krill, watch the streak grow.</p>
-        </li>
-        <li class="step">
-          <div class="step-art step-art--gem" aria-hidden="true">
-            <span data-app-opal data-opal-goal="gx4" data-opal-texture="rings" data-opal-size="148"></span>
-            <span class="step-spark step-spark--one">✦</span>
-            <span class="step-spark step-spark--two">✦</span>
-            <span class="step-gem-label"><small>Yours to keep</small><b>Goal gem earned</b></span>
-          </div>
-          <span class="step-num">3</span>
-          <h3>Collect the gem</h3>
-          <p>Finish the goal and it becomes a one-of-a-kind gem on your shelf — proof you saw it through.</p>
-        </li>
-      </ol>
       <div class="compact-benefits" id="features">
         <a class="benefit-icon-preview" href="#weather-edition" aria-label="Meet Snowy Nivo"><img src="assets/icons/snowy.png?v=20261109" alt="" width="48" height="48" /></a>
         <div><h3 data-site-copy="kindTitle">Room for real life.</h3><p data-site-copy="kindBody">Take a rest day when you need one. You also get a free weekly freeze to protect your streak.</p></div>
@@ -330,15 +283,15 @@
       <div class="app-screen-preview" aria-label="Inside Nivolo">
         <div class="app-screen-card">
           <span class="app-screen-label"><b>Your day</b><span>01</span></span>
-          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-home.webp?v=85d881d12081" width="393" height="852" loading="lazy" alt="Nivo above the Learn guitar goal and its current step, Play a full song slowly." /></span></span>
+          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-home.webp?v=fbcea4cd9bfe" width="393" height="852" loading="lazy" alt="Nivo above the Learn guitar goal and its current step, Play a full song slowly." /></span></span>
         </div>
         <div class="app-screen-card">
           <span class="app-screen-label"><b>A new goal</b><span>02</span></span>
-          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-new-goal.webp?v=12a101f01b83" width="393" height="852" loading="lazy" alt="New goal: Run my first 5K with a running emoji selected." /></span></span>
+          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-new-goal.webp?v=b32892c57cbd" width="393" height="852" loading="lazy" alt="New goal: Run my first 5K with a running emoji selected." /></span></span>
         </div>
         <div class="app-screen-card">
           <span class="app-screen-label"><b>One small action</b><span>03</span></span>
-          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-log-action.webp?v=a8539ad6dc1a" width="393" height="852" loading="lazy" alt="Log Action: practiced guitar for 15 minutes, today, with three stars of effort." /></span></span>
+          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-log-action.webp?v=6246c4f159f2" width="393" height="852" loading="lazy" alt="Log Action: practiced guitar for 15 minutes, today, with three stars of effort." /></span></span>
         </div>
       </div>
       <details class="compact-disclosure app-gallery-section" id="inside-app">
@@ -347,23 +300,23 @@
       <div class="app-screen-rail" tabindex="0" role="region" aria-label="More app screenshots. Scroll horizontally to explore five screens.">
         <div class="app-screen-card">
           <span class="app-screen-label"><b>Room to rest</b><span>04</span></span>
-          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-rest.webp?v=36bd859f91e0" width="393" height="852" loading="lazy" alt="Rest day logged, with the streak still intact." /></span></span>
+          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-rest.webp?v=89e1c66e5066" width="393" height="852" loading="lazy" alt="Rest day logged, with the streak still intact." /></span></span>
         </div>
         <div class="app-screen-card">
           <span class="app-screen-label"><b>Something for you</b><span>05</span></span>
-          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-store.webp?v=287a8adfa529" width="393" height="852" loading="lazy" alt="Rewards: coffee, a new book, and movie night to redeem with earned Krill." /></span></span>
+          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-store.webp?v=e0af05949727" width="393" height="852" loading="lazy" alt="Rewards: coffee, a new book, and movie night to redeem with earned Krill." /></span></span>
         </div>
         <div class="app-screen-card">
           <span class="app-screen-label"><b>Your Trophy Shelf</b><span>06</span></span>
-          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-achievements.webp?v=eeb0a1b9b749" width="393" height="852" loading="lazy" alt="Achievements: four finished goals represented by their unique opals." /></span></span>
+          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-achievements.webp?v=9d8e49f71aaa" width="393" height="852" loading="lazy" alt="Achievements: four finished goals represented by their unique opals." /></span></span>
         </div>
         <div class="app-screen-card">
           <span class="app-screen-label"><b>A goal, kept forever</b><span>07</span></span>
-          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-gem-detail.webp?v=f5329a6e5554" width="393" height="852" loading="lazy" alt="Cook 20 meals: its collected opal, completion date, and earned Krill." /></span></span>
+          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-gem-detail.webp?v=2bce764cbba9" width="393" height="852" loading="lazy" alt="Cook 20 meals: its collected opal, completion date, and earned Krill." /></span></span>
         </div>
         <div class="app-screen-card">
           <span class="app-screen-label"><b>The bigger picture</b><span>08</span></span>
-          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-profile.webp?v=a70149e878b9" width="393" height="852" loading="lazy" alt="Profile: Nivo, level progress, and a weekly activity chart." /></span></span>
+          <span class="app-screen-stage"><span class="phone"><img src="assets/screens/current-profile.webp?v=38ccf47d4f05" width="393" height="852" loading="lazy" alt="Profile: Nivo, level progress, and a weekly activity chart." /></span></span>
         </div>
       </div>
       <p class="app-gallery-note">Actual app screens · Sample goals shown <span aria-hidden="true">↔</span></p>
@@ -427,12 +380,13 @@ A fresh beginning.</h2><p data-chapter-copy="intro">From the first small step to
     <header class="chapter-heading"><p class="chapter-eyebrow" data-chapter-copy="collection">Elements</p><h2 id="elements-edition-title" data-chapter-copy="title">Little things.
 Lasting beauty.</h2><p data-chapter-copy="intro">Porcelain, jade, golden repairs, and a pearl. Small keepsakes for the care you put into each day.</p></header>
     <div class="chapter-feature">
-      <div class="chapter-showcase"><div class="chapter-stage" data-look="jade" data-night="false" id="elements-edition-stage" role="img" aria-label="Jade Nivo"><img class="chapter-world" alt="" hidden/><img class="chapter-fallback" src="assets/icons/jade.png?v=20261113-retina" width="256" height="256" alt="" loading="lazy"/><div class="chapter-nivo" aria-hidden="true"></div></div>
+      <div class="chapter-showcase"><div class="chapter-stage" data-look="jade" data-night="false" id="elements-edition-stage" role="img" aria-label="Jade Nivo"><img class="chapter-world" alt="" hidden/><img class="chapter-fallback" src="assets/icons/jade.png?v=20261110-classic-eyes" width="256" height="256" alt="" loading="lazy"/><div class="chapter-nivo" aria-hidden="true"></div></div>
       <div class="chapter-toolbar"><div class="chapter-light"><button type="button" data-chapter-light="day" data-chapter-copy="day" aria-pressed="true" disabled>Day</button><button type="button" data-chapter-light="night" data-chapter-copy="night" aria-pressed="false" disabled>Midnight</button></div><button type="button" class="chapter-pause btn-moonlit btn-moonlit--quiet" data-chapter-pause aria-pressed="false" disabled>Pause Nivo</button></div></div>
-      <div class="chapter-story"><p class="chapter-access"></p><div class="chapter-identity"><img src="assets/icons/jade.png?v=20261113-retina" width="64" height="64" alt="" loading="lazy"/><div><small data-chapter-copy="matching">Nivo + matching app icon</small><h3>Jade</h3></div></div><p class="chapter-note">A little jade dragon with soft horns and a gently curling tail.</p><div class="chapter-picker" role="group" aria-label="Choose a Nivo"><button type="button" class="chapter-choice" data-chapter-choice="porcelain" aria-pressed="false" aria-controls="elements-edition-stage" disabled><img src="assets/icons/porcelain.png?v=20261113-retina" width="64" height="64" alt="" loading="lazy"/><span>Porcelain</span></button>
-<button type="button" class="chapter-choice" data-chapter-choice="jade" aria-pressed="true" aria-controls="elements-edition-stage" disabled><img src="assets/icons/jade.png?v=20261113-retina" width="64" height="64" alt="" loading="lazy"/><span>Jade</span></button>
+      <div class="chapter-story"><p class="chapter-access"></p><div class="chapter-identity"><img src="assets/icons/jade.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><div><small data-chapter-copy="matching">Nivo + matching app icon</small><h3>Jade</h3></div></div><p class="chapter-note">A little jade dragon with soft horns and a gently curling tail.</p><div class="chapter-picker" role="group" aria-label="Choose a Nivo"><button type="button" class="chapter-choice" data-chapter-choice="porcelain" aria-pressed="false" aria-controls="elements-edition-stage" disabled><img src="assets/icons/porcelain.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Porcelain</span></button>
+<button type="button" class="chapter-choice" data-chapter-choice="jade" aria-pressed="true" aria-controls="elements-edition-stage" disabled><img src="assets/icons/jade.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Jade</span></button>
 <button type="button" class="chapter-choice" data-chapter-choice="kintsugi" aria-pressed="false" aria-controls="elements-edition-stage" disabled><img src="assets/icons/kintsugi.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Kintsugi</span></button>
-<button type="button" class="chapter-choice" data-chapter-choice="gold" aria-pressed="false" aria-controls="elements-edition-stage" disabled><img src="assets/icons/gold.png?v=20261120-icon-contrast" width="64" height="64" alt="" loading="lazy"/><span>Pearl</span></button></div><button type="button" class="chapter-inspect" disabled>Explore icon ↗</button></div>
+<button type="button" class="chapter-choice" data-chapter-choice="gold" aria-pressed="false" aria-controls="elements-edition-stage" disabled><img src="assets/icons/gold.png?v=20261120-icon-contrast" width="64" height="64" alt="" loading="lazy"/><span>Pearl</span></button>
+<button type="button" class="chapter-choice" data-chapter-choice="tai-chi" aria-pressed="false" aria-controls="elements-edition-stage" disabled><img src="assets/icons/tai-chi.png?v=ink-ribbon-20261130" width="64" height="64" alt="" loading="lazy"/><span>Tai Chi</span></button></div><button type="button" class="chapter-inspect" disabled>Explore icon ↗</button></div>
     </div><p class="chapter-announcement sr-only" aria-live="polite" aria-atomic="true"></p>
   </div>
 </section>
@@ -444,8 +398,8 @@ of day.</h2><p data-chapter-copy="intro">Soft snow, passing rain, warm embers. A
       <div class="chapter-showcase"><div class="chapter-stage" data-look="snowy" data-night="false" id="weather-edition-stage" role="img" aria-label="Snowy Nivo"><img class="chapter-world" alt="" hidden/><img class="chapter-fallback" src="assets/icons/snowy.png?v=20261110-classic-eyes" width="256" height="256" alt="" loading="lazy"/><div class="chapter-nivo" aria-hidden="true"></div></div>
       <div class="chapter-toolbar"><div class="chapter-light"><button type="button" data-chapter-light="day" data-chapter-copy="day" aria-pressed="true" disabled>Day</button><button type="button" data-chapter-light="night" data-chapter-copy="night" aria-pressed="false" disabled>Midnight</button></div><button type="button" class="chapter-pause btn-moonlit btn-moonlit--quiet" data-chapter-pause aria-pressed="false" disabled>Pause Nivo</button></div></div>
       <div class="chapter-story"><p class="chapter-access"></p><div class="chapter-identity"><img src="assets/icons/snowy.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><div><small data-chapter-copy="matching">Nivo + matching app icon</small><h3>Snowy</h3></div></div><p class="chapter-note">Arrives after your first proper week. Nivo swears it always snows right before something starts to stick.</p><div class="chapter-picker" role="group" aria-label="Choose a Nivo"><button type="button" class="chapter-choice" data-chapter-choice="snowy" aria-pressed="true" aria-controls="weather-edition-stage" disabled><img src="assets/icons/snowy.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Snowy</span></button>
-<button type="button" class="chapter-choice" data-chapter-choice="rainy" aria-pressed="false" aria-controls="weather-edition-stage" disabled><img src="assets/icons/rainy.png?v=20261113-smooth-beak" width="64" height="64" alt="" loading="lazy"/><span>Rainy</span></button>
-<button type="button" class="chapter-choice" data-chapter-choice="melting" aria-pressed="false" aria-controls="weather-edition-stage" disabled><img src="assets/icons/melting.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Melting</span></button>
+<button type="button" class="chapter-choice" data-chapter-choice="rainy" aria-pressed="false" aria-controls="weather-edition-stage" disabled><img src="assets/icons/rainy.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Rainy</span></button>
+<button type="button" class="chapter-choice" data-chapter-choice="melting" aria-pressed="false" aria-controls="weather-edition-stage" disabled><img src="assets/icons/melting.png?v=emberkeeper-scarf-20261201" width="64" height="64" alt="" loading="lazy"/><span>Emberkeeper</span></button>
 <button type="button" class="chapter-choice" data-chapter-choice="blaze" aria-pressed="false" aria-controls="weather-edition-stage" disabled><img src="assets/icons/blaze.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Blaze</span></button></div><button type="button" class="chapter-inspect" disabled>Explore icon ↗</button></div>
     </div><p class="chapter-announcement sr-only" aria-live="polite" aria-atomic="true"></p>
   </div>
@@ -455,12 +409,12 @@ of day.</h2><p data-chapter-copy="intro">Soft snow, passing rain, warm embers. A
     <header class="chapter-heading"><p class="chapter-eyebrow" data-chapter-copy="collection">Little Feelings</p><h2 id="feelings-edition-title" data-chapter-copy="title">Room for all
 your little feelings.</h2><p data-chapter-copy="intro">Sleepy, focused, full of love, or taking it gently. There is a Nivo for how you feel today.</p></header>
     <div class="chapter-feature">
-      <div class="chapter-showcase"><div class="chapter-stage" data-look="love" data-night="false" id="feelings-edition-stage" role="img" aria-label="Love Nivo"><img class="chapter-world" alt="" hidden/><img class="chapter-fallback" src="assets/icons/love.png?v=20261113-clean-beak" width="256" height="256" alt="" loading="lazy"/><div class="chapter-nivo" aria-hidden="true"></div></div>
+      <div class="chapter-showcase"><div class="chapter-stage" data-look="love" data-night="false" id="feelings-edition-stage" role="img" aria-label="Love Nivo"><img class="chapter-world" alt="" hidden/><img class="chapter-fallback" src="assets/icons/love.png?v=20261110-classic-eyes" width="256" height="256" alt="" loading="lazy"/><div class="chapter-nivo" aria-hidden="true"></div></div>
       <div class="chapter-toolbar"><div class="chapter-light"><button type="button" data-chapter-light="day" data-chapter-copy="day" aria-pressed="true" disabled>Day</button><button type="button" data-chapter-light="night" data-chapter-copy="night" aria-pressed="false" disabled>Midnight</button></div><button type="button" class="chapter-pause btn-moonlit btn-moonlit--quiet" data-chapter-pause aria-pressed="false" disabled>Pause Nivo</button></div></div>
-      <div class="chapter-story"><p class="chapter-access"></p><div class="chapter-identity"><img src="assets/icons/love.png?v=20261113-clean-beak" width="64" height="64" alt="" loading="lazy"/><div><small data-chapter-copy="matching">Nivo + matching app icon</small><h3>Love</h3></div></div><p class="chapter-note">Somewhere in that first week a habit stops being a chore and starts being yours. He felt it before you did.</p><div class="chapter-picker" role="group" aria-label="Choose a Nivo"><button type="button" class="chapter-choice" data-chapter-choice="sleepy" aria-pressed="false" aria-controls="feelings-edition-stage" disabled><img src="assets/icons/sleepy.png?v=20261113-smooth-beak" width="64" height="64" alt="" loading="lazy"/><span>Sleepy</span></button>
+      <div class="chapter-story"><p class="chapter-access"></p><div class="chapter-identity"><img src="assets/icons/love.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><div><small data-chapter-copy="matching">Nivo + matching app icon</small><h3>Love</h3></div></div><p class="chapter-note">Somewhere in that first week a habit stops being a chore and starts being yours. He felt it before you did.</p><div class="chapter-picker" role="group" aria-label="Choose a Nivo"><button type="button" class="chapter-choice" data-chapter-choice="sleepy" aria-pressed="false" aria-controls="feelings-edition-stage" disabled><img src="assets/icons/sleepy.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Sleepy</span></button>
 <button type="button" class="chapter-choice" data-chapter-choice="focused" aria-pressed="false" aria-controls="feelings-edition-stage" disabled><img src="assets/icons/focused.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Focused</span></button>
-<button type="button" class="chapter-choice" data-chapter-choice="love" aria-pressed="true" aria-controls="feelings-edition-stage" disabled><img src="assets/icons/love.png?v=20261113-clean-beak" width="64" height="64" alt="" loading="lazy"/><span>Love</span></button>
-<button type="button" class="chapter-choice" data-chapter-choice="sick" aria-pressed="false" aria-controls="feelings-edition-stage" disabled><img src="assets/icons/sick.png?v=20261113-smooth-beak" width="64" height="64" alt="" loading="lazy"/><span>Sick</span></button></div><button type="button" class="chapter-inspect" disabled>Explore icon ↗</button></div>
+<button type="button" class="chapter-choice" data-chapter-choice="love" aria-pressed="true" aria-controls="feelings-edition-stage" disabled><img src="assets/icons/love.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Love</span></button>
+<button type="button" class="chapter-choice" data-chapter-choice="sick" aria-pressed="false" aria-controls="feelings-edition-stage" disabled><img src="assets/icons/sick.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Sick</span></button></div><button type="button" class="chapter-inspect" disabled>Explore icon ↗</button></div>
     </div><p class="chapter-announcement sr-only" aria-live="polite" aria-atomic="true"></p>
   </div>
 </section>
@@ -473,7 +427,7 @@ A little more joy.</h2><p data-chapter-copy="intro">A finished goal. A steady we
       <div class="chapter-toolbar"><div class="chapter-light"><button type="button" data-chapter-light="day" data-chapter-copy="day" aria-pressed="true" disabled>Day</button><button type="button" data-chapter-light="night" data-chapter-copy="night" aria-pressed="false" disabled>Midnight</button></div><button type="button" class="chapter-pause btn-moonlit btn-moonlit--quiet" data-chapter-pause aria-pressed="false" disabled>Pause Nivo</button></div></div>
       <div class="chapter-story"><p class="chapter-access"></p><div class="chapter-identity"><img src="assets/icons/party.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><div><small data-chapter-copy="matching">Nivo + matching app icon</small><h3>Party</h3></div></div><p class="chapter-note">He's held that confetti since the day you set the goal. Finishing it opens his hands.</p><div class="chapter-picker" role="group" aria-label="Choose a Nivo"><button type="button" class="chapter-choice" data-chapter-choice="party" aria-pressed="true" aria-controls="celebrations-edition-stage" disabled><img src="assets/icons/party.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Party</span></button>
 <button type="button" class="chapter-choice" data-chapter-choice="starstruck" aria-pressed="false" aria-controls="celebrations-edition-stage" disabled><img src="assets/icons/starstruck.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Starstruck</span></button>
-<button type="button" class="chapter-choice" data-chapter-choice="champion" aria-pressed="false" aria-controls="celebrations-edition-stage" disabled><img src="assets/icons/champion.png?v=20261113-retina" width="64" height="64" alt="" loading="lazy"/><span>Champion</span></button></div><button type="button" class="chapter-inspect" disabled>Explore icon ↗</button></div>
+<button type="button" class="chapter-choice" data-chapter-choice="champion" aria-pressed="false" aria-controls="celebrations-edition-stage" disabled><img src="assets/icons/champion.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Champion</span></button></div><button type="button" class="chapter-inspect" disabled>Explore icon ↗</button></div>
     </div><p class="chapter-announcement sr-only" aria-live="polite" aria-atomic="true"></p>
   </div>
 </section>
@@ -485,7 +439,7 @@ of the ordinary.</h2><p data-chapter-copy="intro">A friendly ghost and a digital
       <div class="chapter-showcase"><div class="chapter-stage" data-look="ghost" data-night="false" id="oddities-edition-stage" role="img" aria-label="Ghost Nivo"><img class="chapter-world" alt="" hidden/><img class="chapter-fallback" src="assets/icons/ghost.png?v=20261110-classic-eyes" width="256" height="256" alt="" loading="lazy"/><div class="chapter-nivo" aria-hidden="true"></div></div>
       <div class="chapter-toolbar"><div class="chapter-light"><button type="button" data-chapter-light="day" data-chapter-copy="day" aria-pressed="true" disabled>Day</button><button type="button" data-chapter-light="night" data-chapter-copy="night" aria-pressed="false" disabled>Midnight</button></div><button type="button" class="chapter-pause btn-moonlit btn-moonlit--quiet" data-chapter-pause aria-pressed="false" disabled>Pause Nivo</button></div></div>
       <div class="chapter-story"><p class="chapter-access"></p><div class="chapter-identity"><img src="assets/icons/ghost.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><div><small data-chapter-copy="matching">Nivo + matching app icon</small><h3>Ghost</h3></div></div><p class="chapter-note">A long stretch of quiet, faithful days leaves something behind.</p><div class="chapter-picker" role="group" aria-label="Choose a Nivo"><button type="button" class="chapter-choice" data-chapter-choice="ghost" aria-pressed="true" aria-controls="oddities-edition-stage" disabled><img src="assets/icons/ghost.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Ghost</span></button>
-<button type="button" class="chapter-choice" data-chapter-choice="glitch" aria-pressed="false" aria-controls="oddities-edition-stage" disabled><img src="assets/icons/glitch.png?v=20261110-classic-eyes" width="64" height="64" alt="" loading="lazy"/><span>Glitch</span></button></div><button type="button" class="chapter-inspect" disabled>Explore icon ↗</button></div>
+<button type="button" class="chapter-choice" data-chapter-choice="glitch" aria-pressed="false" aria-controls="oddities-edition-stage" disabled><img src="assets/icons/glitch.png?v=glitch-face-20261130" width="64" height="64" alt="" loading="lazy"/><span>Glitch</span></button></div><button type="button" class="chapter-inspect" disabled>Explore icon ↗</button></div>
     </div><p class="chapter-announcement sr-only" aria-live="polite" aria-atomic="true"></p>
   </div>
 </section>
@@ -646,16 +600,16 @@ For our first twenty.</h2><p data-chapter-copy="intro">A little reminder you wer
               <span class="plus-dive-stage">
                 <span class="plus-dive-ripple"></span>
                 <span class="plus-dive-waterline">
-                  <img class="plus-dive-before" data-src="assets/plus/dive/classic.webp" width="208" height="208" alt="" />
-                  <img class="plus-dive-after" data-src="assets/plus/dive/deepsea.webp" width="208" height="208" alt="" />
+                  <img class="plus-dive-before" data-src="assets/plus/dive/classic.webp?v=feather-flick-20261129" width="208" height="208" alt="" />
+                  <img class="plus-dive-after" data-src="assets/plus/dive/deepsea.webp?v=feather-flick-20261129" width="208" height="208" alt="" />
                 </span>
                 <span class="plus-dive-spray"><i></i><i></i><i></i><i></i></span>
               </span>
             </span>
-            <img class="collector-guest collector-guest--anubis" src="assets/plus/anubis.webp" width="512" height="512" loading="lazy" alt="" />
-            <img class="collector-guest collector-guest--peony" src="assets/plus/tree-peony.webp" width="512" height="512" loading="lazy" alt="" />
+            <img class="collector-guest collector-guest--anubis" src="assets/plus/anubis.webp?v=feather-flick-20261129" width="512" height="512" loading="lazy" alt="" />
+            <img class="collector-guest collector-guest--peony" src="assets/plus/tree-peony.webp?v=feather-flick-20261129" width="512" height="512" loading="lazy" alt="" />
             <span class="site-nivo collector-nivo-deepsea" data-nivo data-nivo-appearance="deepsea">
-              <svg viewBox="90 40 1120 1120"><image href="assets/nivo-deepsea-classic.webp" x="160" y="170" width="970" height="970" /></svg>
+              <svg viewBox="90 40 1120 1120"><image href="assets/nivo-deepsea-classic.webp?v=feather-flick-20261129" x="160" y="170" width="970" height="970" /></svg>
             </span>
             <span class="collector-krill"><img src="assets/krill-deepsea-badge.webp" width="30" height="30" loading="lazy" alt="" />2× Krill</span>
           </div>
@@ -891,17 +845,17 @@ For our first twenty.</h2><p data-chapter-copy="intro">A little reminder you wer
   <!-- No ?v= on purpose: this is the one file edited at launch, and it should be the only edit. -->
   <script src="assets/store.js" defer></script>
   <script src="assets/contact.js?v=3" defer></script>
-  <script type="module" src="assets/collection-looks.js?v=porcelain-motion-20261124"></script>
+  <script type="module" src="assets/collection-looks.js?v=tai-chi-blink-20261201"></script>
   <script src="assets/early-supporter.js?v=20261110-icon-only" defer></script>
-  <script src="assets/app-opals.js?v=1851f3776faa" defer></script>
+  <script src="assets/app-opals.js?v=7f46e0e94455" defer></script>
   <script src="assets/editorial-concept.js?v=a84b31f25685" defer></script>
-  <script src="assets/plus/dive/site.js?v=1" defer></script>
-  <script src="assets/icon-pop.js?v=20261120-icon-contrast" defer></script>
-  <script src="assets/phone-studio.js?v=2" defer></script>
+  <script src="assets/plus/dive/site.js?v=feather-flick-20261129" defer></script>
+  <script src="assets/icon-pop.js?v=emberkeeper-scarf-20261201" defer></script>
+  <script src="assets/phone-studio.js?v=3" defer></script>
   <script src="assets/impact.js?v=4" defer></script>
-  <script type="module" src="assets/nivo.js?v=porcelain-motion-20261124"></script>
-  <script type="module" src="assets/first-step-demo.js?v=3"></script>
-  <script type="module" src="assets/mythic-edition.js?v=website-audit-main-20261124"></script>
-  <script type="module" src="assets/flower-edition.js?v=website-audit-main-20261124"></script>
+  <script type="module" src="assets/nivo.js?v=home-character-motion-20261201"></script>
+  <script defer src="assets/home-story.js?v=1"></script>
+  <script type="module" src="assets/mythic-edition.js?v=home-character-motion-20261201"></script>
+  <script type="module" src="assets/flower-edition.js?v=home-character-motion-20261201"></script>
 </body>
 </html>

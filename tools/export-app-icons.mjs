@@ -12,7 +12,7 @@ const jpg = new Set(['early-supporter','porcelain','jade','kintsugi','deepsea'])
 const selected = new Set(process.argv.slice(2));
 for (const id of icons.filter(id => !selected.size || selected.has(id))) {
  const websiteId = id === 'upsidedown' ? 'upside_down' : id;
- const preview = path.join(app, `src/assets/appicons/${id}.png`);
+ const preview = path.join(app, id === "tai-chi" ? "src/assets/tai-chi/icon.png" : `src/assets/appicons/${id}.png`);
  const native = path.join(app, `ios/App/App/Assets.xcassets/AppIcon-${id}.appiconset/AppIcon-${id}.png`);
  const master = fs.existsSync(native) ? native : preview;
  await sharp(preview).resize(256,256).png().toFile(path.join(site, `assets/icons/${websiteId}.png`));

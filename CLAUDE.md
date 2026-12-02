@@ -4,12 +4,24 @@ Static site for nivolo.app, served by Cloudflare (wrangler.jsonc).
 
 ## Workflow
 
-- **Commit straight to `main` and push** (Jack's standing instruction) —
-  no feature branches, no PRs. Jack then deploys from his Mac with
-  `tools/deploy.sh` (it publishes what is COMMITTED, builds `dist/`
-  with `tools/build.mjs`, and runs `wrangler deploy`). Cloud sessions
-  deliberately have no Cloudflare token, so don't try to deploy from
-  one: push `main` and remind Jack to run the deploy.
+- **Publish verified website changes to nivolo.app in the same turn.** Jack has
+  authorized this by default, including website edits made during app work.
+  Honor explicit requests to preview, compare, or hold a release.
+- Review the release diff against the current public baseline and include only
+  the intended changes and their required outputs. Give each public release a
+  unique `Nivolo release` marker in `index.html`, even for CSS, JS, or asset-only
+  changes, so the app screenshot publisher can identify the correct baseline.
+  Commit the intended changes straight to `main` and push. Run
+  `tools/deploy.sh <commit>` from a clean checkout of that exact pushed commit
+  so the public assets, build script, Worker, and config come from the release.
+- Preserve the live app captures and gem artwork, or include the verified new
+  captures when the change updates them. If the release commit needs that
+  capture set reapplied, run `npm run website:publish-screens` from
+  `/Users/jackdai/pebble-app` after confirming its manifest is for that set.
+  Verify the release marker and the affected pages and assets on public
+  nivolo.app before reporting success.
+  If production credentials are unavailable, finish verification and the push,
+  and report the exact revision still waiting for deployment.
 - Bump the `?v=` query on a stylesheet's `<link>` tags in every HTML
   page whenever that stylesheet changes, or visitors keep the cached
   one.

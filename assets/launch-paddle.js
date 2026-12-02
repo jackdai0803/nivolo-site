@@ -1,17 +1,17 @@
 import { accentPose } from './edition-motion.js?v=1';
 import { myths } from './mythic-catalog.js?v=20261118-sun-owl';
-import { makeMyth } from './mythic-art.js?v=20261123-eye-motion';
-import { idleAt, neutralPose } from './nivo-rig.js?v=20261123-eye-motion';
+import { makeMyth } from './mythic-art.js?v=feather-flick-20261129';
+import { idleAt, neutralPose } from './nivo-rig.js?v=feather-flick-20261129';
 
-import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=20261123-eye-motion';
-import { withLightweightIdle } from './nivo-idle.js?v=porcelain-motion-20261124';
-import { makeFlower, flowers } from './flower-art.js?v=20261123-eye-motion';
+import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=home-character-motion-20261201';
+import { withLightweightIdle } from './nivo-idle.js?v=feather-flick-20261129';
+import { makeFlower, flowers } from './flower-art.js?v=feather-flick-20261129';
 
 // The launch page owns this rig so the flipper and its paddle share one motion.
 const container = document.querySelector('[data-launch-nivo]');
 const card = document.getElementById('launchCard');
 if (container && card) {
-  const artwork = new URL('./nivo-body.webp', import.meta.url).href;
+  const artwork = new URL('./nivo-body.webp?v=feather-flick-20261129', import.meta.url).href;
   let appearance = 'classic';
   const strings = { en: { transform: 'Transform Nivo' }, zh: { transform: '变换 Nivo 的外观' } };
   const t = key => strings[document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'][key];

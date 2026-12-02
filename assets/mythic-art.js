@@ -127,8 +127,8 @@ var worlds = {
 		]
 	},
 	medusa: {
-		name: "The jade garden",
-		note: "Ivy winds through weathered pillars, jade stones, and a mossy garden.",
+		name: "The marble terrace",
+		note: "A bronze shield rests against a marble column above the Aegean Sea.",
 		day: [
 			"#e7eddd",
 			"#afc6ac",
@@ -348,6 +348,8 @@ var ease = (n) => {
 	const x = clamp(n);
 	return x * x * (3 - 2 * x);
 };
+var splashWinkCrease = "M-21.6 2 Q-3.6 -12 21 1 M17.4 1 l6 -4";
+var splashWinkCheek = "M12 12 q5.4 3 9 -1";
 function blinkAt(ms) {
 	if (ms < 0 || ms >= 290) return 0;
 	const p = ms / 290;
@@ -383,7 +385,7 @@ var [shoulderStart, shoulderControl, shoulderEnd] = [
 	[252, 710],
 	[297, 780]
 ];
-var leftTip = `M0 ${shoulderStart[1]} H${shoulderStart[0]} Q${shoulderControl.join(" ")} ${shoulderEnd.join(" ")} C316 810 318 860 333 888 C343 902 351 913 351 920 H0 Z`;
+var leftTip = `M0 ${shoulderStart[1]} H${shoulderStart[0]} Q${shoulderControl.join(" ")} ${shoulderEnd.join(" ")} C316 810 318 860 333 888 C334 890 333 894 330 898 H0 Z`;
 var rightTip = "M985 640 H1254 V910 H934 C961 852 984 737 985 640 Z";
 var leftWing = "M310 755 C290 752 257 772 229 803 C204 828 192 853 211 875 C231 900 275 902 310 884 C335 869 349 843 344 811 C339 783 325 762 310 755 Z";
 var rightWing = "M969 716 C993 721 1023 757 1045 795 C1065 828 1075 852 1057 871 C1036 892 995 882 964 866 C936 851 927 821 933 785 C937 751 950 725 969 716 Z";
@@ -392,8 +394,6 @@ var NIVO_FRAME = {
 	y: 40,
 	size: 1120
 };
-var splashWinkCrease = "M-21.6 2 Q-3.6 -12 21 1 M17.4 1 l6 -4";
-var splashWinkCheek = "M12 12 q5.4 3 9 -1";
 function createRig(container, source, id, label, appearance = "classic") {
 	const deepsea = appearance === "deepsea";
 	const artwork = source;
@@ -446,14 +446,17 @@ function createRig(container, source, id, label, appearance = "classic") {
       <clipPath id="${id}-beak-window"><path d="${beakWindow}"/></clipPath>
       <clipPath id="${id}-left-wing"><path d="${leftWindow}"/></clipPath>
       <clipPath id="${id}-right-wing"><path d="${rightWindow}"/></clipPath>
+      <clipPath id="${id}-tail-tip"><path d="M0 902H332L548 1190H0Z"/></clipPath>
+      <clipPath id="${id}-torso"><path d="M0 0H1254V1254H0V1190H546L330 902H0Z"/></clipPath>
       ${eyes.map((e) => `<clipPath id="${id}-${e.name}-eye">${ellipse(e)}</clipPath>`).join("")}
       ${mask("body-mask", `<path d="${leftCut}" fill="black" stroke="white" stroke-width="0"/><path d="${rightCut}" fill="black" stroke="white" stroke-width="0"/>`)}
     </defs>
-    <g class="character" data-part="motion" ${deepsea ? `filter="url(#${id}-ocean-light)"` : ""}>
+    <g class="character" data-part="motion">${deepsea ? `<g filter="url(#${id}-ocean-light)">` : ""}
       <g data-part="left-flipper">${image(`clip-path="url(#${id}-left-wing)"`)}</g>
       <g data-part="right-flipper">${image(`clip-path="url(#${id}-right-wing)"`)}</g>
       <!-- The torso covers rotating roots; the original white face lives here. -->
-      <g data-part="body">${image(`mask="url(#${id}-body-mask)"`)}</g>
+      <g data-part="body"><g data-part="tail">${image(`clip-path="url(#${id}-tail-tip)"`)}</g>
+        <g clip-path="url(#${id}-torso)">${image(`mask="url(#${id}-body-mask)"`)}</g></g>
       ${eyes.map((e) => `<g data-part="${e.name}-eye-assembly">
         ${ellipse(e, `fill="#ffffff"`)}
         <g data-part="${e.name}-eye">${image(`clip-path="url(#${id}-${e.name}-eye)"`)}</g>
@@ -464,7 +467,7 @@ function createRig(container, source, id, label, appearance = "classic") {
       </g>`).join("")}
       <!-- Every appearance keeps Classic’s original beak and highlights. -->
       <g data-part="beak">${image(`clip-path="url(#${id}-beak-window)"`)}</g>
-    </g>
+    ${deepsea ? "</g>" : ""}</g>
     <g data-part="SparkleBurst" fill="${deepsea ? "#9ae7ed" : "#f5bb43"}" opacity="0" aria-hidden="true">
       ${[
 		[228, 365],
@@ -481,23 +484,42 @@ function createRig(container, source, id, label, appearance = "classic") {
     <rect width="1254" height="1254" fill="url(#${id}-ocean-depth)"/>`);
 	const nodes = Object.fromEntries([...container.querySelectorAll("[data-part]")].map((el) => [el.dataset.part, el]));
 	const sparkles = [...container.querySelectorAll("[data-sparkle]")];
+	let previousPose;
 	return {
 		render(pose) {
-			if (deepsea) nodes["aurora-light"].setAttribute("flood-opacity", String(pose.sparkle * .16));
-			nodes.motion.setAttribute("transform", `translate(${pose.x} ${pose.y}) translate(635 650) rotate(${pose.rotate}) scale(${pose.sx} ${pose.sy}) translate(-635 -650)`);
-			nodes["left-flipper"].setAttribute("transform", `translate(0 ${pose.leftY || 0}) rotate(${pose.left} 320 815)`);
-			nodes["right-flipper"].setAttribute("transform", `translate(0 ${pose.rightY || 0}) rotate(${pose.right} 965 785)`);
-			nodes.body.setAttribute("clip-path", pose.peek ? `url(#${id}-perch-edge)` : "none");
-			if (pose.peek) for (const [part, x, y] of [[
-				"left-flipper",
+			const previous = previousPose;
+			previousPose = { ...pose };
+			if (!previous || [
+				"x",
+				"y",
+				"rotate",
+				"sx",
+				"sy"
+			].some((key) => pose[key] !== previous[key])) {
+				const transform = `translate(${pose.x} ${pose.y}) translate(635 650) rotate(${pose.rotate}) scale(${pose.sx} ${pose.sy}) translate(-635 -650)`;
+				nodes.motion.setAttribute("transform", transform);
+				nodes.SparkleBurst.setAttribute("transform", transform);
+			}
+			if (!previous || pose.peek !== previous.peek) nodes.body.setAttribute("clip-path", pose.peek ? `url(#${id}-perch-edge)` : "none");
+			const bend = pose.steadyTail ? 0 : clamp(-pose.y * .0018 + (pose.left - pose.right) * .0012, -.2, .24);
+			if (!previous || previous.steadyTail !== pose.steadyTail || previous.y !== pose.y || previous.left !== pose.left || previous.right !== pose.right) nodes.tail.setAttribute("transform", `matrix(1 ${bend} 0 ${1 - .75 * bend} 0 ${344.5 * bend})`);
+			for (const [side, x, y] of [[
+				"left",
 				320,
 				815
 			], [
-				"right-flipper",
+				"right",
 				965,
 				785
-			]]) nodes[part].setAttribute("transform", `${nodes[part].getAttribute("transform")} translate(${x} ${y}) scale(1.35) translate(${-x} ${-y})`);
+			]]) {
+				const lift = side + "Y";
+				if (previous && pose[side] === previous[side] && pose[lift] === previous[lift] && pose.peek === previous.peek && pose.waveReach === previous.waveReach) continue;
+				const reach = pose.peek ? ` translate(${x} ${y}) scale(1.35) translate(${-x} ${-y})` : "";
+				const towardViewer = side === "left" && pose.waveReach ? ` translate(${x} ${y}) rotate(-24) scale(${1 - .31 * pose.waveReach} ${1 + .16 * pose.waveReach}) rotate(24) translate(${-x} ${-y})` : "";
+				nodes[`${side}-flipper`].setAttribute("transform", `translate(0 ${pose[lift] || 0}) rotate(${pose[side]} ${x} ${y})${reach}${towardViewer}`);
+			}
 			for (const eye of eyes) {
+				if (previous && pose.blink === previous.blink && pose.happy === previous.happy && pose.wink === previous.wink) break;
 				const closure = pose.wink === void 0 ? pose.blink : eye.name === "right" ? pose.wink : 0;
 				const winking = pose.wink !== void 0 && eye.name === "right";
 				const eyeY = eye.cy + eye.ry * .24 * closure;
@@ -521,7 +543,8 @@ function createRig(container, source, id, label, appearance = "classic") {
 					}
 				}
 			}
-			nodes.SparkleBurst.setAttribute("transform", nodes.motion.getAttribute("transform"));
+			if (deepsea && (!previous || pose.sparkle !== previous.sparkle)) nodes["aurora-light"].setAttribute("flood-opacity", String(pose.sparkle * .16));
+			if (previous && pose.sparkle === previous.sparkle && pose.sparkleLimit === previous.sparkleLimit) return;
 			nodes.SparkleBurst.setAttribute("opacity", String(pose.sparkle));
 			for (const [index, star] of sparkles.entries()) {
 				star.setAttribute("opacity", index < (pose.sparkleLimit ?? sparkles.length) ? "1" : "0");
@@ -552,7 +575,8 @@ function applyClassicCoat(svg, uid, colors, markings = "") {
  <filter id="${uid}-plumage-selection" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="${plumageCoverage}"/><feFuncG type="table" tableValues="${plumageCoverage}"/><feFuncB type="table" tableValues="${plumageCoverage}"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter>
  <mask id="${uid}-plumage-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254" style="mask-type:luminance"><use href="#${uid}-classic-source" filter="url(#${uid}-plumage-selection)"/>${EYES.map((e) => `<ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.rx + 14}" ry="${e.ry + 14}" fill="#000"/>`).join("")}<path d="M574 661Q565 621 600 592Q661 546 739 595L737 632Q737 714 660 716Q612 710 591 665Z" fill="#000"/></mask>
  <linearGradient id="${uid}-coat-gradient" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient>
- <g id="${uid}-art" style="isolation:isolate" mask="url(#${uid}-coat-silhouette)"><use href="#${uid}-classic-source" filter="url(#${uid}-opaque-art)"/><g mask="url(#${uid}-plumage-mask)"><rect width="1254" height="1254" fill="url(#${uid}-coat-gradient)"/><g>${markings}</g></g></g>`));
+ <radialGradient id="${uid}-coat-light" gradientUnits="userSpaceOnUse" cx="510" cy="403" r="704" gradientTransform="translate(510 403) scale(.83 1) translate(-510 -403)"><stop stop-color="#ffffff" stop-opacity=".065"/><stop offset=".53" stop-color="#ffffff" stop-opacity="0"/><stop offset=".74" stop-color="#24364b" stop-opacity=".035"/><stop offset="1" stop-color="#15263a" stop-opacity=".18"/></radialGradient>
+ <g id="${uid}-art" style="isolation:isolate" mask="url(#${uid}-coat-silhouette)"><use href="#${uid}-classic-source" filter="url(#${uid}-opaque-art)"/><g mask="url(#${uid}-plumage-mask)"><rect width="1254" height="1254" fill="url(#${uid}-coat-gradient)"/><g>${markings}</g><rect width="1254" height="1254" fill="url(#${uid}-coat-light)"/></g></g>`));
 	for (const part of [
 		"left-eye",
 		"right-eye",
@@ -1589,6 +1613,9 @@ var group = (markup) => {
 	node.innerHTML = markup;
 	return node;
 };
+var setAttr = (node, name, value) => {
+	if (node && node.getAttribute(name) !== value) node.setAttribute(name, value);
+};
 var path = (d, fill, extra = "") => `<path d="${d}" fill="${fill}" ${extra}/>`;
 var line = (d, stroke, width = 4, extra = "") => path(d, "none", `stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${extra}`);
 var gold = (u) => `url(#${u}-gold)`;
@@ -1974,7 +2001,12 @@ function makePower(svg, f, u, motion) {
 	};
 	const center = (x, y, s, angle = 0) => `translate(${x} ${y}) rotate(${angle}) scale(${s}) translate(${-x} ${-y})`;
 	const bowFrame = svg.querySelector("[data-bow-frame]"), arrow = svg.querySelector("[data-bow-arrow]"), string = svg.querySelector("[data-bow-string]"), charm = svg.querySelector("[data-myth-motion=\"ankh\"]"), trident = svg.querySelector("[data-power-source=\"trident\"]");
+	let idle = false;
 	return { render(ms) {
+		if (ms === null) {
+			if (idle) return;
+			idle = true;
+		} else idle = false;
 		const q = ms === null ? 0 : clamp01(ms / POWER_MS), e = powerStrength(ms), charge = smooth(q / .3), release = smooth((q - .3) / .18), settle = 1 - smooth((q - .72) / .28);
 		rear.setAttribute("opacity", String(e));
 		fore.setAttribute("opacity", String(e));
@@ -2109,7 +2141,11 @@ function makeMyth(host, f, u, label = f.name, { tintedEyes = true } = {}) {
 	gradient.innerHTML = f.colors.map((c, i) => `<stop offset="${i / 2}" stop-color="${c}"/>`).join("");
 	const motion = svg.querySelector("[data-part=\"motion\"]");
 	const fitted = measuredHead(f.id, u);
-	if (fitted.back) motion.prepend(group(fitted.back));
+	if (fitted.back) {
+		const back = group(fitted.back);
+		back.dataset.mythHeadBack = "";
+		motion.prepend(back);
+	}
 	const head = group(fitted.front);
 	head.dataset.mythHead = "";
 	motion.append(head);
@@ -2147,13 +2183,18 @@ function makeMyth(host, f, u, label = f.name, { tintedEyes = true } = {}) {
 				0,
 				1
 			].map((n) => path(`M${n * 40 - 13} 0Q${n * 40 - 37} 82 ${n * 40} ${142 - Math.abs(n) * 18}Q${n * 40 + 29} 72 ${n * 40 + 13} 0Z`, gold(u))).join("")}${line("M-39 15L-34 87M1 12V111M40 10L35 85", "#846a3e", 3)}</g>`);
+			feather.dataset.mythFeathers = "";
 			motion.querySelector(`[data-part="${part}"]`).append(feather);
 		}
 	}
 	if (f.id === "athena" || f.id === "artemis" || f.id === "hades") {
 		const c = f.id === "hades" ? "#49384e" : f.id === "athena" ? "#637a58" : "#3e675d";
-		motion.prepend(group(`${path("M351 714Q307 864 355 1001Q617 1176 940 885L898 665Q646 959 351 714Z", c)}${line("M378 832Q472 1025 604 1038M870 807Q828 932 740 984", f.id === "hades" ? "#917890" : f.id === "athena" ? "#aeb58a" : "#8caaa0", 8, "opacity=\".5\"")}`));
-		motion.append(group(`${path("M352 741Q452 801 560 801L398 953Q343 866 352 741Z", c)}${gem(387, 798, f.id === "hades" ? "#b3829b" : f.id === "athena" ? "#dcc18a" : "#cfdee1", 23)}`));
+		const cloak = group(`${path("M351 714Q307 864 355 1001Q617 1176 940 885L898 665Q646 959 351 714Z", c)}${line("M378 832Q472 1025 604 1038M870 807Q828 932 740 984", f.id === "hades" ? "#917890" : f.id === "athena" ? "#aeb58a" : "#8caaa0", 8, "opacity=\".5\"")}`);
+		cloak.dataset.accessory = "myth-cloak-back";
+		motion.prepend(cloak);
+		const front = group(`${path("M352 741Q452 801 560 801L398 953Q343 866 352 741Z", c)}${gem(387, 798, f.id === "hades" ? "#b3829b" : f.id === "athena" ? "#dcc18a" : "#cfdee1", 23)}`);
+		front.dataset.accessory = "myth-cloak-front";
+		motion.append(front);
 	}
 	if (f.id === "athena") attach("left-flipper", `<g transform="translate(278 779) scale(.86)"><g data-myth-motion="owl">${owl(u)}</g></g>`);
 	if (f.id === "hades") {
@@ -2204,7 +2245,9 @@ function makeMyth(host, f, u, label = f.name, { tintedEyes = true } = {}) {
 		svg.append(effects);
 	}
 	if (f.id === "zeus") {
-		motion.append(group(`<g mask="url(#${u}-coat-silhouette)">${path("M329 750Q408 786 459 799Q524 936 849 1010L803 1082Q497 1018 329 750Z", silver(u))}${line("M380 798Q507 983 814 1050", "#b4c5d8", 7, "opacity=\".6\"")}</g>${gem(407, 817, "#c29b56", 28)}${gem(407, 817, "#7596ba", 16)}`));
+		const sash = group(`<g mask="url(#${u}-coat-silhouette)">${path("M329 750Q408 786 459 799Q524 936 849 1010L803 1082Q497 1018 329 750Z", silver(u))}${line("M380 798Q507 983 814 1050", "#b4c5d8", 7, "opacity=\".6\"")}</g>${gem(407, 817, "#c29b56", 28)}${gem(407, 817, "#7596ba", 16)}`);
+		sash.dataset.accessory = "myth-sash";
+		motion.append(sash);
 		attach("right-flipper", `<g transform="translate(1034 825) rotate(9) scale(.92)">${thunderbolt(u)}</g>`, [
 			1031,
 			828,
@@ -2255,45 +2298,44 @@ function makeMyth(host, f, u, label = f.name, { tintedEyes = true } = {}) {
 		}
 		rig.render(p);
 		const poseTransform = motion.getAttribute("transform") || "";
-		effects?.setAttribute("transform", poseTransform);
-		companion?.setAttribute("transform", poseTransform);
+		setAttr(effects, "transform", poseTransform);
+		setAttr(companion, "transform", poseTransform);
 		for (const { node, prop, part, pivot, flipper } of attachments) {
-			node.setAttribute("transform", flipper.getAttribute("transform"));
-			const armAngle = part === "left-flipper" ? p.left : p.right;
-			prop.setAttribute("transform", `rotate(${-armAngle * .9} ${pivot[0]} ${pivot[1]})`);
+			setAttr(node, "transform", flipper.getAttribute("transform"));
+			setAttr(prop, "transform", `rotate(${-(part === "left-flipper" ? p.left : p.right) * .9} ${pivot[0]} ${pivot[1]})`);
 		}
 		for (const node of parts) {
 			const kind = node.dataset.mythMotion, index = Number(node.dataset.index || 0);
-			if (kind === "ankh") node.setAttribute("transform", `rotate(${active ? breath * 5 : 0} -12 -100)`);
-			if (kind === "wing-left" || kind === "wing-right" || kind === "sandal") node.setAttribute("transform", `rotate(${active ? flap * 8 : 0})`);
+			if (kind === "ankh") setAttr(node, "transform", `rotate(${active ? breath * 5 : 0} -12 -100)`);
+			if (kind === "wing-left" || kind === "wing-right" || kind === "sandal") setAttr(node, "transform", `rotate(${active ? flap * 8 : 0})`);
 			if (kind === "owl") {
 				const drift = owlFlight * Math.sin(powerQ * Math.PI * 2);
-				node.setAttribute("transform", `translate(${-90 * owlFlight - 17 * drift} ${-318 * owlFlight}) rotate(${(active ? breath * 3 : 0) - 8 * drift} 0 65)`);
+				setAttr(node, "transform", `translate(${-90 * owlFlight - 17 * drift} ${-318 * owlFlight}) rotate(${(active ? breath * 3 : 0) - 8 * drift} 0 65)`);
 			}
 			if (kind === "owl-wing-left" || kind === "owl-wing-right") {
 				const side = kind === "owl-wing-left" ? -1 : 1;
 				const flap = owlFlight * (58 + 25 * Math.cos(powerQ * Math.PI * 12));
-				node.setAttribute("transform", `rotate(${-side * flap} ${side * 65} -4)`);
+				setAttr(node, "transform", `rotate(${-side * flap} ${side * 65} -4)`);
 			}
-			if (kind === "owl-eye") node.setAttribute("opacity", active && time % 5700 > 5300 && time % 5700 < 5450 ? ".15" : "1");
+			if (kind === "owl-eye") setAttr(node, "opacity", active && time % 5700 > 5300 && time % 5700 < 5450 ? ".15" : "1");
 			if (kind === "bubble") {
 				const phase = (time / 4400 + index * .28) % 1;
-				node.setAttribute("transform", `translate(${1060 + 22 * Math.sin(phase * 5 + index)} ${720 - 420 * phase})`);
-				node.setAttribute("opacity", active ? String(Math.sin(phase * Math.PI) * .85) : String(.4 + index * .15));
+				setAttr(node, "transform", `translate(${1060 + 22 * Math.sin(phase * 5 + index)} ${720 - 420 * phase})`);
+				setAttr(node, "opacity", active ? String(Math.sin(phase * Math.PI) * .85) : String(.4 + index * .15));
 			}
-			if (kind === "star" || kind === "sunlight") node.setAttribute("opacity", active ? String(.48 + .5 * (.5 + .5 * Math.sin(time / 650 + index))) : ".8");
+			if (kind === "star" || kind === "sunlight") setAttr(node, "opacity", active ? String(.48 + .5 * (.5 + .5 * Math.sin(time / 650 + index))) : ".8");
 			if (kind === "string") {
 				const pluck = clamp01((powerQ - .18 - index * .065) / .15), vibration = Math.sin(pluck * Math.PI * 6) * (1 - pluck) * strength;
-				node.setAttribute("transform", `translate(${vibration * 4} 0)`);
-				node.setAttribute("opacity", String(strength ? .7 + .3 * Math.abs(vibration) : active ? .48 + .52 * (.5 + .5 * Math.sin(time / 260 + index * .9)) : 1));
+				setAttr(node, "transform", `translate(${vibration * 4} 0)`);
+				setAttr(node, "opacity", String(strength ? .7 + .3 * Math.abs(vibration) : active ? .48 + .52 * (.5 + .5 * Math.sin(time / 260 + index * .9)) : 1));
 			}
-			if (kind === "snake") node.setAttribute("transform", `rotate(${active ? Math.sin(time / 1050 + index * 1.4) * 2.5 + Math.sin(clamp01((powerQ - .08 - index * .035) / .4) * Math.PI) * strength * 9 : 0} 0 -12)`);
-			if (kind === "hound-head") node.setAttribute("transform", `rotate(${active ? Math.sin(time / 1900 + index * 1.8) * 2 : 0} 0 145)`);
-			if (kind === "hound-shadow") node.setAttribute("transform", `translate(0 ${active ? Math.sin(time / 2400) * 6 : 0}) translate(650 570) scale(${1 + strength * release * .09}) translate(-650 -570)`);
+			if (kind === "snake") setAttr(node, "transform", `rotate(${active ? Math.sin(time / 1050 + index * 1.4) * 2.5 + Math.sin(clamp01((powerQ - .08 - index * .035) / .4) * Math.PI) * strength * 9 : 0} 0 -12)`);
+			if (kind === "hound-head") setAttr(node, "transform", `rotate(${active ? Math.sin(time / 1900 + index * 1.8) * 2 : 0} 0 145)`);
+			if (kind === "hound-shadow") setAttr(node, "transform", `translate(0 ${active ? Math.sin(time / 2400) * 6 : 0}) translate(650 570) scale(${1 + strength * release * .09}) translate(-650 -570)`);
 			if (kind === "lightning-glint") {
 				const phase = time % 5600 / 5600;
 				const glow = phase < .2 ? Math.sin(phase / .2 * Math.PI) ** 2 : 0;
-				node.setAttribute("opacity", active ? String(.12 + .88 * glow) : ".45");
+				setAttr(node, "opacity", active ? String(.12 + .88 * glow) : ".45");
 			}
 		}
 		power.render(powerMs);

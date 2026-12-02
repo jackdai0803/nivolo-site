@@ -60,16 +60,17 @@
   var SCENES = {
     "early-supporter": keepsakeScene("early-supporter", "halo"),
     porcelain: keepsakeScene("porcelain", "porcelain"),
-    jade: keepsakeScene("jade", "jade"),
+    jade: { wide: "assets/scenes/jade.jpg?v=painted-homes-20261130", tall: "assets/painted-homes/jade.webp?v=painted-homes-20261130", effect: "jade" },
+    "tai-chi": { wide: "assets/painted-homes/tai-chi.webp", effect: "" },
     kintsugi: keepsakeScene("kintsugi", "kintsugi"),
     deepsea: { wide: "assets/scenes/deepsea.jpg", tall: "assets/scenes/deepsea-portrait.jpg", effect: "" },
     classic: { wide: "assets/scenes/classic.webp?v=2", tall: "assets/scenes/classic-portrait.webp?v=2", effect: "aurora" },
     snowy: scene("snowy", "snow"),
     blaze: scene("blaze", "embers"),
     gold: scene("classic", "twinkles"),
-    melting: scene("melting", "drips"),
+    melting: { wide: "assets/scenes/melting.webp?v=emberkeeper-20261129", tall: "assets/painted-homes/melting.webp?v=emberkeeper-20261129", effect: "snow" },
     sick: scene("sick", "haze"),
-    party: scene("party", "confetti"),
+    party: { wide: "assets/scenes/party.webp?v=painted-homes-20261130", tall: "assets/painted-homes/party.webp?v=painted-homes-20261130", effect: "confetti" },
     ghost: scene("ghost", "wisps"),
     sleepy: scene("sleepy", "twinkles"),
     waiting: scene("waiting", "bubbles"),
@@ -82,7 +83,7 @@
     revived: scene("revived", "sparkles"),
     peekaboo: scene("peekaboo", "peek"),
     squished: scene("squished", "pressure"),
-    love: scene("love", "hearts"),
+    love: { wide: "assets/scenes/love.webp?v=painted-homes-20261130", tall: "assets/painted-homes/love.webp?v=painted-homes-20261130", effect: "hearts" },
     detective: scene("detective", "search"),
     turbo: scene("turbo", "speed"),
     rainy: scene("rainy", "rain"),
@@ -92,8 +93,8 @@
   };
   var NEW_ICONS = { "early-supporter": true, porcelain: true, jade: true, kintsugi: true, deepsea: true };
   function iconSrc(id, large) {
-    var version = id === "gold" ? "20261120-icon-contrast" : ["rainy","sleepy","sick"].indexOf(id) !== -1 ? "20261113-smooth-beak" : ["jade","porcelain","champion","relieved"].indexOf(id) !== -1 ? "20261113-retina" : id === "love" ? "20261113-clean-beak" : (id === "porcelain" || id === "jade") ? "20261110-signature"
-      : id === "melting" ? "20261110-classic-eyes"
+    var version = id === "glitch" ? "glitch-face-20261130" : id === "tai-chi" ? "ink-ribbon-20261130" : id === "gold" ? "20261120-icon-contrast" : ["rainy","sleepy","sick"].indexOf(id) !== -1 ? "20261113-smooth-beak" : ["jade","porcelain","champion","relieved"].indexOf(id) !== -1 ? "20261113-retina" : id === "love" ? "20261113-clean-beak" : (id === "porcelain" || id === "jade") ? "20261110-signature"
+      : id === "melting" ? "emberkeeper-scarf-20261201"
       : id === "focused" ? "20261110" : "20261109";
     return "assets/icons-3d/" + id + (large ? "-lg" : "") + (NEW_ICONS[id] ? ".jpg" : ".webp") + "?v=" + version;
   }
@@ -460,7 +461,27 @@
 
   /* ── open / close ── */
   var lastFocus = null;
-  function openFor(id, name, story) {
+  var sourceArt = null, travel = null;
+  function visibleArt(element) {
+    if (!element || !element.isConnected) return false;
+    var r = element.getBoundingClientRect();
+    return r.width && r.height && r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0;
+  }
+  function moveFromTile(closing) {
+    var current = getComputedStyle(stage).transform;
+    if (travel) { travel.cancel(); travel = null; }
+    if (!visibleArt(sourceArt) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var source = sourceArt.getBoundingClientRect(), face = suspension.getBoundingClientRect();
+    if (!face.width || !face.height) return;
+    var dx = source.left + source.width / 2 - face.left - face.width / 2;
+    var dy = source.top + source.height / 2 - face.top - face.height / 2;
+    var pose = "translate(" + dx + "px," + dy + "px) scale(" + source.width / face.width + "," + source.height / face.height + ")";
+    travel = stage.animate(closing ? [{transform: current}, {transform: pose}] : [{transform: pose}, {transform: "none"}],
+      { duration: closing ? 185 : 260, easing: "cubic-bezier(.2,.8,.2,1)", fill: closing ? "forwards" : "none" });
+  }
+  function openFor(id, name, story, source) {
+    sourceArt = source;
+    overlay.classList.toggle("from-tile", !!sourceArt);
     var deepsea = id === "deepsea";
     if (id === "early-supporter") name = t("supporterName");
     if (deepsea) { name = t("deepseaName"); story = t("deepseaStory"); }
@@ -473,7 +494,7 @@
     }
     overlay.querySelector(".ipop-close").setAttribute("aria-label", t("close"));
     overlay.querySelector(".ipop-dialog").setAttribute("aria-label", deepsea ? name : t("detail"));
-    pendant = false; // Jade uses the dragon icon as a tile.
+    pendant = false; // Jade now uses its approved dragon icon as a normal tile.
     ceramic = id === "porcelain" || id === "kintsugi";
     hatchling = id === "early-supporter";
     collectible = pendant || ceramic || hatchling;
@@ -505,7 +526,7 @@
        of the tile sitting empty while it downloads. */
     tile.classList.remove("icon-ready");
     tile.classList.remove("icon-instant");
-    front.style.backgroundImage = 'url("' + (collectible ? iconSrc(id, false) : 'assets/icons/' + id + '.png?v=' + (id === 'gold' ? '20261120-icon-contrast' : ['rainy','sleepy','sick'].includes(id) ? '20261113-smooth-beak' : '20261109')) + '")';
+    front.style.backgroundImage = 'url("' + (collectible ? iconSrc(id, false) : 'assets/icons/' + id + '.png?v=' + (id === 'glitch' ? 'glitch-face-20261130' : id === 'tai-chi' ? 'ink-ribbon-20261130' : id === 'melting' ? 'emberkeeper-scarf-20261201' : id === 'gold' ? '20261120-icon-contrast' : ['rainy','sleepy','sick'].includes(id) ? '20261113-smooth-beak' : '20261109')) + '")';
     img.onload = function () { tile.classList.add("icon-ready"); };
     if (layered) {
       setSrc(img, layered.bg);
@@ -574,13 +595,15 @@
     lastFocus = document.activeElement;
     overlay.classList.add("open");
     document.body.classList.add("ipop-lock");
-    overlay.querySelector(".ipop-close").focus();
+    moveFromTile(false);
+    overlay.querySelector(".ipop-close").focus({ preventScroll: true });
   }
   function close() {
     down = false;
     tile.classList.remove("dragging");
     // scene-ready stays on through the fade-out: dropping it here would snap
     // an instant-revealed background away while the icon was still leaving
+    moveFromTile(true);
     overlay.classList.remove("open");
     document.body.classList.remove("ipop-lock");
     if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
@@ -597,7 +620,7 @@
       buildEffects("");
       closeCleanupTimer = null;
     }, 620);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   overlay.addEventListener("click", function (e) {
     if (e.target !== overlay) return;
@@ -639,7 +662,7 @@
   // Keep the existing 3D viewer available from the inline mascot preview.
   document.addEventListener("nivo-icon-inspect", function (event) {
     var detail = event.detail;
-    if (detail && SCENES[detail.id]) openFor(detail.id, detail.name, detail.story);
+    if (detail && SCENES[detail.id]) openFor(detail.id, detail.name, detail.story, visibleArt(detail.source) ? detail.source : detail.choice);
   });
 
   /* ── wire up the collection ── */
@@ -662,7 +685,7 @@
     buttonHost.appendChild(opener);
     function go() {
       var selection = new CustomEvent("nivo-look-select", { detail: { id: id }, cancelable: true });
-      if (document.dispatchEvent(selection)) openFor(id, name, para.textContent);
+      if (document.dispatchEvent(selection)) openFor(id, name, para.textContent, img);
     }
     wirePreview(el, opener, id, go);
   }
@@ -687,7 +710,7 @@
     var id = button.dataset.extraIcon;
     button.querySelector("span").textContent = t(id + "Name");
     wirePreview(button, button, id, function () {
-      openFor(id, t(id + "Name"), t(id + "Story"));
+      openFor(id, t(id + "Name"), t(id + "Story"), button.querySelector("img"));
     });
   });
 

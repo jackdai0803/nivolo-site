@@ -87,7 +87,7 @@ const ellipse = (e, attrs = '') => `<ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.r
 // preserves a tiny tooth in the rest/anticipation poses.
 export const LEFT_SHOULDER_CUT = [[252, 640], [252, 710], [297, 780]];
 const [shoulderStart, shoulderControl, shoulderEnd] = LEFT_SHOULDER_CUT;
-const leftTip = `M0 ${shoulderStart[1]} H${shoulderStart[0]} Q${shoulderControl.join(' ')} ${shoulderEnd.join(' ')} C316 810 318 860 333 888 C343 902 351 913 351 920 H0 Z`;
+const leftTip = `M0 ${shoulderStart[1]} H${shoulderStart[0]} Q${shoulderControl.join(' ')} ${shoulderEnd.join(' ')} C316 810 318 860 333 888 C334 890 333 894 330 898 H0 Z`;
 const rightTip = 'M985 640 H1254 V910 H934 C961 852 984 737 985 640 Z';
 const leftWing = 'M310 755 C290 752 257 772 229 803 C204 828 192 853 211 875 C231 900 275 902 310 884 C335 869 349 843 344 811 C339 783 325 762 310 755 Z';
 const rightWing = 'M969 716 C993 721 1023 757 1045 795 C1065 828 1075 852 1057 871 C1036 892 995 882 964 866 C936 851 927 821 933 785 C937 751 950 725 969 716 Z';
@@ -147,6 +147,8 @@ export function createRig(container, source, id, label, appearance = "classic") 
       <clipPath id="${id}-beak-window"><path d="${beakWindow}"/></clipPath>
       <clipPath id="${id}-left-wing"><path d="${leftWindow}"/></clipPath>
       <clipPath id="${id}-right-wing"><path d="${rightWindow}"/></clipPath>
+      <clipPath id="${id}-tail-tip"><path d="M0 902H332L548 1190H0Z"/></clipPath>
+      <clipPath id="${id}-torso"><path d="M0 0H1254V1254H0V1190H546L330 902H0Z"/></clipPath>
       ${eyes.map(e => `<clipPath id="${id}-${e.name}-eye">${ellipse(e)}</clipPath>`).join('')}
       ${mask('body-mask', `<path d="${leftCut}" fill="black" stroke="white" stroke-width="0"/><path d="${rightCut}" fill="black" stroke="white" stroke-width="0"/>`)}
     </defs>
@@ -154,7 +156,8 @@ export function createRig(container, source, id, label, appearance = "classic") 
       <g data-part="left-flipper">${image(`clip-path="url(#${id}-left-wing)"`)}</g>
       <g data-part="right-flipper">${image(`clip-path="url(#${id}-right-wing)"`)}</g>
       <!-- The torso covers rotating roots; the original white face lives here. -->
-      <g data-part="body">${image(`mask="url(#${id}-body-mask)"`)}</g>
+      <g data-part="body"><g data-part="tail">${image(`clip-path="url(#${id}-tail-tip)"`)}</g>
+        <g clip-path="url(#${id}-torso)">${image(`mask="url(#${id}-body-mask)"`)}</g></g>
       ${eyes.map(e => `<g data-part="${e.name}-eye-assembly">
         ${ellipse(e, `fill="#ffffff"`)}
         <g data-part="${e.name}-eye">${image(`clip-path="url(#${id}-${e.name}-eye)"`)}</g>
@@ -182,6 +185,8 @@ export function createRig(container, source, id, label, appearance = "classic") 
       nodes['left-flipper'].setAttribute('transform', `translate(0 ${pose.leftY || 0}) rotate(${pose.left} 320 815)`);
       nodes['right-flipper'].setAttribute('transform', `translate(0 ${pose.rightY || 0}) rotate(${pose.right} 965 785)`);
       nodes.body.setAttribute('clip-path', pose.peek ? `url(#${id}-perch-edge)` : 'none');
+      const tailBend = Math.max(-.2, Math.min(.24, -pose.y*.0018+(pose.left-pose.right)*.0012));
+      nodes.tail.setAttribute("transform", `matrix(1 ${tailBend} 0 ${1-.75*tailBend} 0 ${344.5*tailBend})`);
       if (pose.peek) {
         // A little more reach makes both resting flippers readable at 68px.
         for (const [part, x, y] of [['left-flipper', 320, 815], ['right-flipper', 965, 785]]) {
@@ -252,7 +257,8 @@ export function applyClassicCoat(svg, uid, colors, markings = '') {
  <filter id="${uid}-plumage-selection" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="${plumageCoverage}"/><feFuncG type="table" tableValues="${plumageCoverage}"/><feFuncB type="table" tableValues="${plumageCoverage}"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter>
  <mask id="${uid}-plumage-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254" style="mask-type:luminance"><use href="#${uid}-classic-source" filter="url(#${uid}-plumage-selection)"/>${EYES.map(e=>`<ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.rx+14}" ry="${e.ry+14}" fill="#000"/>`).join('')}<path d="M574 661Q565 621 600 592Q661 546 739 595L737 632Q737 714 660 716Q612 710 591 665Z" fill="#000"/></mask>
  <linearGradient id="${uid}-coat-gradient" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient>
- <g id="${uid}-art" style="isolation:isolate" mask="url(#${uid}-coat-silhouette)"><use href="#${uid}-classic-source" filter="url(#${uid}-opaque-art)"/><g mask="url(#${uid}-plumage-mask)"><rect width="1254" height="1254" fill="url(#${uid}-coat-gradient)"/><g>${markings}</g></g></g>`));
+ <radialGradient id="${uid}-coat-light" gradientUnits="userSpaceOnUse" cx="510" cy="403" r="704" gradientTransform="translate(510 403) scale(.83 1) translate(-510 -403)"><stop stop-color="#ffffff" stop-opacity=".065"/><stop offset=".53" stop-color="#ffffff" stop-opacity="0"/><stop offset=".74" stop-color="#24364b" stop-opacity=".035"/><stop offset="1" stop-color="#15263a" stop-opacity=".18"/></radialGradient>
+ <g id="${uid}-art" style="isolation:isolate" mask="url(#${uid}-coat-silhouette)"><use href="#${uid}-classic-source" filter="url(#${uid}-opaque-art)"/><g mask="url(#${uid}-plumage-mask)"><rect width="1254" height="1254" fill="url(#${uid}-coat-gradient)"/><g>${markings}</g><rect width="1254" height="1254" fill="url(#${uid}-coat-light)"/></g></g>`));
  for(const part of ['left-eye','right-eye','beak']){
   svg.querySelector(`[data-part="${part}"] use`).setAttribute('href',`#${uid}-classic-source`);
  }

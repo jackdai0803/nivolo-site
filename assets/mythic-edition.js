@@ -1,6 +1,6 @@
-import { mountPaintedMotion } from './painted-motion.js?v=20261123-scene-visibility';
-import { accentPose } from './edition-motion.js?v=1';
-import { myths, powers, worlds, zh, price } from './mythic-catalog.js?v=20261118-sun-owl';
+import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
+import { welcomePose } from './edition-motion.js?v=home-character-motion-20261201';
+import { myths, powers, worlds, zh, price } from './mythic-catalog.js?v=painted-homes-20261130';
 const section = document.querySelector('#mythic-edition');
 if (section) {
   const copy = {
@@ -41,8 +41,8 @@ if (section) {
   function draw() {
     if (!rig) return;
     const power = reduced.matches ? api.POWER_MS * .48 : powerStart === null ? null : elapsed - powerStart;
-    const pose = reduced.matches ? api.neutralPose() : accentPose(api.idleAt(elapsed), selected.id, elapsed);
-    rig.render(pose, elapsed, !reduced.matches, power !== null && power <= api.POWER_MS ? power : null);
+    const pose = reduced.matches ? api.neutralPose() : welcomePose(api.idleAt(elapsed), selected.id, elapsed);
+    rig.render(pose, elapsed, !reduced.matches, power !== null && power <= api.POWER_MS ? power : (pose.homePowerTime ?? null));
   }
   function tick(now) {
     frame = 0;
@@ -61,14 +61,14 @@ if (section) {
     stage.dataset.night = String(night);
     const painting = new Image();
     painting.alt = '';
-    painting.src = `assets/${night ? 'painted-midnight-homes' : 'painted-homes'}/${selected.id}.webp`;
+    painting.src = `assets/${night ? 'painted-midnight-homes' : 'painted-homes'}/${selected.id}.webp?v=painted-homes-20261130`;
     motion?.destroy();
     scenery.replaceChildren(painting);
     painting.style.objectPosition = 'center 14%';
     motion = mountPaintedMotion(scenery, selected.id, { night, paused, artwork: painting.src, cropY: '14%' });
   }
   function select(id, announce = false) {
-    selected = myths.find(m => m.id === id); elapsed = 0; powerStart = 0; paused = false;
+    selected = myths.find(m => m.id === id); elapsed = 0; powerStart = null; paused = false;
     if (api) {
       rig = api.makeMyth(host, selected, `myth-nivo-${++serial}`);
       host.querySelector('svg').setAttribute('aria-hidden', 'true');
@@ -82,8 +82,8 @@ if (section) {
     if (api || loading) return loading;
     loading = (async () => {
       try {
-        api = await import('./mythic-art.js?v=website-audit-main-20261124');
-        const image = new Image(); image.src = new URL('./nivo-body.webp', import.meta.url); await image.decode();
+        api = await import('./mythic-art.js?v=painted-homes-20261130');
+        const image = new Image(); image.src = new URL('./nivo-body.webp?v=feather-flick-20261129', import.meta.url); await image.decode();
         failed = false; select(selected.id);
         section.querySelectorAll('button').forEach(button => button.disabled = false);
       } catch { api = null; failed = true; replay.disabled = false; text(); }
