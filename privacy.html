@@ -161,6 +161,7 @@
     <p>Friends is optional and starts only when you open the Friends screen. The app then sends a small public profile to our Cloudflare server: your display name, the Nivo look you use, your level, current and best streak, goals completed, Krill earned and how many actions you logged on each day this week. Never your goals, steps or action text. The server gives you a random six-character friend code and keeps the profile, the code and your friend list against a SHA-256 hash of your random installation ID. Friends you add can see that profile.</p>
     <p>You can send text messages and hearts to people on your friend list. Our server stores each message's text, time and heart, plus how far each of you has read, so the other person can see it and you can see "Seen". Each conversation keeps its latest 500 messages. A short word filter masks some offensive words before a message is saved. Messages are not end-to-end encrypted; they travel over HTTPS and are stored on Cloudflare. We do not read them unless one of you reports the conversation.</p>
     <p>Removing or blocking a friend deletes your conversation with them from our server, and a blocked person cannot message you or add you again. If you report someone, they are blocked too, and a copy of your last 30 messages with them, both friend codes and display names, and the reason you chose is emailed to our support inbox and kept on our server so we can review it. Resetting the app erases your Friends profile, friend list, blocks and conversations from our server.</p>
+    <p>If you allow notifications, the app gives our server your iPhone's push token so it can tell you about new messages. Each alert is sent through Apple Push Notification service and shows the sender's display name and the start of the message. You can turn message alerts off in Settings › Notifications in the app, or for Nivolo in iPhone Settings; turning them off removes the token from our server.</p>
 
     <p class="note">If a future version of the app adds a feature that transmits anything else, this policy will be updated before that version ships.</p>
 
@@ -176,7 +177,7 @@
           <tr>
             <td><strong>Apple</strong></td>
             <td>App distribution, in-app purchases, notifications framework, backups</td>
-            <td>Your purchase and subscription details. We never see your name or payment details: Apple gives us aggregated sales reports, the signed subscription record described in section 3 when you use an AI feature as a Plus member, and — if you have opted in to sharing with developers — aggregated crash and performance diagnostics.</td>
+            <td>Your purchase and subscription details, and, if you allow friend-message alerts, each alert's sender name and message preview for delivery to your iPhone. We never see your name or payment details: Apple gives us aggregated sales reports, the signed subscription record described in section 3 when you use an AI feature as a Plus member, and — if you have opted in to sharing with developers — aggregated crash and performance diagnostics.</td>
           </tr>
           <tr>
             <td><strong>Cloudflare</strong></td>
@@ -243,6 +244,7 @@
           <tr><td>Early Supporter award</td><td>The hash of each of the 20 winning subscription identifiers and its award number is retained for the lifetime of the reward, so places are never reissued. No personal profile or email is included.</td></tr>
           <tr><td>Icon ownership records</td><td>Kept while the icon-count feature is in use so repeated unlock reports count once per installation. Each record stores the hashed installation ID and the reported icon IDs.</td></tr>
           <tr><td>Friends profile, friend code and friend list (keyed by a hash of your random app ID)</td><td>Kept while you use Friends. Erased when you reset the app.</td></tr>
+          <tr><td>Push token for message alerts</td><td>Kept while message alerts are on. Removed when you turn them off, when Apple reports the token is no longer valid, or when you reset the app.</td></tr>
           <tr><td>Chat messages, hearts and read positions</td><td>The latest 500 messages per conversation. Deleted when either of you removes or blocks the other, or when you reset the app.</td></tr>
           <tr><td>Block list</td><td>Kept so a blocked person cannot add you again. Erased when you reset the app.</td></tr>
           <tr><td>Chat reports</td><td>Kept, with the reported messages, for as long as needed to review the report and act on it.</td></tr>
