@@ -18,9 +18,9 @@ const scenes = {
     night: { lights: [[26, 126, 4], [59, 125, 2.5]], stars: [103, 47] },
   },
   blaze: {
-    embers: [141, 126],
-    day: { lights: [[141, 125, 6]], smoke: [141, 121] },
-    night: { lights: [[141, 130, 5]], smoke: [141, 125] },
+    embers: [14, 124], waves: [93, 82, 100],
+    day: { birds: [42, 40, 112, 30] },
+    night: { stars: [94, 19] },
   },
   rainy: {
     rain: [63, 148], waves: [64, 153, 82],

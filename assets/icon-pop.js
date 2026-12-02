@@ -66,7 +66,7 @@
     deepsea: { wide: "assets/scenes/deepsea.jpg", tall: "assets/scenes/deepsea-portrait.jpg", effect: "" },
     classic: { wide: "assets/scenes/classic.webp?v=2", tall: "assets/scenes/classic-portrait.webp?v=2", effect: "aurora" },
     snowy: scene("snowy", "snow"),
-    blaze: scene("blaze", "embers"),
+    blaze: { wide: "assets/scenes/blaze.webp?v=cinder-20261202", effect: "embers" },
     gold: scene("classic", "twinkles"),
     melting: { wide: "assets/scenes/melting.webp?v=emberkeeper-20261129", tall: "assets/painted-homes/melting.webp?v=emberkeeper-20261129", effect: "snow" },
     sick: scene("sick", "haze"),
@@ -93,7 +93,7 @@
   };
   var NEW_ICONS = { "early-supporter": true, porcelain: true, jade: true, kintsugi: true, deepsea: true };
   function iconSrc(id, large) {
-    var version = id === "blaze" ? "blaze-ember-20261202" : id === "glitch" ? "glitch-face-20261130" : id === "tai-chi" ? "ink-ribbon-20261130" : id === "gold" ? "20261120-icon-contrast" : ["rainy","sleepy","sick"].indexOf(id) !== -1 ? "20261113-smooth-beak" : ["jade","porcelain","champion","relieved"].indexOf(id) !== -1 ? "20261113-retina" : id === "love" ? "20261113-clean-beak" : (id === "porcelain" || id === "jade") ? "20261110-signature"
+    var version = id === "blaze" ? "cinder-20261202" : id === "glitch" ? "glitch-face-20261130" : id === "tai-chi" ? "ink-ribbon-20261130" : id === "gold" ? "20261120-icon-contrast" : ["rainy","sleepy","sick"].indexOf(id) !== -1 ? "20261113-smooth-beak" : ["jade","porcelain","champion","relieved"].indexOf(id) !== -1 ? "20261113-retina" : id === "love" ? "20261113-clean-beak" : (id === "porcelain" || id === "jade") ? "20261110-signature"
       : id === "melting" ? "emberkeeper-scarf-20261201"
       : id === "focused" ? "20261110" : "20261109";
     return "assets/icons-3d/" + id + (large ? "-lg" : "") + (NEW_ICONS[id] ? ".jpg" : ".webp") + "?v=" + version;

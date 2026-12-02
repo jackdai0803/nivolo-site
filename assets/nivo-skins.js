@@ -2313,7 +2313,7 @@ var heroLooks = [
 	},
 	{
 		"id": "blaze",
-		"name": "Blaze"
+		"name": "Cinder"
 	},
 	{
 		"id": "party",
