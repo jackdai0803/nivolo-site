@@ -105,7 +105,7 @@
   var paperLooks = new Set("anubis apollo artemis athena blaze camellia champion classic crabapple deepsea early-supporter focused ghost glitch gold hades hearthside horus jade jasmine kintsugi love magnolia maplewood medusa melting orchid osmanthus party peony plum-blossom porcelain poseidon rainy sick sleepy snowy spider-lily sproutling starstruck sunsplash tai-chi tree-peony white-lotus zeus".split(" "));
   var paperNight = false;
   function sceneSrc(id) {
-    if (paperLooks.has(id)) return "assets/" + (paperNight ? "painted-midnight-homes/" : "painted-homes/") + id + ".webp?v=cutpaper-worlds-20261203";
+    if (paperLooks.has(id)) return "assets/" + (paperNight ? "painted-midnight-homes/" : "painted-homes/") + id + ".webp?v=quiet-foregrounds-20261203";
     var s = SCENES[id];
     return s && (portraitQ.matches && s.tall ? s.tall : s.wide);
   }

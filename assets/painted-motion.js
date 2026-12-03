@@ -1,5 +1,5 @@
-import { mountClassicCove } from './classic-cove.js';
-import { seasonalScenes, mountSeasonalWorldDetails } from './seasonal-worlds.js';
+import { mountClassicCove } from './classic-cove.js?v=cccd1e83d670';
+import { seasonalScenes, mountSeasonalWorldDetails } from './seasonal-worlds.js?v=ae47d50251c9';
 
 // Positions are measured on a 180 × 390 copy of each portrait. The transparent
 // scene uses the painting's cover crop on Home, banners, and website stages.
@@ -48,9 +48,9 @@ const scenes = {
     night: { lights: [[142, 84, 6], [96, 101, 2.2]], motes: [98, 100], moth: [141, 79] },
   },
   love: {
-    petals: [82, 83, '#ed8f88'], steam: [112, 109],
-    day: { butterfly: [57, 105] },
-    night: { lights: [[168, 68, 2.4], [101, 78, 3.2]] },
+    waves: [37, 161, 39],
+    day: { lights: [[34, 89, 2.7]], butterfly: [142, 353] },
+    night: { lights: [[34, 89, 2.7]], moth: [34, 86] },
   },
   sick: {
     steam: [53, 91],
@@ -63,9 +63,8 @@ const scenes = {
     night: { fireflies: [67, 110] },
   },
   starstruck: {
-    stars: [51, 26],
-    day: { meteor: [101, 40], birds: [22, 95, 73, 82] },
-    night: { lights: [[131, 94, 3], [150, 91, 2]], meteor: [91, 45] },
+    day: { stars: [49, 28], birds: [16, 62, 89, 49], motes: [150, 348] },
+    night: { stars: [78, 32], lights: [[136, 88, 2.3], [154, 84, 2.3]], meteor: [72, 24] },
   },
   champion: {
     day: { birds: [37, 76, 128, 53], waves: [72, 112, 59], motes: [49, 83] },

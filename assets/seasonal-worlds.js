@@ -6,12 +6,12 @@ export const seasonalScenes = {
     night: { lights: [[121, 77, 2.2]], stars: [72, 22] },
   },
   sproutling: {
-    day: { petals: [38, 29, '#edbac3'], grass: [151, 111], mist: [86, 75, 26] },
-    night: { fireflies: [89, 103], stars: [110, 21], mist: [76, 82, 26] },
+    day: { petals: [31, 28, '#edbac3'], butterfly: [157, 97], mist: [77, 89, 23] },
+    night: { fireflies: [144, 103], stars: [104, 29], mist: [76, 90, 23] },
   },
   sunsplash: {
-    day: { mist: [110, 75, 26], waves: [145, 88, 53], fabric: [29, 73] },
-    night: { stars: [111, 24], waves: [137, 87, 45], mist: [146, 77, 26] },
+    day: { birds: [64, 47, 133, 41], waves: [154, 93, 40], mist: [106, 80, 18] },
+    night: { stars: [112, 23], waves: [151, 92, 38], mist: [114, 81, 19] },
   },
   maplewood: {
     petals: [61, 34, '#d68b59'],
