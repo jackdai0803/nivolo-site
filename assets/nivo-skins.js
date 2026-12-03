@@ -13,6 +13,12 @@ var EYES = [{
 	ry: 98
 }];
 var clamp$1 = (n, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, n));
+var ease = (n) => {
+	const x = clamp$1(n);
+	return x * x * (3 - 2 * x);
+};
+var splashWinkCrease = "M-21.6 2 Q-3.6 -12 21 1 M17.4 1 l6 -4";
+var splashWinkCheek = "M12 12 q5.4 3 9 -1";
 var ellipse = (e, attrs = "") => `<ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.rx}" ry="${e.ry}" ${attrs}/>`;
 var [shoulderStart, shoulderControl, shoulderEnd] = [
 	[252, 640],
@@ -28,23 +34,56 @@ var NIVO_FRAME = {
 	y: 40,
 	size: 1120
 };
-var ease = (n) => {
-	const x = clamp$1(n);
-	return x * x * (3 - 2 * x);
-};
-var splashWinkCrease = "M-21.6 2 Q-3.6 -12 21 1 M17.4 1 l6 -4";
-var splashWinkCheek = "M12 12 q5.4 3 9 -1";
-// Keep Emberkeeper's original pupil and highlight still while the lids narrow.
 function keeperLidPath(closure, happy) {
-  const top = -145 + 168 * closure;
-  const bottom = 145 - 119 * closure;
-  const curve = (22 - 57 * happy) * closure;
-  const rounding = 1 - closure;
-  return `M-140 ${top} Q0 ${top + curve - 22 * rounding} 140 ${top}
+	const top = -145 + 168 * closure;
+	const bottom = 145 - 119 * closure;
+	const curve = (22 - 57 * happy) * closure;
+	const rounding = 1 - closure;
+	return `M-140 ${top} Q0 ${top + curve - 22 * rounding} 140 ${top}
     L140 ${bottom} Q0 ${bottom + curve + 14 * rounding} -140 ${bottom}Z`;
 }
-
-function createRig(container, source, id, label, appearance = "classic") {
+var deepSeaBake = null;
+var bakedDeepSea = null;
+var DEEPSEA_OUTER_GLOW = "drop-shadow(0 0 5px rgba(120,242,255,.95)) drop-shadow(0 -4px 18px rgb(70,214,255)) drop-shadow(0 10px 12px rgba(150,103,255,.7))";
+async function rasterize(svg) {
+	const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
+	try {
+		const image = new Image();
+		image.src = url;
+		await image.decode();
+		const canvas = document.createElement("canvas");
+		canvas.width = canvas.height = 1254;
+		canvas.getContext("2d").drawImage(image, 0, 0, 1254, 1254);
+		const blob = await new Promise((resolve, reject) => canvas.toBlob((b) => b ? resolve(b) : reject(/* @__PURE__ */ new Error("bake")), "image/png"));
+		return URL.createObjectURL(blob);
+	} finally {
+		URL.revokeObjectURL(url);
+	}
+}
+function prepareDeepSea(source) {
+	deepSeaBake ??= (async () => {
+		const sourceImage = new Image();
+		sourceImage.src = source;
+		await sourceImage.decode();
+		const sourceCanvas = document.createElement("canvas");
+		sourceCanvas.width = sourceImage.naturalWidth;
+		sourceCanvas.height = sourceImage.naturalHeight;
+		sourceCanvas.getContext("2d").drawImage(sourceImage, 0, 0);
+		const png = sourceCanvas.toDataURL("image/png");
+		const host = document.createElement("div");
+		createRig(host, png, "deepsea-bake", "Nivo", "deepsea", { live: true });
+		const svg = host.querySelector("svg");
+		svg.querySelector("[data-part=\"SparkleBurst\"]").remove();
+		svg.setAttribute("viewBox", "0 0 1254 1254");
+		svg.setAttribute("width", "1254");
+		svg.setAttribute("height", "1254");
+		svg.querySelector("[data-deepsea-halo]").removeAttribute("style");
+		bakedDeepSea = await rasterize(svg);
+		return bakedDeepSea;
+	})().catch(() => null);
+	return deepSeaBake;
+}
+function createRig(container, source, id, label, appearance = "classic", { live = false } = {}) {
 	const deepsea = appearance === "deepsea";
 	const keeper = appearance === "melting";
 	const artwork = source;
@@ -67,9 +106,7 @@ function createRig(container, source, id, label, appearance = "classic") {
         <feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1254' height='1254'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%2352eaff'/%3E%3Cstop offset='.55' stop-color='%2328bbff'/%3E%3Cstop offset='1' stop-color='%23b067ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 0h1254v1254H0z'/%3E%3C/svg%3E" x="0" y="0" width="1254" height="1254" result="gradient"/>
         <feComposite in="gradient" in2="ring" operator="in" result="rim-soft"/>
         <feComponentTransfer in="rim-soft" result="rim"><feFuncA type="linear" slope="1.5"/></feComponentTransfer>
-        <feGaussianBlur in="rim" stdDeviation="12" result="blur"/>
-        <feComponentTransfer in="blur" result="glow"><feFuncA type="linear" slope="3.5"/></feComponentTransfer>
-        <feGaussianBlur in="rim" stdDeviation="26" result="ambient"/>
+        <feComposite in="rim" in2="SourceAlpha" operator="in" result="rim-inside"/>
         <!-- Reflected ocean light sits just inside the moving silhouette. -->
         <feMorphology in="SourceAlpha" operator="erode" radius="18" result="inner-core"/>
         <feComposite in="SourceAlpha" in2="inner-core" operator="out" result="inner-edge"/>
@@ -88,9 +125,7 @@ function createRig(container, source, id, label, appearance = "classic") {
         <feGaussianBlur in="face-edge" stdDeviation="10" result="face-soft"/>
         <feFlood flood-color="#65e1ff" flood-opacity=".48" result="face-colour"/>
         <feComposite in="face-colour" in2="face-soft" operator="in" result="face-glow"/>
-        <feFlood flood-color="#80dce9" flood-opacity="0" data-part="aurora-light" result="sparkle-colour"/>
-        <feComposite in="sparkle-colour" in2="glow" operator="in" result="sparkle-glow"/>
-        <feMerge><feMergeNode in="ambient"/><feMergeNode in="glow"/><feMergeNode in="sparkle-glow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="reflected-light"/><feMergeNode in="face-glow"/><feMergeNode in="rim"/></feMerge>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="reflected-light"/><feMergeNode in="face-glow"/><feMergeNode in="rim-inside"/></feMerge>
       </filter>
       <image id="${id}-art" href="${artwork}" width="1254" height="1254"/>
       <clipPath id="${id}-perch-edge" clipPathUnits="userSpaceOnUse"><rect width="1254" height="798"/></clipPath>
@@ -100,12 +135,12 @@ function createRig(container, source, id, label, appearance = "classic") {
       <clipPath id="${id}-tail-tip"><path d="M0 902H332L548 1190H0Z"/></clipPath>
       <clipPath id="${id}-torso"><path d="M0 0H1254V1254H0V1190H546L330 902H0Z"/></clipPath>
       ${eyes.map((e) => `<clipPath id="${id}-${e.name}-eye">${ellipse(e)}</clipPath>`).join("")}
-      ${keeper ? eyes.map(eye => `<clipPath id="${id}-${eye.name}-keeper-lids" clipPathUnits="userSpaceOnUse">
+      ${keeper ? eyes.map((eye) => `<clipPath id="${id}-${eye.name}-keeper-lids" clipPathUnits="userSpaceOnUse">
         <path data-part="${eye.name}-keeper-lids" transform="translate(${eye.cx} ${eye.cy}) rotate(-17)" d="${keeperLidPath(0, 0)}"/>
-      </clipPath>`).join('') : ''}
+      </clipPath>`).join("") : ""}
       ${mask("body-mask", `<path d="${leftCut}" fill="black" stroke="white" stroke-width="0"/><path d="${rightCut}" fill="black" stroke="white" stroke-width="0"/>`)}
     </defs>
-    <g class="character" data-part="motion" ${deepsea ? `filter="url(#${id}-ocean-light)"` : ""}>
+    <g class="character" data-part="motion">${deepsea ? `<g data-deepsea-halo style="filter:${DEEPSEA_OUTER_GLOW}"><g filter="url(#${id}-ocean-light)">` : ""}
       <g data-part="left-flipper">${image(`clip-path="url(#${id}-left-wing)"`)}</g>
       <g data-part="right-flipper">${image(`clip-path="url(#${id}-right-wing)"`)}</g>
       <!-- The torso covers rotating roots; the original white face lives here. -->
@@ -113,7 +148,7 @@ function createRig(container, source, id, label, appearance = "classic") {
         <g clip-path="url(#${id}-torso)">${image(`mask="url(#${id}-body-mask)"`)}</g></g>
       ${eyes.map((e) => `<g data-part="${e.name}-eye-assembly">
         ${ellipse(e, `fill="#ffffff"`)}
-        <g data-part="${e.name}-eye"${keeper ? ` clip-path="url(#${id}-${e.name}-keeper-lids)"` : ''}>${image(`clip-path="url(#${id}-${e.name}-eye)"`)}</g>
+        <g data-part="${e.name}-eye"${keeper ? ` clip-path="url(#${id}-${e.name}-keeper-lids)"` : ""}>${image(`clip-path="url(#${id}-${e.name}-eye)"`)}</g>
         <path data-part="${e.name}-lid" fill="none" stroke="#111111" stroke-width="16" stroke-linecap="round" opacity="0" transform="translate(${e.cx} ${e.cy}) rotate(-17)" d="M-59 8 Q0 38 59 8"/>
         ${e.name === "right" ? `<g data-part="wink-crease" transform="translate(${e.cx} ${e.cy}) rotate(-17) scale(${e.rx / 30})" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0">
           <path d="${splashWinkCrease}" stroke-width="4.2"/><path d="${splashWinkCheek}" stroke-width="1.8" opacity=".32"/>
@@ -121,7 +156,7 @@ function createRig(container, source, id, label, appearance = "classic") {
       </g>`).join("")}
       <!-- Every appearance keeps Classic’s original beak and highlights. -->
       <g data-part="beak">${image(`clip-path="url(#${id}-beak-window)"`)}</g>
-    </g>
+    ${deepsea ? "</g></g>" : ""}</g>
     <g data-part="SparkleBurst" fill="${deepsea ? "#9ae7ed" : "#f5bb43"}" opacity="0" aria-hidden="true">
       ${[
 		[228, 365],
@@ -138,25 +173,57 @@ function createRig(container, source, id, label, appearance = "classic") {
     <rect width="1254" height="1254" fill="url(#${id}-ocean-depth)"/>`);
 	const nodes = Object.fromEntries([...container.querySelectorAll("[data-part]")].map((el) => [el.dataset.part, el]));
 	const sparkles = [...container.querySelectorAll("[data-sparkle]")];
+	let previousPose;
+	const useBaked = (art) => {
+		const svg = container.querySelector("svg");
+		const wrapper = svg?.querySelector(`[filter="url(#${id}-ocean-light)"]`);
+		const artImage = svg?.querySelector(`[id="${id}-classic-source"]`);
+		if (!wrapper || !artImage) return;
+		wrapper.removeAttribute("filter");
+		svg.querySelector(`g[id="${id}-art"]`)?.remove();
+		artImage.id = `${id}-art`;
+		artImage.setAttribute("href", art);
+		for (const use of svg.querySelectorAll(`use[href="#${id}-classic-source"]`)) use.setAttribute("href", `#${id}-art`);
+	};
+	if (deepsea && !live) if (bakedDeepSea) useBaked(bakedDeepSea);
+	else prepareDeepSea(source).then((result) => {
+		if (result) useBaked(result);
+	});
 	return {
 		render(pose) {
-			if (deepsea) nodes["aurora-light"].setAttribute("flood-opacity", String(pose.sparkle * .16));
-			nodes.motion.setAttribute("transform", `translate(${pose.x} ${pose.y}) translate(635 650) rotate(${pose.rotate}) scale(${pose.sx} ${pose.sy}) translate(-635 -650)`);
-			nodes["left-flipper"].setAttribute("transform", `translate(0 ${pose.leftY || 0}) rotate(${pose.left} 320 815)`);
-			nodes["right-flipper"].setAttribute("transform", `translate(0 ${pose.rightY || 0}) rotate(${pose.right} 965 785)`);
-			nodes.body.setAttribute("clip-path", pose.peek ? `url(#${id}-perch-edge)` : "none");
-			const tailBend = Math.max(-.2, Math.min(.24, -pose.y*.0018+(pose.left-pose.right)*.0012));
-			nodes.tail.setAttribute("transform", `matrix(1 ${tailBend} 0 ${1-.75*tailBend} 0 ${344.5*tailBend})`);
-			if (pose.peek) for (const [part, x, y] of [[
-				"left-flipper",
+			const previous = previousPose;
+			previousPose = { ...pose };
+			if (!previous || [
+				"x",
+				"y",
+				"rotate",
+				"sx",
+				"sy"
+			].some((key) => pose[key] !== previous[key])) {
+				const transform = `translate(${pose.x} ${pose.y}) translate(635 650) rotate(${pose.rotate}) scale(${pose.sx} ${pose.sy}) translate(-635 -650)`;
+				nodes.motion.setAttribute("transform", transform);
+				nodes.SparkleBurst.setAttribute("transform", transform);
+			}
+			if (!previous || pose.peek !== previous.peek) nodes.body.setAttribute("clip-path", pose.peek ? `url(#${id}-perch-edge)` : "none");
+			const bend = pose.steadyTail ? 0 : clamp$1(-pose.y * .0018 + (pose.left - pose.right) * .0012, -.2, .24);
+			if (!previous || previous.steadyTail !== pose.steadyTail || previous.y !== pose.y || previous.left !== pose.left || previous.right !== pose.right) nodes.tail.setAttribute("transform", `matrix(1 ${bend} 0 ${1 - .75 * bend} 0 ${344.5 * bend})`);
+			for (const [side, x, y] of [[
+				"left",
 				320,
 				815
 			], [
-				"right-flipper",
+				"right",
 				965,
 				785
-			]]) nodes[part].setAttribute("transform", `${nodes[part].getAttribute("transform")} translate(${x} ${y}) scale(1.35) translate(${-x} ${-y})`);
+			]]) {
+				const lift = side + "Y";
+				if (previous && pose[side] === previous[side] && pose[lift] === previous[lift] && pose.peek === previous.peek && pose.waveReach === previous.waveReach) continue;
+				const reach = pose.peek ? ` translate(${x} ${y}) scale(1.35) translate(${-x} ${-y})` : "";
+				const towardViewer = side === "left" && pose.waveReach ? ` translate(${x} ${y}) rotate(-24) scale(${1 - .31 * pose.waveReach} ${1 + .16 * pose.waveReach}) rotate(24) translate(${-x} ${-y})` : "";
+				nodes[`${side}-flipper`].setAttribute("transform", `translate(0 ${pose[lift] || 0}) rotate(${pose[side]} ${x} ${y})${reach}${towardViewer}`);
+			}
 			for (const eye of eyes) {
+				if (previous && pose.blink === previous.blink && pose.happy === previous.happy && pose.wink === previous.wink) break;
 				const closure = pose.wink === void 0 ? pose.blink : eye.name === "right" ? pose.wink : 0;
 				const winking = pose.wink !== void 0 && eye.name === "right";
 				const eyeY = eye.cy + eye.ry * .24 * closure;
@@ -165,8 +232,8 @@ function createRig(container, source, id, label, appearance = "classic") {
 				const creaseAmount = ease((closure - .54) / .43);
 				const node = nodes[`${eye.name}-eye`];
 				if (keeper) {
-					nodes[`${eye.name}-keeper-lids`].setAttribute('d', keeperLidPath(closure, pose.happy));
-					node.setAttribute('opacity', String(1 - ease((closure - .82) / .16)));
+					nodes[`${eye.name}-keeper-lids`].setAttribute("d", keeperLidPath(closure, pose.happy));
+					node.setAttribute("opacity", String(1 - ease((closure - .82) / .16)));
 				} else {
 					node.setAttribute("transform", `${axis} scale(1 ${openness}) rotate(17) translate(${-eye.cx} ${-eye.cy})`);
 					node.setAttribute("opacity", String(1 - ease((closure - .72) / .26)));
@@ -185,7 +252,7 @@ function createRig(container, source, id, label, appearance = "classic") {
 					}
 				}
 			}
-			nodes.SparkleBurst.setAttribute("transform", nodes.motion.getAttribute("transform"));
+			if (previous && pose.sparkle === previous.sparkle && pose.sparkleLimit === previous.sparkleLimit) return;
 			nodes.SparkleBurst.setAttribute("opacity", String(pose.sparkle));
 			for (const [index, star] of sparkles.entries()) {
 				star.setAttribute("opacity", index < (pose.sparkleLimit ?? sparkles.length) ? "1" : "0");
