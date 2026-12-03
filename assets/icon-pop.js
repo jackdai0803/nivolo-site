@@ -102,7 +102,10 @@
   /* The artwork is a wide vista; on a portrait phone a cover-crop would show
      only its empty middle, so a taller cut of the same scene is used there. */
   var portraitQ = window.matchMedia("(max-aspect-ratio: 4/5)");
+  var paperLooks = new Set("anubis apollo artemis athena blaze camellia champion classic crabapple deepsea early-supporter focused ghost glitch gold hades hearthside horus jade jasmine kintsugi love magnolia maplewood medusa melting orchid osmanthus party peony plum-blossom porcelain poseidon rainy sick sleepy snowy spider-lily sproutling starstruck sunsplash tai-chi tree-peony white-lotus zeus".split(" "));
+  var paperNight = false;
   function sceneSrc(id) {
+    if (paperLooks.has(id)) return "assets/" + (paperNight ? "painted-midnight-homes/" : "painted-homes/") + id + ".webp?v=cutpaper-worlds-20261203";
     var s = SCENES[id];
     return s && (portraitQ.matches && s.tall ? s.tall : s.wide);
   }
@@ -481,6 +484,9 @@
   }
   function openFor(id, name, story, source) {
     sourceArt = source;
+    var chapter = source && source.closest("[data-chapter]");
+    paperNight = !!(chapter && chapter.querySelector('.chapter-stage[data-night="true"]'));
+    sceneImg.style.objectPosition = paperLooks.has(id) ? "50% 16%" : "";
     overlay.classList.toggle("from-tile", !!sourceArt);
     var deepsea = id === "deepsea";
     if (id === "early-supporter") name = t("supporterName");

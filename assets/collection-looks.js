@@ -1,7 +1,7 @@
 import { withHomeAction } from './home-action-art.js?v=home-character-motion-20261201';
 import { withPearlToss } from './pearl-toss.js?v=home-shell-toss-20261201';
 import {switchTaiChiCoat,taiChiBlinkTime,withTaiChiCoat} from './tai-chi/motion.js?v=tai-chi-blink-20261201';
-import { mountPaintedMotion } from './painted-motion.js?v=cinder-20261202';
+import { mountPaintedMotion } from './painted-motion.js?v=cutpaper-worlds-20261203';
 import { welcomePose } from './edition-motion.js?v=home-character-motion-20261201';
 import {collections} from './nivo-collections.js?v=20261111-mythic';
 import {chapters,looks,destinations} from './collection-chapters-data.js?v=cinder-20261202';
@@ -66,7 +66,7 @@ for(const section of document.querySelectorAll('[data-chapter]')){
   const world=worlds[selected];
   stage.setAttribute('data-painted-home','');
   background.hidden=false;
-  background.src=`assets/${night?'painted-midnight-homes':'painted-homes'}/${selected}.webp?v=${selected==='blaze'?'cinder-20261202':'painted-homes-20261130'}`;
+  background.src=`assets/${night?'painted-midnight-homes':'painted-homes'}/${selected}.webp?v=cutpaper-worlds-20261203`;
   motion?.destroy();
   background.style.objectPosition='center 14%';
   motion=mountPaintedMotion(stage,selected,{night,before:host,paused,artwork:background.src,cropY:'14%'});

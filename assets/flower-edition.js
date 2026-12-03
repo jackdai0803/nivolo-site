@@ -1,6 +1,6 @@
 import {withFlowerReveal} from './flower-home-reveal.js?v=home-character-motion-20261201';
 import { withHomeAction } from './home-action-art.js?v=home-character-motion-20261201';
-import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
+import { mountPaintedMotion } from './painted-motion.js?v=cutpaper-worlds-20261203';
 import { welcomePose } from './edition-motion.js?v=home-character-motion-20261201';
 const section=document.querySelector('#flower-edition');
 if(section){
@@ -61,7 +61,7 @@ if(section){
   stage.setAttribute('data-painted-home','');
   stage.dataset.night=String(night);
   const painting=new Image();painting.alt='';
-  painting.src=`assets/${night?'painted-midnight-homes':'painted-homes'}/${selected}.webp?v=painted-homes-20261130`;
+  painting.src=`assets/${night?'painted-midnight-homes':'painted-homes'}/${selected}.webp?v=cutpaper-worlds-20261203`;
   motion?.destroy();
   scenery.replaceChildren(painting);
   painting.style.objectPosition='center 14%';

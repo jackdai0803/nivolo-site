@@ -75,7 +75,7 @@ button:disabled { cursor: default; }
   container-type: inline-size;
   aspect-ratio: 16 / 9;
   border-radius: 1.45rem;
-  background: #bedce9 url("../painted-homes/classic.webp") center 56% / cover no-repeat;
+  background: #bedce9 url("../painted-homes/classic.webp?v=cutpaper-worlds-20261203") center 23% / cover no-repeat;
   box-shadow: 0 12px 35px #203e681d;
 }
 
@@ -93,7 +93,7 @@ button:disabled { cursor: default; }
   opacity: 0;
   background:
     linear-gradient(90deg, #091a38 4%, #0c2149ce 36%, transparent 80%),
-    url("../painted-midnight-homes/classic.webp") center 17% / cover no-repeat;
+    url("../painted-midnight-homes/classic.webp?v=cutpaper-worlds-20261203") center 17% / cover no-repeat;
 }
 
 .brand {
@@ -342,7 +342,7 @@ html[data-render] :is(.study-header, .transport) { display: none; }
   .night {
     background:
       linear-gradient(180deg, #091a38 0%, #0c2149ab 29%, transparent 80%),
-      url("../painted-midnight-homes/classic.webp") center 14% / cover no-repeat;
+      url("../painted-midnight-homes/classic.webp?v=cutpaper-worlds-20261203") center 14% / cover no-repeat;
   }
   .beat { top: 15%; width: 90%; translate: none; }
   .headline { font-size: 13cqi; }
@@ -370,7 +370,7 @@ html[data-embed] .stage::before {
 html[data-embed] .night {
   background:
     linear-gradient(90deg, #091a38 3%, #0c2149ce 36%, transparent 84%),
-    url("../painted-midnight-homes/classic.webp") center 17% / cover no-repeat;
+    url("../painted-midnight-homes/classic.webp?v=cutpaper-worlds-20261203") center 17% / cover no-repeat;
 }
 html[data-embed] .beat { top: 50%; width: 53%; translate: 0 -50%; }
 html[data-embed] .headline { font-size: 8.45cqi; }

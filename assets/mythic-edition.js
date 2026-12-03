@@ -1,4 +1,4 @@
-import { mountPaintedMotion } from './painted-motion.js?v=painted-homes-20261130';
+import { mountPaintedMotion } from './painted-motion.js?v=cutpaper-worlds-20261203';
 import { welcomePose } from './edition-motion.js?v=home-character-motion-20261201';
 import { myths, powers, worlds, zh, price } from './mythic-catalog.js?v=painted-homes-20261130';
 const section = document.querySelector('#mythic-edition');
@@ -61,7 +61,7 @@ if (section) {
     stage.dataset.night = String(night);
     const painting = new Image();
     painting.alt = '';
-    painting.src = `assets/${night ? 'painted-midnight-homes' : 'painted-homes'}/${selected.id}.webp?v=painted-homes-20261130`;
+    painting.src = `assets/${night ? 'painted-midnight-homes' : 'painted-homes'}/${selected.id}.webp?v=cutpaper-worlds-20261203`;
     motion?.destroy();
     scenery.replaceChildren(painting);
     painting.style.objectPosition = 'center 14%';

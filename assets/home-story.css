@@ -51,7 +51,7 @@
   z-index: -1;
 }
 .story-landscape::before {
-  background: url("painted-homes/classic.webp") center 62% / cover;
+  background: url("painted-homes/classic.webp?v=cutpaper-worlds-20261203") center 23% / cover;
   mask-image: radial-gradient(ellipse closest-side, #000 34%, transparent 100%);
 }
 .story-nivo { width: auto; height: 97%; filter: drop-shadow(0 5px 4px #243d5528); }

@@ -1,11 +1,18 @@
+import { mountClassicCove } from './classic-cove.js';
+import { seasonalScenes, mountSeasonalWorldDetails } from './seasonal-worlds.js';
+
 // Positions are measured on a 180 × 390 copy of each portrait. The transparent
 // scene uses the painting's cover crop on Home, banners, and website stages.
 // Shared entries run in both themes. Each theme completes a set of three subjects.
 const scenes = {
+  ...seasonalScenes,
+  'tai-chi': {
+    waves: [75, 155, 85], mist: [60, 116, 42],
+    day: { birds: [22, 47, 133, 36] }, night: { fireflies: [126, 94] },
+  },
   classic: {
-    waves: [60, 147, 110],
-    day: { birds: [8, 62, 145, 36], snow: [40, 72] },
-    night: { lights: [[30, 116, 3]], stars: [109, 45] },
+    day: { cove: true },
+    night: { waves: [39, 148, 60], lights: [[21, 120, 2.3]], stars: [109, 45] },
   },
   deepsea: {
     bubbles: [25, 158], waves: [85, 157, 128],
@@ -15,7 +22,7 @@ const scenes = {
   snowy: {
     snow: [82, 66],
     day: { birds: [15, 66, 89, 47], mist: [22, 140, 34] },
-    night: { lights: [[26, 126, 4], [59, 125, 2.5]], stars: [103, 47] },
+    night: { lights: [[29, 111, 3], [62, 117, 2.3]], stars: [103, 47] },
   },
   blaze: {
     embers: [14, 124], waves: [93, 82, 100],
@@ -25,30 +32,30 @@ const scenes = {
   rainy: {
     rain: [63, 148], waves: [64, 153, 82],
     day: { drizzle: [42, 83] },
-    night: { lights: [[148, 81, 4]] },
+    night: { lights: [[146, 74, 3.1]] },
   },
   melting: {
-    lights: [[143, 150, 4]], snow: [42, 86],
-    day: { birds: [14, 62, 82, 44] },
-    night: { mist: [33, 156, 44] },
+    snow: [42, 86],
+    day: { lights: [[139, 117, 3.4]], birds: [14, 62, 82, 44] },
+    night: { lights: [[143, 130, 3.1]], mist: [33, 156, 44] },
   },
   sleepy: {
     day: { motes: [48, 93], lights: [[70, 115, 3]], beam: [54, 53, 19, 52] },
-    night: { lights: [[115, 95, 4], [69, 114, 2.5]], moth: [113, 88], stars: [34, 57] },
+    night: { lights: [[114, 88, 3], [68, 109, 2.5]], moth: [113, 88], stars: [34, 57] },
   },
   focused: {
-    day: { motes: [89, 98], lights: [[144, 83, 7]], beam: [64, 43, 22, 63] },
-    night: { lights: [[144, 83, 8], [96, 100, 2]], motes: [98, 100], moth: [141, 79] },
+    day: { motes: [89, 98], lights: [[145, 77, 6]], beam: [64, 43, 22, 63] },
+    night: { lights: [[142, 84, 6], [96, 101, 2.2]], motes: [98, 100], moth: [141, 79] },
   },
   love: {
-    petals: [82, 83, '#ed8f88'], steam: [114, 105],
+    petals: [82, 83, '#ed8f88'], steam: [112, 109],
     day: { butterfly: [57, 105] },
-    night: { lights: [[168, 67, 2.2], [101, 78, 3]] },
+    night: { lights: [[168, 68, 2.4], [101, 78, 3.2]] },
   },
   sick: {
-    steam: [52, 108],
-    day: { motes: [68, 81], lights: [[160, 95, 7]] },
-    night: { lights: [[160, 97, 8]], moth: [149, 83] },
+    steam: [53, 91],
+    day: { motes: [68, 81], lights: [[159, 88, 6]] },
+    night: { lights: [[159, 87, 6.5]], moth: [149, 83] },
   },
   party: {
     confetti: [124, 44], lights: [[33, 97, 1.8], [39, 43, 3.6]],
@@ -61,8 +68,8 @@ const scenes = {
     night: { lights: [[131, 94, 3], [150, 91, 2]], meteor: [91, 45] },
   },
   champion: {
-    day: { birds: [37, 76, 128, 53], waves: [77, 121, 61], motes: [49, 83] },
-    night: { lights: [[42, 45, 4], [26, 63, 3], [115, 157, 3]], waves: [76, 119, 64], stars: [98, 50] },
+    day: { birds: [37, 76, 128, 53], waves: [72, 112, 59], motes: [49, 83] },
+    night: { lights: [[41, 39, 3.6], [26, 56, 2.7], [110, 143, 3]], waves: [73, 111, 60], stars: [98, 50] },
   },
   ghost: {
     mist: [39, 126, 48],
@@ -72,7 +79,7 @@ const scenes = {
   glitch: {
     mist: [37, 134, 41],
     day: { motes: [113, 105], beam: [133, 52, -18, 67] },
-    night: { lights: [[68, 123, 2], [34, 92, 3, '#b7b0ff']], fireflies: [119, 103] },
+    night: { lights: [[69, 121, 2.3], [26, 90, 3, '#b7b0ff']], fireflies: [119, 103] },
   },
   porcelain: {
     day: { birds: [41, 62, 111, 37], motes: [43, 92], butterfly: [121, 110] },
@@ -85,32 +92,32 @@ const scenes = {
   },
   kintsugi: {
     day: { motes: [66, 87], beam: [38, 45, 31, 78], petals: [133, 78, '#f1d3ad'] },
-    night: { lights: [[101, 42, 7]], moth: [104, 44], motes: [59, 108] },
+    night: { lights: [[100, 39, 6]], moth: [104, 44], motes: [59, 108] },
   },
   gold: {
     waves: [67, 154, 94],
     day: { beam: [75, 49, -22, 68], bubbles: [150, 138] },
-    night: { lights: [[150, 48, 4], [142, 102, 4]], stars: [70, 46] },
+    night: { lights: [[149, 46, 3.5], [142, 98, 3.5]], stars: [70, 46] },
   },
   'early-supporter': {
     day: { motes: [71, 90], beam: [69, 42, -22, 71], butterfly: [117, 108] },
-    night: { lights: [[146, 100, 4], [58, 122, 3]], moth: [146, 94], fireflies: [57, 113] },
+    night: { lights: [[146, 93, 3], [57, 114, 3]], moth: [146, 94], fireflies: [57, 113] },
   },
   anubis: {
     day: { birds: [8, 84, 99, 60], motes: [57, 116], beam: [88, 54, -26, 71] },
-    night: { lights: [[158, 129, 4], [93, 126, 4]], embers: [158, 125], stars: [82, 60] },
+    night: { lights: [[159, 119, 3.4], [95, 118, 3.2]], embers: [159, 118], stars: [82, 60] },
   },
   horus: {
     day: { birds: [67, 63, 164, 41], waves: [120, 109, 47], motes: [64, 128] },
-    night: { lights: [[164, 90, 4], [22, 122, 4]], embers: [164, 87], stars: [92, 50] },
+    night: { lights: [[165, 78, 3.3], [22, 109, 3]], embers: [165, 78], stars: [92, 50] },
   },
   athena: {
     day: { birds: [38, 83, 111, 56], butterfly: [40, 111], motes: [134, 115] },
-    night: { lights: [[105, 92, 3], [147, 99, 3]], moth: [147, 95], stars: [76, 47] },
+    night: { lights: [[105, 87, 2.5], [146, 91, 2.5]], moth: [147, 95], stars: [76, 47] },
   },
   poseidon: {
     bubbles: [129, 139], waves: [83, 156, 125],
-    day: { fish: [145, 121, -67] },
+    day: { fish: [145, 143, -67] },
     night: { fish: [143, 127, -65] },
   },
   artemis: {
@@ -120,7 +127,7 @@ const scenes = {
   },
   apollo: {
     day: { birds: [23, 86, 97, 62], petals: [26, 40, '#efd9ae'], butterfly: [59, 112] },
-    night: { lights: [[150, 88, 4], [54, 141, 2]], moth: [145, 84], stars: [84, 43] },
+    night: { lights: [[150, 80, 3.3], [54, 133, 2]], moth: [145, 84], stars: [84, 43] },
   },
   zeus: {
     day: { birds: [36, 96, 158, 70], motes: [52, 120], beam: [78, 64, 24, 56] },
@@ -132,21 +139,21 @@ const scenes = {
   },
   hades: {
     waves: [91, 153, 112], mist: [61, 129, 55],
-    day: { lights: [[129, 94, 3]] },
-    night: { lights: [[130, 94, 4], [174, 89, 4]] },
+    day: { lights: [[130, 81, 2.8]] },
+    night: { lights: [[134, 77, 3], [174, 76, 3]] },
   },
   'plum-blossom': {
     day: { petals: [36, 44, '#d9819a'], snow: [106, 77], birds: [64, 64, 143, 43] },
     night: { lights: [[29, 57, 7], [119, 99, 3]], snow: [101, 73], petals: [48, 58, '#dc91a8'] },
   },
   jasmine: {
-    steam: [148, 102], petals: [82, 83, '#faecd1'],
+    steam: [148, 134], petals: [82, 83, '#faecd1'],
     day: { beam: [93, 32, -30, 68] },
     night: { lights: [[147, 83, 5]] },
   },
   camellia: {
     day: { petals: [150, 54, '#db7271'], butterfly: [126, 98], motes: [47, 93] },
-    night: { lights: [[18, 73, 4]], moth: [22, 64], petals: [148, 50, '#dc8388'] },
+    night: { lights: [[18, 72, 3.4]], moth: [22, 64], petals: [148, 50, '#dc8388'] },
   },
   magnolia: {
     petals: [37, 40, '#eee4e3'], rain: [79, 145],
@@ -163,7 +170,7 @@ const scenes = {
   },
   crabapple: {
     day: { petals: [47, 40, '#ebaaa0'], butterfly: [50, 111], birds: [62, 68, 140, 52] },
-    night: { lights: [[29, 74, 5], [79, 31, 3]], petals: [42, 43, '#e8acaf'], moth: [30, 71] },
+    night: { lights: [[28, 73, 4], [79, 32, 3]], petals: [42, 43, '#e8acaf'], moth: [30, 71] },
   },
   peony: {
     petals: [17, 122, '#edb1b8'],
@@ -196,10 +203,10 @@ function element(parent, tag, attributes) {
   return node;
 }
 
-export function mountPaintedMotion(host, look, { night = false, before = null, paused = false, artwork, cropY = '50%' } = {}) {
+export function mountPaintedMotion(host, look, { night = false, before = null, paused = false, artwork, addDetails, cropY = '50%' } = {}) {
   const recipe = scenes[look];
   if (!recipe) return;
-  const scene = { ...recipe, ...(night ? recipe.night : recipe.day) };
+  const scene = look === 'tai-chi' && addDetails ? {} : { ...recipe, ...(night ? recipe.night : recipe.day) };
   const layer = document.createElement('div');
   layer.dataset.paintedMotion = look;
   layer.setAttribute('aria-hidden', 'true');
@@ -208,6 +215,7 @@ export function mountPaintedMotion(host, look, { night = false, before = null, p
   const svg = element(layer, 'svg', { viewBox: '0 0 180 390', focusable: 'false' });
   Object.assign(svg.style, { position: 'absolute', left: '50%', top: cropY, translate: `-50% calc(-1 * ${cropY})`,
     width: 'max(100cqw, 46.1538cqh)', height: 'auto', aspectRatio: '180 / 390', maxWidth: 'none' });
+  const cove = scene.cove ? mountClassicCove(svg) : null;
   const defs = element(svg, 'defs', {});
   const prefix = 'painted-air-' + ++instance;
   const animations = [];
@@ -217,24 +225,33 @@ export function mountPaintedMotion(host, look, { night = false, before = null, p
     animation.pause();
     animations.push(animation);
   }
+  addDetails?.(svg, night, loop);
   function placed(x, y, scale = 1) {
     return element(svg, 'g', { transform: `translate(${x} ${y}) scale(${scale})` });
   }
   if (scene.lights && artwork) {
     // Extract the lit glass or flame from the same registered portrait. Only
     // the opacity of its fixed highlight changes. The painting is the dim frame.
-    const paintId = `${prefix}-lamp-source`;
-    element(defs, 'image', { id: paintId, href: artwork, width: 180, height: 390, preserveAspectRatio: 'none' });
-    const featherId = `${prefix}-lamp-edge`;
-    const feather = element(defs, 'radialGradient', { id: featherId });
-    for (const [offset, alpha] of [[0, 1], [.46, .95], [.74, .45], [1, 0]]) {
-      element(feather, 'stop', { offset, 'stop-color': 'white', 'stop-opacity': alpha });
-    }
+    // Each lamp is its own <svg> layer, faded as a whole: the browser blurs the
+    // glow once and the fade is a cheap compositor opacity change. Inside the
+    // shared svg, WebKit re-ran the blur on the CPU for every frame of the fade.
     for (const [i, [x, y, radius, cool]] of scene.lights.entries()) {
+      const lamp = element(layer, 'svg', { viewBox: '0 0 180 390', focusable: 'false' });
+      layer.insertBefore(lamp, svg);
+      Object.assign(lamp.style, { position: 'absolute', left: '50%', top: cropY, translate: `-50% calc(-1 * ${cropY})`,
+        width: 'max(100cqw, 46.1538cqh)', height: 'auto', aspectRatio: '180 / 390', maxWidth: 'none', willChange: 'opacity' });
+      const lampDefs = element(lamp, 'defs', {});
+      const paintId = `${prefix}-lamp-source-${i}`;
+      element(lampDefs, 'image', { id: paintId, href: artwork, width: 180, height: 390, preserveAspectRatio: 'none' });
+      const featherId = `${prefix}-lamp-edge-${i}`;
+      const feather = element(lampDefs, 'radialGradient', { id: featherId });
+      for (const [offset, alpha] of [[0, 1], [.46, .95], [.74, .45], [1, 0]]) {
+        element(feather, 'stop', { offset, 'stop-color': 'white', 'stop-opacity': alpha });
+      }
       const reach = radius * 3;
       const bounds = { x: x - reach, y: y - reach, width: reach * 2, height: reach * 2 };
       const filterId = `${prefix}-lamp-bloom-${i}`;
-      const filter = element(defs, 'filter', { id: filterId, filterUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB', ...bounds });
+      const filter = element(lampDefs, 'filter', { id: filterId, filterUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB', ...bounds });
       // Bright paint supplies the alpha. White light can only lift the
       // underlying pixels, even over a pale Day theme or a softened banner.
       const intensity = cool ? '.35 .9 .5 0 -.75' : '1.1 .65 -.1 0 -.71';
@@ -244,12 +261,12 @@ export function mountPaintedMotion(host, look, { night = false, before = null, p
       element(merge, 'feMergeNode', { in: 'spill' });
       element(merge, 'feMergeNode', { in: 'litPaint' });
       const maskId = `${prefix}-lamp-mask-${i}`;
-      const mask = element(defs, 'mask', { id: maskId, maskUnits: 'userSpaceOnUse', ...bounds });
+      const mask = element(lampDefs, 'mask', { id: maskId, maskUnits: 'userSpaceOnUse', ...bounds });
       element(mask, 'circle', { cx: x, cy: y, r: reach, fill: `url(#${featherId})` });
-      const light = element(svg, 'g', { mask: `url(#${maskId})` });
+      const light = element(lamp, 'g', { mask: `url(#${maskId})` });
       element(light, 'use', { href: `#${paintId}`, filter: `url(#${filterId})` });
       const peak = night ? .47 : .35;
-      loop(light, 'lamplight', [
+      loop(lamp, 'lamplight', [
         { opacity: 0 }, { opacity: peak, offset: .42 }, { opacity: peak * .72, offset: .65 }, { opacity: 0 },
       ], 6200 + i * 1130, .12 + i * .27);
     }
@@ -313,6 +330,8 @@ export function mountPaintedMotion(host, look, { night = false, before = null, p
     }
     return `url(#${id})`;
   }
+
+  mountSeasonalWorldDetails(scene, { element, placed, loop, softGlow });
 
   if (scene.fish) {
     const [x, y, distance] = scene.fish;
@@ -441,8 +460,18 @@ export function mountPaintedMotion(host, look, { night = false, before = null, p
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
+  // Hold the small details still while the page scrolls, so WebKit isn't
+  // repainting the scenery under the moving content. They resume on stop.
+  let scrolling = false;
+  let scrollEnd = 0;
+  const onScroll = () => {
+    clearTimeout(scrollEnd);
+    scrollEnd = setTimeout(() => { scrolling = false; update(); }, 180);
+    if (!scrolling) { scrolling = true; update(); }
+  };
   const update = () => {
-    const playing = visible && !paused && !document.hidden && !motion.matches;
+    const playing = visible && !paused && !scrolling && !document.hidden && !motion.matches;
+    cove?.setPlaying(playing);
     layer.style.display = motion.matches ? 'none' : '';
     for (const animation of animations) {
       if (playing && animation.playState === 'paused') animation.play();
@@ -453,13 +482,17 @@ export function mountPaintedMotion(host, look, { night = false, before = null, p
   observer.observe(host);
   motion.addEventListener('change', update);
   document.addEventListener('visibilitychange', update);
+  document.addEventListener('scroll', onScroll, { capture: true, passive: true });
   update();
   return {
     setPaused(value) { paused = value; update(); },
     destroy() {
+      cove?.destroy();
       observer.disconnect();
       motion.removeEventListener('change', update);
       document.removeEventListener('visibilitychange', update);
+      document.removeEventListener('scroll', onScroll, { capture: true });
+      clearTimeout(scrollEnd);
       animations.forEach(animation => animation.cancel());
       layer.remove();
     },
