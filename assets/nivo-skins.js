@@ -44,7 +44,7 @@ function keeperLidPath(closure, happy) {
 }
 var deepSeaBake = null;
 var bakedDeepSea = null;
-var DEEPSEA_OUTER_GLOW = "drop-shadow(0 0 5px rgba(120,242,255,.95)) drop-shadow(0 -4px 18px rgb(70,214,255)) drop-shadow(0 10px 12px rgba(150,103,255,.7))";
+var OCEAN_GRADIENT = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1254' height='1254'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%2352eaff'/%3E%3Cstop offset='.55' stop-color='%2328bbff'/%3E%3Cstop offset='1' stop-color='%23b067ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 0h1254v1254H0z'/%3E%3C/svg%3E";
 async function rasterize(svg) {
 	const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
 	try {
@@ -77,7 +77,7 @@ function prepareDeepSea(source) {
 		svg.setAttribute("viewBox", "0 0 1254 1254");
 		svg.setAttribute("width", "1254");
 		svg.setAttribute("height", "1254");
-		svg.querySelector("[data-deepsea-halo]").removeAttribute("style");
+		svg.querySelector("[data-deepsea-halo]").removeAttribute("filter");
 		bakedDeepSea = await rasterize(svg);
 		return bakedDeepSea;
 	})().catch(() => null);
@@ -98,12 +98,23 @@ function createRig(container, source, id, label, appearance = "classic", { live 
 	const { x, y, size } = NIVO_FRAME;
 	container.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${size} ${size}" role="img" aria-label="${label}">
     <defs>
+      ${deepsea ? `<filter id="${id}-outer-glow" filterUnits="userSpaceOnUse" x="-160" y="-160" width="1574" height="1574" color-interpolation-filters="sRGB">
+        <!-- Keep the halo on the moving silhouette before and after its coat is cached. -->
+        <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="expanded"/>
+        <feGaussianBlur in="expanded" stdDeviation="2" result="rim"/>
+        <feGaussianBlur in="expanded" stdDeviation="20" result="soft"/>
+        <feComponentTransfer in="soft" result="halo"><feFuncA type="linear" slope="1.8"/></feComponentTransfer>
+        <feMerge result="light"><feMergeNode in="halo"/><feMergeNode in="rim"/></feMerge>
+        <feImage href="${OCEAN_GRADIENT}" x="0" y="0" width="1254" height="1254" result="colour"/>
+        <feComposite in="colour" in2="light" operator="in" result="outer-light"/>
+        <feMerge><feMergeNode in="outer-light"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>` : ""}
       <filter id="${id}-ocean-light" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
         <feMorphology in="SourceAlpha" operator="erode" radius="2" result="core"/>
         <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="edge"/>
         <feComposite in="edge" in2="core" operator="out" result="hard-ring"/>
         <feGaussianBlur in="hard-ring" stdDeviation=".7" result="ring"/>
-        <feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1254' height='1254'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%2352eaff'/%3E%3Cstop offset='.55' stop-color='%2328bbff'/%3E%3Cstop offset='1' stop-color='%23b067ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 0h1254v1254H0z'/%3E%3C/svg%3E" x="0" y="0" width="1254" height="1254" result="gradient"/>
+        <feImage href="${OCEAN_GRADIENT}" x="0" y="0" width="1254" height="1254" result="gradient"/>
         <feComposite in="gradient" in2="ring" operator="in" result="rim-soft"/>
         <feComponentTransfer in="rim-soft" result="rim"><feFuncA type="linear" slope="1.5"/></feComponentTransfer>
         <feComposite in="rim" in2="SourceAlpha" operator="in" result="rim-inside"/>
@@ -140,7 +151,7 @@ function createRig(container, source, id, label, appearance = "classic", { live 
       </clipPath>`).join("") : ""}
       ${mask("body-mask", `<path d="${leftCut}" fill="black" stroke="white" stroke-width="0"/><path d="${rightCut}" fill="black" stroke="white" stroke-width="0"/>`)}
     </defs>
-    <g class="character" data-part="motion">${deepsea ? `<g data-deepsea-halo style="filter:${DEEPSEA_OUTER_GLOW}"><g filter="url(#${id}-ocean-light)">` : ""}
+    <g class="character" data-part="motion">${deepsea ? `<g data-deepsea-halo filter="url(#${id}-outer-glow)"><g filter="url(#${id}-ocean-light)">` : ""}
       <g data-part="left-flipper">${image(`clip-path="url(#${id}-left-wing)"`)}</g>
       <g data-part="right-flipper">${image(`clip-path="url(#${id}-right-wing)"`)}</g>
       <!-- The torso covers rotating roots; the original white face lives here. -->

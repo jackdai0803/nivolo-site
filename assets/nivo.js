@@ -1,6 +1,6 @@
 import { accentPose } from './edition-motion.js?v=1';
 import { createRig, idleAt, neutralPose, smallWinAt, celebrationAt, SMALL_WIN_MS, CELEBRATION_MS } from './nivo-rig.js?v=feather-flick-20261129';
-import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=steadier-deepsea-glow-20261203';
+import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=deepsea-bright-rim-20261203';
 import { withLightweightIdle } from './nivo-idle.js?v=steadier-deepsea-glow-20261203';
 
 const strings = {
@@ -93,7 +93,7 @@ document.querySelectorAll('[data-nivo]').forEach((container, index) => {
       layer.dataset.look = look.id;
       container.append(layer);
     }
-    const sourceRig = autoCycle
+    const sourceRig = autoCycle || deepSea
       ? makeClassicSkin(layer, look, `site-nivo-${index}-${look.id}`)
       : createRig(layer, artwork, `site-nivo-${index}-${look.id}`, 'Nivo', look.id);
     const rig = withLightweightIdle(sourceRig, layer, look.id);
