@@ -1,6 +1,6 @@
 import { accentPose } from './edition-motion.js?v=1';
-import { myths } from './mythic-catalog.js?v=20261118-sun-owl';
-import { makeMyth } from './mythic-art.js?v=art-20261202';
+import { myths } from './mythic-catalog.js?v=mythic-tide-20261203';
+import { makeMyth } from './mythic-art.js?v=mythic-tide-20261203';
 import { idleAt, neutralPose } from './nivo-rig.js?v=feather-flick-20261129';
 
 import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=steadier-deepsea-glow-20261203';
