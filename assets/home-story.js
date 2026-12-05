@@ -2,8 +2,8 @@
   const section = document.querySelector('.home-story');
   if (!section) return;
   const copy = {
-    en: { another: 'Try another opal', minutes: '15 min', title: 'Small steps add up.', link: 'See how it works ↓', goal: 'Choose a goal', goalBody: 'Pick something you’d love to do, like playing your first song on guitar.', log: 'Log a little practice', logBody: 'Practiced chord changes for 15 minutes? That counts.', keep: 'Keep the opal', keepBody: 'When you can play the song, finish the goal. Its opal is yours to keep.' },
-    zh: { another: '换一颗欧泊', minutes: '15 分钟', title: '每一小步，都算数。', link: '看看怎么用 ↓', goal: '选一个目标', goalBody: '从你想做的事开始，比如学会用吉他弹一首歌。', log: '记下今天的练习', logBody: '练了十五分钟换和弦？这就是进步。', keep: '收藏你的欧泊', keepBody: '等你能弹完整首歌，就把目标标为完成，收下属于它的欧泊。' },
+    en: { yourDay: 'Your day', oneAction: 'One small action', dayDone: 'Done for today', another: 'Try another opal', minutes: '15 min', title: 'A day with Nivo.', link: 'See how it works ↓', goal: 'Choose a goal', goalBody: 'Pick something you’d love to do, like playing your first song on guitar.', log: 'Log a little practice', logBody: 'Play one chord or practice for 15 minutes. Log one action from Home.', keep: 'See your progress', keepBody: 'Nivo leaves a footprint when you log an action and lets you know when you’re done for today. Finish the whole goal to collect its opal.' },
+    zh: { yourDay: '你的一天', oneAction: '一个小行动', dayDone: '今天就到这里', another: '换一颗欧泊', minutes: '15 分钟', title: '和 Nivo 一起度过的一天', link: '看看怎么用 ↓', goal: '选一个目标', goalBody: '从你想做的事开始，比如学会用吉他弹一首歌。', log: '记下今天的练习', logBody: '弹一个和弦，或练十五分钟，都可以在首页记下一个行动。', keep: '看看你的进度', keepBody: '记下行动后，Nivo 会留下一个脚印，并在今天的行动都记好时告诉你。完成整个目标，就能收藏欧泊。' },
   };
   const lang = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
   const t = key => copy[lang][key];
