@@ -142,6 +142,14 @@ const actionPoses = {
   champion: [[480,{x:7,rotate:7,left:28}], [940,{y:12,x:-17,rotate:-4,left:61}], [1500,{x:-24,y:15,rotate:-8,left:57}], [1750,{rotate:4,left:42}], [2400,{y:-20,sx:.015,left:20,blink:.55}]],
 };
 
+// Seasonal props already have tap reactions. Give each a short Home phrase
+// on the same clock, leaving the longer quiet interval between performances.
+const seasonalActions = {
+  hearthside: [[310,{rotate:3,right:-9}], [660,{y:7,rotate:5,blink:.48}], [970,{rotate:2,right:-5}]],
+  sproutling: [[290,{rotate:-4,right:-17}], [625,{x:-17,rotate:-7,right:-35,left:12}], [965,{x:-6,rotate:-2,right:-18}]],
+  sunsplash: [[330,{y:12,rotate:5,left:25}], [595,{y:17,rotate:7,left:37,blink:.45}], [920,{y:-9,rotate:-2,left:12}]],
+  maplewood: [[240,{y:13}], [480,{y:-24,rotate:-4,left:25}], [765,{rotate:2,left:10}], [965,{y:6,blink:.56}]],
+};
 const flowerLooks = new Set(['plum-blossom', 'jasmine', 'camellia', 'magnolia', 'orchid',
   'osmanthus', 'crabapple', 'peony', 'white-lotus', 'tree-peony', 'spider-lily']);
 const flowerReveal = [
@@ -158,6 +166,11 @@ export function homeWelcomeAt(look, ms, idle) {
   if (look === 'tai-chi') {
     const pose = previousWelcomeAt(look, ms, idle);
     return { ...pose, rotate: 0, taiChiTime: ms };
+  }
+  if (Object.hasOwn(seasonalActions, look)) {
+    const t = ms % 14900;
+    const pose = blendStops(seasonalActions[look], t, 1240, idle);
+    return pose === idle ? idle : { ...pose, seasonGestureMs: t };
   }
   if (look === 'gold' || ms <= FIRST_HELLO_MS) return previousWelcomeAt(look, ms, idle);
   const frames = actionPoses[look] || activities[look];
