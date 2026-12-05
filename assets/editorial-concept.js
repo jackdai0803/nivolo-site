@@ -7,6 +7,8 @@
   };
   const t = (key) => copy[document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'][key];
   Object.assign(copy.en, {
+    freeChatPersona: "Chat with Gentle for free, up to 3 messages a day in supported regions.",
+    plusChatPersonas: "Choose Critic, Coach or Thinker in the Store or in chat. Plus includes 20 daily chat messages, AI plan drafts and weekly insights in supported regions.",
     repairStory: 'A little bandage for a busy life. A streak freeze kept your place.',
     pearlName: "Pearl",
     pearlStory: "Fifty days of showing up. A little pearl, with all that quiet effort inside.",
@@ -58,6 +60,8 @@
     yearlyNote: 'About $4.17/month · billed yearly · USD · Final price shown in the App Store', monthlyNote: 'Or $49.99 a year (about $4.17/month) · USD · Final price shown in the App Store',
   });
   Object.assign(copy.zh, {
+    freeChatPersona: "免费和温柔派聊天，在支持的地区每天可发送 3 条消息。",
+    plusChatPersonas: "在商店或聊天中选择犀利派、教练派或思考派。Plus 在支持的地区提供每天 20 条聊天消息、AI 计划草稿和每周洞察。",
     repairStory: '为忙碌的生活贴上一块小绷带。一次冻结，守住了你的坚持。',
     pearlName: "珍珠",
     pearlStory: "坚持了五十天。一颗小珍珠，藏着每一天安静的努力。",

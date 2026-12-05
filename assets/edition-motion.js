@@ -1,4 +1,4 @@
-import { homeWelcomeAt } from './home-welcome.js?v=seasonal-signatures-20261205';
+import { homeWelcomeAt } from './home-welcome.js?v=chat-store-20261205';
 // Accent the existing rig pose. Each gesture starts and ends at rest so the
 // accessory animation, blinks and gallery pause all keep their original clock.
 const gestureGroups = {
