@@ -1,6 +1,6 @@
 import {withFlowerReveal} from './flower-home-reveal.js?v=home-character-motion-20261201';
 import { withHomeAction } from './home-action-art.js?v=home-character-motion-20261201';
-import { mountPaintedMotion } from './painted-motion.js?v=quiet-foregrounds-20261203';
+import { mountPaintedMotion } from './painted-motion.js?v=classic-cove-smooth-20261205';
 import { welcomePose } from './edition-motion.js?v=home-character-motion-20261201';
 const section=document.querySelector('#flower-edition');
 if(section){

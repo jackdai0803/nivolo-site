@@ -1,4 +1,4 @@
-import { mountClassicCove } from './classic-cove.js?v=cccd1e83d670';
+import { mountClassicCove } from './classic-cove.js?v=5880cc013370';
 import { seasonalScenes, mountSeasonalWorldDetails } from './seasonal-worlds.js?v=ae47d50251c9';
 
 // Positions are measured on a 180 × 390 copy of each portrait. The transparent
@@ -202,8 +202,7 @@ function element(parent, tag, attributes) {
   return node;
 }
 
-export function mountPaintedMotion(host, look, { night = false, before = null, paused = false, artwork, addDetails, cropY = '50%' } = {}) {
-  const recipe = scenes[look];
+export function mountPaintedMotion(host, look, { night = false, before = null, paused = false, artwork, addDetails, cropY = '50%', recipe = scenes[look] } = {}) {
   if (!recipe) return;
   const scene = look === 'tai-chi' && addDetails ? {} : { ...recipe, ...(night ? recipe.night : recipe.day) };
   const layer = document.createElement('div');

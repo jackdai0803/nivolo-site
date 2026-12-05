@@ -1,4 +1,4 @@
-import { mountPaintedMotion } from './painted-motion.js?v=quiet-foregrounds-20261203';
+import { mountPaintedMotion } from './painted-motion.js?v=classic-cove-smooth-20261205';
 import { welcomePose } from './edition-motion.js?v=home-character-motion-20261201';
 import { myths, powers, worlds, zh, price } from './mythic-catalog.js?v=mythic-tide-20261203';
 const section = document.querySelector('#mythic-edition');

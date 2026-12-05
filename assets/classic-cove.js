@@ -1,35 +1,27 @@
-// Classic Cove's moving subjects share the painting's 852 × 1846 coordinate system.
-// Only the upper 774 rows need repainting. The native widget and Reduce Motion use the complete still.
-const crops = {
-  "shine": [0, 776, 131, 84],
-  "smoke": [133, 776, 58, 72],
-  "flag": [193, 776, 50, 23],
-  "tern1": [245, 776, 112, 62],
-  "tern2": [359, 776, 78, 34],
-  "tern3": [439, 776, 72, 34],
-  "floe": [513, 776, 108, 51]
-};
+// The pose sheet contains just the small moving cutouts, in original painting pixels.
+// The export script uses this same layout. Transparent padding allows each cutout to bend.
+export const covePoses = {};
+let nextRow = 0;
+for (const [key, x, y, w, h, pad, count] of [
+  ['shine', 0, 776, 131, 84, 3, 64], ['smoke', 133, 776, 58, 72, 10, 80],
+  ['flag', 193, 776, 50, 23, 5, 64], ['tern1', 245, 776, 112, 62, 16, 33],
+  ['tern2', 359, 776, 78, 34, 16, 33], ['tern3', 439, 776, 72, 34, 16, 33],
+]) {
+  const width = w + 2 * pad, height = h + 2 * pad, columns = Math.floor(1024 / width);
+  covePoses[key] = { x, y, w, h, pad, count, width, height, columns, top: nextRow };
+  nextRow += Math.ceil(count / columns) * height;
+}
 let loading;
 function loadArt() {
-  return loading ||= (async () => {
+  return loading ||= Promise.all([
+    new URL('./cove/day.webp', import.meta.url).href,
+    new URL('./cove/poses.webp', import.meta.url).href,
+  ].map(async url => {
     const image = new Image();
-    image.src = new URL('./cove/day.webp', import.meta.url).href;
+    image.src = url;
     await image.decode();
-    const slice = ([x, y, w, h]) => {
-      const tile = document.createElement('canvas');
-      tile.width = w;
-      tile.height = h;
-      tile.getContext('2d').drawImage(image, x, y, w, h, 0, 0, w, h);
-      return tile;
-    };
-    return Object.fromEntries(Object.entries({
-      plate: [0, 0, 852, 774],
-      ...crops
-    }).map(([key, rect]) => [key, slice(rect)]));
-  })().catch(error => {
-    loading = undefined;
-    throw error;
-  });
+    return image;
+  })).catch(error => { loading = undefined; throw error; });
 }
 export function mountClassicCove(svg) {
   const box = document.createElement('div');
@@ -158,59 +150,38 @@ export function mountClassicCove(svg) {
     c.save();
     c.translate(x, y);
     c.rotate(.038 * sin(2 * p + .6));
-    c.drawImage(images.floe, -54, -24);
+    c.drawImage(images[0], 513, 776, 108, 51, -54, -24, 108, 51);
     c.restore();
+  }
+  function pose(key, frame, x, y) {
+    const { width, height, columns, top, pad, count } = covePoses[key];
+    const index = Math.round(frame) % count;
+    c.drawImage(images[1], (index % columns) * width, top + Math.floor(index / columns) * height,
+      width, height, x - pad, y - pad, width, height);
   }
   function draw(t) {
     const phase = t / period * TAU;
-    c.drawImage(images.plate, 0, 0);
+    c.clearRect(0, 0, 852, 774);
     driftingIce(t);
     fishJump(t);
     snowSlip(t);
-    const s = images.shine;
-    for (let y = 0; y < s.height; y += 2) {
-      const k = y / s.height,
-        dx = 5 * sin(Math.PI * k) * sin(phase * 4 + k * 11),
-        dy = 1.5 * sin(Math.PI * k) * sin(phase * 4 + k * 13),
-        dy2 = 1.5 * sin(Math.PI * (y + 2) / s.height) * sin(phase * 4 + (y + 2) / s.height * 13);
-      let base = 34,
-        split = 62,
-        h = 2 + dy2 - dy + .22;
-      c.drawImage(s, 0, y, split, 2, base, 656 + y + dy, split + dx + .2, h);
-      c.drawImage(s, split, y, s.width - split, 2, base + split + dx, 656 + y + dy, s.width - split - dx, h);
-    }
-    const sm = images.smoke;
-    for (let y = 0; y < sm.height; y += 2) {
-      const k = 1 - y / (sm.height - 1);
-      let dx = k * (6 * sin(phase * 4 + k * 4) + 3 * sin(phase * 2 - k * 3));
-      c.drawImage(sm, 0, y, sm.width, 2, 49 + dx, 486 + y, sm.width, 2);
-    }
-    const f = images.flag;
-    for (let x = 0; x < f.width; x += 2) {
-      const k = x / (f.width - 1);
-      let d = k * (3.2 * sin(phase * 10 - k * 5) + 1.2 * sin(phase * 5 - k * 3));
-      c.drawImage(f, x, 0, 2, f.height, 757 + x, 245 + d, 2, f.height);
-    }
+    pose('shine', t / 4 * covePoses.shine.count, 34, 656);
+    pose('smoke', t / 8 * covePoses.smoke.count, 49, 486);
+    pose('flag', t / (period / 5) * covePoses.flag.count, 757, 245);
     const flock = t / period * 1210;
-    [[70, 98, .64], [134, 174, .67], [198, 153, .67]].forEach(([x, y, anchor], i) => {
-      const b = images['tern' + (i + 1)],
-        xx = (x + flock + 220) % 1210 - 220;
-      let fly = y + 5 * sin(phase * 2 + i * .35) + 3 * sin(phase * 3 + i * .6);
+    [[70, 98], [134, 174], [198, 153]].forEach(([x, y], i) => {
+      const key = 'tern' + (i + 1);
+      const xx = (x + flock + 220) % 1210 - 220;
+      const fly = y + 5 * sin(phase * 2 + i * .35) + 3 * sin(phase * 3 + i * .6);
       const beat = (.30 + .70 * Math.pow(.5 + .5 * sin(phase * 3 + i * .37), 3)) * sin(phase * 14 + i * .52);
-      for (let j = 0; j < b.width; j += 2) {
-        let k = j / b.width - anchor;
-        const d = k < 0 ? beat * 15 * Math.pow(-k / anchor, 1.5) : -beat * 6 * Math.pow(k / (1 - anchor), 1.2);
-        c.drawImage(b, j, 0, 2, b.height, xx + j, fly + d, 2, b.height);
-      }
+      pose(key, (beat + 1) * .5 * (covePoses[key].count - 1), xx, fly);
     });
   }
   function tick(now) {
     if (!playing || dead || !images) return;
-    if (!last || now - last >= 1000 / 24) {
-      if (last) elapsed = (elapsed + Math.min(now - last, 120) / 1000) % period;
-      last = now;
-      draw(elapsed);
-    }
+    if (last) elapsed = (elapsed + Math.min(now - last, 120) / 1000) % period;
+    last = now;
+    draw(elapsed);
     raf = requestAnimationFrame(tick);
   }
   function start() {
@@ -233,6 +204,9 @@ export function mountClassicCove(svg) {
         loadArt().then(value => {
           if (!dead) {
             images = value;
+            // Only the clean plate occupies the top of day.webp. Leave it painted
+            // beneath the transparent canvas while the moving pieces update.
+            canvas.style.background = `url("${images[0].src}") left top / 100% auto no-repeat`;
             start();
           }
         }).catch(() => {}).finally(() => {

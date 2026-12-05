@@ -1,7 +1,7 @@
 import { withHomeAction } from './home-action-art.js?v=home-character-motion-20261201';
 import { withPearlToss } from './pearl-toss.js?v=home-shell-toss-20261201';
 import {switchTaiChiCoat,taiChiBlinkTime,withTaiChiCoat} from './tai-chi/motion.js?v=tai-chi-blink-20261201';
-import { mountPaintedMotion } from './painted-motion.js?v=quiet-foregrounds-20261203';
+import { mountPaintedMotion } from './painted-motion.js?v=classic-cove-smooth-20261205';
 import { welcomePose } from './edition-motion.js?v=home-character-motion-20261201';
 import {collections} from './nivo-collections.js?v=20261111-mythic';
 import {chapters,looks,destinations} from './collection-chapters-data.js?v=cinder-20261202';
