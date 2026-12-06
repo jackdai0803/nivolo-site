@@ -23,7 +23,7 @@ export const looks = {
 
 export const chapters = {
  originals: { title:['A familiar face.\nA fresh beginning.','熟悉的面孔。\n崭新的开始。'], intro:['From the first small step to the glow of the deep sea. Your everyday companion, in two familiar forms.','从第一小步，到深海微光。两种熟悉的模样，陪你度过每一天。'], color:'#e7edf0', accent:'#678ca1', representative:'classic' },
- treasures: { title:['Little things.\nLasting beauty.','小小珍藏。\n长久的美好。'], intro:['Porcelain, jade, golden repairs, and a pearl. Small keepsakes for the care you put into each day.','青花瓷、翡翠、金缮与珍珠。把每一天用心的努力，变成小小珍藏。'], color:'#e8ece4', accent:'#708671', representative:'jade' },
+ treasures: { title:['Little things.\nLasting beauty.','小小珍藏。\n长久的美好。'], intro:['Porcelain, jade, golden repairs, a pearl, and tai chi. Small keepsakes for the care you put into each day.','青花瓷、翡翠、金缮、珍珠与太极。把每一天用心的努力，变成小小珍藏。'], color:'#e8ece4', accent:'#708671', representative:'jade' },
  weather: { title:['For every kind\nof day.','陪你走过，\n每一种天气。'], intro:['Soft snow, passing rain, warm embers. A little company, whatever the forecast.','轻雪、阵雨、温暖的余烬。不论天气如何，都有一位小伙伴陪着你。'], color:'#e7edf2', accent:'#728caa', representative:'snowy' },
  feelings: { title:['Room for all\nyour little feelings.','留一点空间，\n给每一种小心情。'], intro:['Sleepy, focused, full of love, or taking it gently. There is a Nivo for how you feel today.','困困、专注、满怀爱意，或需要温柔照顾。今天的心情，也有 Nivo 懂。'], color:'#f0e6e5', accent:'#ac8888', representative:'love' },
  celebrations: { title:['Small wins.\nA little more joy.','小小进步。\n多一点欢喜。'], intro:['A finished goal. A steady week. A moment worth keeping. Nivo is ready to celebrate with you.','一个完成的目标，一周稳稳的坚持，一个值得记住的瞬间。Nivo 随时准备与你一起庆祝。'], color:'#eee7f1', accent:'#a48bb0', representative:'party' },

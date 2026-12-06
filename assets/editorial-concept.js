@@ -6,6 +6,8 @@
     zh: { goal: '预览新目标', action: '预览记录行动', gem: '查看另一款宝石', gemHint: '轻点，看看另一款宝石', previous: '上一张应用截图', next: '下一张应用截图', browse: '浏览应用截图', progress: '应用截图浏览进度' },
   };
   const t = (key) => copy[document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'][key];
+  // store.js (loaded first) holds the App Store link; once it is set the hero says the app is out.
+  const launched = typeof APP_STORE_URL === 'string' && APP_STORE_URL !== '';
   Object.assign(copy.en, {
     freeChatPersona: "Chat with Gentle for free, up to 3 messages a day in supported regions.",
     plusChatPersonas: "Choose Critic, Coach or Thinker in the Store or in chat. Plus includes 20 daily chat messages, AI plan drafts and weekly insights in supported regions.",
@@ -41,7 +43,7 @@
     deepseaAlt: 'Nivo’s face glowing cyan and violet against midnight blue',
     deepseaCaption: 'Meet Deep-Sea Nivo. Give the app an ocean glow with matching backgrounds, Krill, an app icon, and a widget.',
 
-    heroBody: 'Make room for what matters. One small step at a time.', heroReassurance: 'Free core tools · No account required', collectionTitle: 'Turn small steps into keepsakes.', faqTitle: 'Free habit tools. No account required.',
+    heroKicker: launched ? 'Now on iPhone' : 'Coming soon to iPhone', heroBody: 'A gentle habit app for iPhone. One small step a day toward what you care about.', heroReassurance: 'Free core tools · No account required', collectionTitle: 'Turn small steps into keepsakes.', faqTitle: 'Free habit tools. No account required.',
     heroJoin: 'Join the launch list', heroGet: 'Get the app', heroHow: 'Try a small step ↓',
     previewEyebrow: 'ONE SMALL STEP, TODAY', previewTitleFirst: 'Starting is', previewTitleSecond: 'the hard part.',
     previewBody: 'Give Nivo one small action. See what happens next.',
@@ -94,7 +96,7 @@
     deepseaAlt: '午夜蓝背景中，Nivo 的小脸泛着青色和紫色的光',
     deepseaCaption: '认识深海 Nivo。让海洋微光点亮应用背景、磷虾、应用图标和小组件。',
 
-    heroBody: '为重要的事留点空间。从一小步开始。', heroReassurance: '核心功能免费 · 无需账户', collectionTitle: '让小小行动，成为你的珍藏。', faqTitle: '核心习惯功能免费，无需账户。',
+    heroKicker: launched ? '现已登陆 iPhone' : '即将登陆 iPhone', heroBody: '一款温柔的 iPhone 习惯应用。每天一小步，走向你在意的事。', heroReassurance: '核心功能免费 · 无需账户', collectionTitle: '让小小行动，成为你的珍藏。', faqTitle: '核心习惯功能免费，无需账户。',
     heroJoin: '加入上线通知名单', heroGet: '获取应用', heroHow: '试着迈出一小步 ↓',
     previewEyebrow: '今天，迈出一小步', previewTitleFirst: '最难的，', previewTitleSecond: '是开始。',
     previewBody: '和 Nivo 一起迈出一小步，看看接下来会发生什么。',

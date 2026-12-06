@@ -4,7 +4,7 @@ import {switchTaiChiCoat,taiChiBlinkTime,withTaiChiCoat} from './tai-chi/motion.
 import { mountPaintedMotion } from './painted-motion.js?v=classic-cove-smooth-20261205';
 import { welcomePose } from './edition-motion.js?v=chat-store-20261205';
 import {collections} from './nivo-collections.js?v=20261111-mythic';
-import {chapters,looks,destinations} from './collection-chapters-data.js?v=cinder-20261202';
+import {chapters,looks,destinations} from './collection-chapters-data.js?v=design-review-20261206';
 import {unlocks,worlds} from './collection-unlocks.js?v=emberkeeper-20261129';
 import {createRig,applyClassicCoat,blinkAt,idleAt,neutralPose} from './nivo-rig.js?v=feather-flick-20261129';
 import {withLightweightIdle} from './nivo-idle.js?v=steadier-deepsea-glow-20261203';
@@ -91,7 +91,42 @@ for(const section of document.querySelectorAll('[data-chapter]')){
  controllers.set(group.id,{text,async reveal(id){section.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});await load();select(id,true);buttons.find(b=>b.dataset.chapterChoice===id)?.focus({preventScroll:true})}});
  select(selected);
 }
-function reveal(id){const group=collections.find(c=>c.ids.includes(id));if(!group)return false;const controller=controllers.get(group.id);if(controller)controller.reveal(id);else document.getElementById(destinations[group.id])?.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});return true}
+function reveal(id){const group=collections.find(c=>c.ids.includes(id));if(!group)return false;showEdition(group.id);const controller=controllers.get(group.id);if(controller)controller.reveal(id);else document.getElementById(destinations[group.id])?.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});return true}
 document.addEventListener('nivo-look-select',event=>{if(reveal(event.detail.id))event.preventDefault()});
 document.querySelector('.benefit-icon-preview')?.addEventListener('click',event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();reveal('snowy')}});
 new MutationObserver(()=>controllers.forEach(c=>c.text())).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+// The six standard editions share one place on the page and a tab row picks which shows.
+// Mythic and Flower stay full showcases. Without JavaScript all six stay visible in a row.
+const FOLDED=['originals','treasures','weather','feelings','celebrations','oddities'];
+const folded=FOLDED.map(id=>document.getElementById(destinations[id]));
+let showEdition=()=>false;
+if(folded.every(Boolean)){
+ const tabs=document.createElement('div');tabs.className='chapter-tabs';tabs.setAttribute('role','tablist');
+ const tabButtons=FOLDED.map(id=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='chapter-tab-'+id;b.setAttribute('aria-controls',destinations[id]);b.dataset.edition=id;tabs.append(b);return b});
+ const eyebrows=folded.map(section=>{section.dataset.tabbed='';section.setAttribute('role','tabpanel');const p=document.createElement('p');p.className='chapter-eyebrow chapter-set';section.querySelector('.chapter-heading h2').before(p);return p});
+ const label=()=>{tabs.setAttribute('aria-label',cn()?'收藏系列':'Collection editions');tabButtons.forEach(b=>{const g=collections.find(c=>c.id===b.dataset.edition);b.textContent=cn()?g.zh:g.name});eyebrows.forEach(p=>{p.textContent=cn()?`收藏 · ${FOLDED.length} 个系列`:`The collection · ${FOLDED.length} editions`})};
+ let current=null;
+ showEdition=(id,{keepRow=false,focus=false}={})=>{const index=FOLDED.indexOf(id);if(index<0)return false;if(id===current)return true;
+  const before=keepRow&&tabs.isConnected?tabs.getBoundingClientRect().top:null;current=id;
+  folded.forEach((section,i)=>section.toggleAttribute('data-tab-hidden',i!==index));
+  folded[index].querySelector('.chapter-heading').append(tabs);
+  tabButtons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1});
+  const tab=tabButtons[index];tabs.scrollLeft=tab.offsetLeft-(tabs.clientWidth-tab.offsetWidth)/2;
+  // Keep the tab row under the finger while the chapter above it changes height.
+  if(before!==null){const shift=tabs.getBoundingClientRect().top-before;if(Math.abs(shift)>1)window.scrollBy(0,shift)}
+  if(focus)tab.focus({preventScroll:true});
+  return true};
+ tabButtons.forEach((b,i)=>b.addEventListener('click',()=>showEdition(FOLDED[i],{keepRow:true})));
+ tabs.addEventListener('keydown',event=>{const i=tabButtons.indexOf(document.activeElement);if(i<0)return;
+  const next={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:FOLDED.length-1}[event.key];if(next===undefined)return;event.preventDefault();
+  showEdition(FOLDED[(next+FOLDED.length)%FOLDED.length],{keepRow:true,focus:true})});
+ // Links into a folded edition (#weather-edition, #collection, …) open its tab first, so the browser can scroll to it.
+ const editionOf=hash=>{let target=null;try{target=hash.length>1&&document.getElementById(decodeURIComponent(hash.slice(1)))}catch{}const i=target?folded.findIndex(section=>section.contains(target)):-1;return i<0?null:{id:FOLDED[i],target}};
+ document.addEventListener('click',event=>{const link=event.target.closest?.('a[href^="#"]');const hit=link&&editionOf(link.getAttribute('href'));if(hit)showEdition(hit.id)},true);
+ window.addEventListener('hashchange',()=>{const hit=editionOf(location.hash);if(hit&&showEdition(hit.id))hit.target.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})});
+ label();
+ const start=editionOf(location.hash);
+ showEdition(start?.id||'originals');
+ if(start)requestAnimationFrame(()=>start.target.scrollIntoView({block:'start'}));
+ new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+}

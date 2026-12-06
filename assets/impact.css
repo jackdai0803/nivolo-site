@@ -1,4 +1,4 @@
-/* A scroll-through impact story: one large figure, three scales of progress. */
+/* Three scales of progress, side by side in one screen. */
 .small-impact {
   --impact-ink: #173d52;
   max-width: 1384px;
@@ -15,38 +15,23 @@
 .small-impact-kicker { color: #58717b; font: 600 12px/1.5 var(--font-body); letter-spacing: .14em; }
 .small-impact h2 { max-width: 700px; margin: 16px auto 12px; color: var(--impact-ink); font: 850 clamp(32px, 4vw, 52px)/1.15 var(--font-body); letter-spacing: -.035em; text-wrap: balance; }
 .small-impact-intro { color: #526975; font-size: 16px; line-height: 1.6; }
-.small-impact-stats { display: grid; gap: 40px; margin: 44px 0 36px; }
+.small-impact-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 40px 0 28px; }
 .small-impact-stat { min-width: 0; }
-.small-impact-number { display: flex; justify-content: center; align-items: baseline; height: 1.12em; font: 700 clamp(100px, 18vw, 230px)/1.12 var(--font-display); letter-spacing: -.055em; font-variant-numeric: tabular-nums; color: var(--impact-ink); }
+.small-impact-number { display: flex; justify-content: center; align-items: baseline; height: 1.12em; font: 700 clamp(56px, 8vw, 120px)/1.12 var(--font-display); letter-spacing: -.055em; font-variant-numeric: tabular-nums; color: var(--impact-ink); }
 .small-impact-plus { align-self: center; margin-left: .08em; font-size: .52em; font-weight: 500; }
 .small-impact-stat > p { margin-top: 8px; color: var(--impact-ink); font: 600 clamp(20px, 2.5vw, 28px)/1.4 var(--font-body); }
 .small-impact-stat > span { display: block; margin-top: 8px; color: #58717b; font-size: 14px; line-height: 1.6; }
 .small-impact-accessible { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .small-impact-footer > p { max-width: 590px; margin: 0 auto; color: #58717b; font-size: 12px; line-height: 1.7; text-wrap: balance; }
-/* Without JS, or with Reduce Motion, every figure stays in normal flow. */
-/* Long reading holds, separated by gradual scroll-controlled fades.
-   The final figure gets its own hold before the section releases into the page. */
-.small-impact.is-scroll-story { height: 420svh; min-height: 2100px; }
-.is-scroll-story .small-impact-stage { position: sticky; top: 100px; height: calc(100svh - 120px); min-height: 500px; max-height: 900px; display: flex; flex-direction: column; justify-content: space-between; }
-.is-scroll-story .small-impact-stats { display: grid; align-items: center; flex: 1; min-height: 0; margin: 24px 0; }
-.is-scroll-story .small-impact-stat { grid-area: 1 / 1; opacity: 0; pointer-events: none; }
 @media (max-width: 1440px) { .small-impact { margin-inline: 28px; } }
 @media (max-width: 600px) {
   .small-impact { margin: 64px 12px 0; }
   .small-impact-stage { padding: 42px 20px 28px; }
   .small-impact h2 { max-width: 330px; }
   .small-impact-intro { font-size: 14px; }
-  .small-impact-number { font-size: clamp(108px, 31vw, 180px); }
-  .small-impact-stat > span { font-size: 13px; }
-  .small-impact-footer > p { font-size: 11px; }
-}
-@media (max-height: 720px) {
-  .is-scroll-story .small-impact-stage { padding-top: 28px; padding-bottom: 24px; min-height: 430px; }
-  .small-impact h2 { font-size: 34px; margin-top: 10px; }
-  .is-scroll-story .small-impact-number { font-size: clamp(90px, 22svh, 150px); }
-  .is-scroll-story .small-impact-stats { margin: 12px 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .small-impact-stat { transition: none; }
-  .small-impact-number { font-size: clamp(86px, 16vw, 150px); }
+  .small-impact-stats { gap: 8px; }
+  .small-impact-number { font-size: 52px; }
+  .small-impact-stat > p { font-size: 15px; }
+  .small-impact-stat > span { font-size: 12px; }
+  .small-impact-footer > p { font-size: 12px; }
 }
