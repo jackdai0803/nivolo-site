@@ -59,7 +59,7 @@
     kindTitle: 'Room for real life.', kindBody: 'Take a rest day when you need one. You also get a free weekly freeze to protect your streak.',
     krill: 'Meet the Krill', private: 'Private by design.', account: 'No cloud account. No ad trackers.',
     data: 'How AI and icon checks use data', questions: 'More questions', rewards: 'Rewards',
-    yearlyNote: 'About $4.17/month · billed yearly · USD · Final price shown in the App Store', monthlyNote: 'Or $49.99 a year (about $4.17/month) · USD · Final price shown in the App Store',
+    yearlyNote: 'About $4.17/month · billed yearly · USD · Final price shown in the App Store', monthlyNote: 'Yearly works out to about $4.17/month · USD · Final price shown in the App Store',
   });
   Object.assign(copy.zh, {
     freeChatPersona: "免费和温柔派聊天，在支持的地区每天可发送 3 条消息。",
@@ -112,7 +112,7 @@
     kindTitle: '为生活留点余地。', kindBody: '需要休息时，可以把今天设为休息日。每周还有一次免费的连续记录冻结，帮你守住坚持。',
     krill: '认识磷虾', private: '隐私，融入设计。', account: '无需云端账户，没有广告追踪。',
     data: 'AI 和图标检查如何使用数据', questions: '更多问题', rewards: '奖励',
-    yearlyNote: '约每月 $4.17 · 按年计费 · 美元 · 最终价格以 App Store 为准', monthlyNote: '或每年 $49.99（约每月 $4.17）· 美元 · 最终价格以 App Store 为准',
+    yearlyNote: '约每月 $4.17 · 按年计费 · 美元 · 最终价格以 App Store 为准', monthlyNote: '年付约合每月 $4.17 · 美元 · 最终价格以 App Store 为准',
   });
   document.querySelectorAll('[data-site-copy]').forEach((element) => { element.textContent = t(element.dataset.siteCopy); });
   document.querySelectorAll('[data-site-store-label]').forEach((element) => {
@@ -301,6 +301,7 @@
     const period = pricing.querySelector("[data-plus-period]");
     const note = pricing.querySelector("[data-plus-price-note]");
     const options = billing.querySelectorAll("[data-billing-period]");
+    note.textContent = t('monthlyNote');
     options.forEach((button) => {
       button.addEventListener("click", () => {
         if (button.getAttribute('aria-pressed') === 'true') return;

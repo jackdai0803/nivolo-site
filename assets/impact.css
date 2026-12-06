@@ -15,8 +15,9 @@
 .small-impact-kicker { color: #58717b; font: 600 12px/1.5 var(--font-body); letter-spacing: .14em; }
 .small-impact h2 { max-width: 700px; margin: 16px auto 12px; color: var(--impact-ink); font: 850 clamp(32px, 4vw, 52px)/1.15 var(--font-body); letter-spacing: -.035em; text-wrap: balance; }
 .small-impact-intro { color: #526975; font-size: 16px; line-height: 1.6; }
-.small-impact-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 40px 0 28px; }
-.small-impact-stat { min-width: 0; }
+.small-impact-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); gap: 0 24px; margin: 40px 0 28px; }
+/* Subgrid: number, label and caption each share one row across the three columns, so a wrapped label never pushes its caption out of line. */
+.small-impact-stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; min-width: 0; }
 .small-impact-number { display: flex; justify-content: center; align-items: baseline; height: 1.12em; font: 700 clamp(56px, 8vw, 120px)/1.12 var(--font-display); letter-spacing: -.055em; font-variant-numeric: tabular-nums; color: var(--impact-ink); }
 .small-impact-plus { align-self: center; margin-left: .08em; font-size: .52em; font-weight: 500; }
 .small-impact-stat > p { margin-top: 8px; color: var(--impact-ink); font: 600 clamp(20px, 2.5vw, 28px)/1.4 var(--font-body); }
@@ -29,7 +30,7 @@
   .small-impact-stage { padding: 42px 20px 28px; }
   .small-impact h2 { max-width: 330px; }
   .small-impact-intro { font-size: 14px; }
-  .small-impact-stats { gap: 8px; }
+  .small-impact-stats { gap: 0 8px; }
   .small-impact-number { font-size: 52px; }
   .small-impact-stat > p { font-size: 15px; }
   .small-impact-stat > span { font-size: 12px; }

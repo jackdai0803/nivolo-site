@@ -1709,6 +1709,8 @@ body.nav-on-midnight nav .motto--lockup {
 }
 .collector-offer .collector-price-note { margin: 10px 0 14px; min-height: 0; line-height: 1.45; }
 .collector-offer .collector-plan-note { margin-top: 10px; }
+/* Free card note ends where the Plus offer box does (10px gap + 14px padding + 1px border), so both buttons line up. */
+.collector-plan--free > .collector-plan-note { margin-top: 10px; padding-bottom: 15px; }
 .short-home .faq-disclosure { max-width: var(--w-narrow); margin: 20px auto 0; }
 .short-home .faq-disclosure .faq { margin: 0; }
 .short-home .cta { padding: 50px 0 60px; }
