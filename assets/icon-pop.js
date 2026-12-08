@@ -83,7 +83,7 @@
     revived: scene("revived", "sparkles"),
     peekaboo: scene("peekaboo", "peek"),
     squished: scene("squished", "pressure"),
-    love: { wide: "assets/scenes/love.webp?v=painted-homes-20261130", tall: "assets/painted-homes/love.webp?v=painted-homes-20261130", effect: "hearts" },
+    love: { wide: "assets/scenes/love.webp?v=love-letter-20261207", tall: "assets/painted-homes/love.webp?v=love-letter-20261207", effect: "hearts" },
     detective: scene("detective", "search"),
     turbo: scene("turbo", "speed"),
     rainy: scene("rainy", "rain"),
@@ -93,7 +93,7 @@
   };
   var NEW_ICONS = { "early-supporter": true, porcelain: true, jade: true, kintsugi: true, deepsea: true };
   function iconSrc(id, large) {
-    var version = id === "blaze" ? "cinder-20261202" : id === "glitch" ? "glitch-face-20261130" : id === "tai-chi" ? "tai-chi-classic-fit-20261207" : id === "gold" ? "20261120-icon-contrast" : ["rainy","sleepy","sick"].indexOf(id) !== -1 ? "20261113-smooth-beak" : ["jade","porcelain","champion","relieved"].indexOf(id) !== -1 ? "20261113-retina" : id === "love" ? "20261113-clean-beak" : (id === "porcelain" || id === "jade") ? "20261110-signature"
+    var version = id === "blaze" ? "cinder-20261202" : id === "glitch" ? "glitch-face-20261130" : id === "tai-chi" ? "tai-chi-classic-fit-20261207" : id === "gold" ? "20261120-icon-contrast" : ["rainy","sleepy","sick"].indexOf(id) !== -1 ? "20261113-smooth-beak" : ["jade","porcelain","champion","relieved"].indexOf(id) !== -1 ? "20261113-retina" : id === "love" ? "love-letter-20261207" : (id === "porcelain" || id === "jade") ? "20261110-signature"
       : id === "melting" ? "emberkeeper-scarf-20261201"
       : id === "focused" ? "20261110" : "20261109";
     return "assets/icons-3d/" + id + (large ? "-lg" : "") + (NEW_ICONS[id] ? ".jpg" : ".webp") + "?v=" + version;
@@ -105,7 +105,7 @@
   var paperLooks = new Set("anubis apollo artemis athena blaze camellia champion classic crabapple deepsea early-supporter focused ghost glitch gold hades hearthside horus jade jasmine kintsugi love magnolia maplewood medusa melting orchid osmanthus party peony plum-blossom porcelain poseidon rainy sick sleepy snowy spider-lily sproutling starstruck sunsplash tai-chi tree-peony white-lotus zeus".split(" "));
   var paperNight = false;
   function sceneSrc(id) {
-    if (paperLooks.has(id)) return "assets/" + (paperNight ? "painted-midnight-homes/" : "painted-homes/") + id + ".webp?v=quiet-foregrounds-20261203";
+    if (paperLooks.has(id)) return "assets/" + (paperNight ? "painted-midnight-homes/" : "painted-homes/") + id + ".webp?v=" + (id === "love" ? "love-letter-20261207" : "quiet-foregrounds-20261203");
     var s = SCENES[id];
     return s && (portraitQ.matches && s.tall ? s.tall : s.wide);
   }

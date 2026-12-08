@@ -48,7 +48,7 @@ const scenes = {
     night: { lights: [[142, 84, 6], [96, 101, 2.2]], motes: [98, 100], moth: [141, 79] },
   },
   love: {
-    waves: [37, 161, 39],
+    waves: [35, 174, 43],
     day: { lights: [[34, 89, 2.7]], butterfly: [142, 353] },
     night: { lights: [[34, 89, 2.7]], moth: [34, 86] },
   },
