@@ -3,18 +3,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-const sharp = createRequire(new URL('../../pebble-app/package.json', import.meta.url))('sharp');
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const app = path.resolve(site, '../pebble-app');
+const app = path.resolve(process.env.NIVOLO_APP_PATH || path.join(site, '../pebble-app'));
+const sharp = createRequire(path.join(app, 'package.json'))('sharp');
 const source = fs.readFileSync(path.join(app, 'src/App.jsx'), 'utf8').split('const MASCOT_ICON_LOOKS')[0];
 const icons = [...source.matchAll(/\{ id: "([^"]+)",\s*name: "([^"]+)"[^\n]+/g)].filter(m => !m[0].includes('retired: true')).map(m => m[1]);
 const jpg = new Set(['early-supporter','porcelain','jade','kintsugi','deepsea']);
 const selected = new Set(process.argv.slice(2));
 for (const id of icons.filter(id => !selected.size || selected.has(id))) {
  const websiteId = id === 'upsidedown' ? 'upside_down' : id;
- const preview = path.join(app, id === "tai-chi" ? "src/assets/tai-chi/icon.png" : `src/assets/appicons/${id}.png`);
+ const preview = path.join(app, id === "tai-chi" ? "native/Nivolo/Assets.xcassets/AppIcon-tai-chi.appiconset/AppIcon-tai-chi.png" : `src/assets/appicons/${id}.png`);
  const native = path.join(app, `ios/App/App/Assets.xcassets/AppIcon-${id}.appiconset/AppIcon-${id}.png`);
- const master = fs.existsSync(native) ? native : preview;
+ const master = id === "tai-chi" ? preview : fs.existsSync(native) ? native : preview;
  await sharp(preview).resize(256,256).png().toFile(path.join(site, `assets/icons/${websiteId}.png`));
  for (const [suffix, size] of [['',512],['-lg',1024]]) {
   const image = sharp(master).resize(size,size);
