@@ -75,10 +75,13 @@
   --shadow-sm: 0 1px 2px rgba(22, 23, 26, 0.05), 0 2px 8px rgba(22, 23, 26, 0.05);
   --shadow-md: 0 2px 6px rgba(22, 23, 26, 0.06), 0 12px 30px rgba(22, 23, 26, 0.07);
   --shadow-lg: 0 4px 10px rgba(22, 23, 26, 0.05), 0 24px 60px rgba(22, 23, 26, 0.09);
-  --font-display: var(--font-rounded);
-  --font-rounded: "Nunito", ui-rounded, system-ui, sans-serif;
-  --font-serif: "Newsreader", "Newsreader Fallback", "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --font-body: var(--font-rounded);
+  /* One family, like Notion and Opal: Inter for everything, set tight and
+     bold for headlines and plain for reading. The old rounded and serif
+     tokens stay as names so every rule that uses them gets Inter too. */
+  --font-body: "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
+  --font-rounded: var(--font-body);
+  --font-serif: var(--font-body);
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -100,7 +103,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-weight: 500;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   line-height: 1.625; /* 16/26 */
   /* clip, not hidden: a tossed icon that leaves the stage used to widen
@@ -209,7 +212,7 @@ nav { position: sticky; top: 12px; z-index: 50; padding: 0 16px; }
 .logo {
   display: flex; align-items: center; gap: 9px;
   font-family: var(--font-display);
-  font-size: 18px; font-weight: 800; letter-spacing: -0.03em;
+  font-size: 18px; font-weight: 700; letter-spacing: -0.03em;
   color: var(--ink);
 }
 /* The approved full Nivo is a transparent mark beside the wordmark. */
@@ -222,7 +225,7 @@ nav { position: sticky; top: 12px; z-index: 50; padding: 0 16px; }
   object-fit: contain;
 }
 .logo:hover { text-decoration: none; }
-.nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; }
+.nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
 .nav-links .nav-plain { color: var(--ink-2); }
 .nav-links .nav-plain {
   display: inline-flex;
@@ -287,7 +290,7 @@ nav { position: sticky; top: 12px; z-index: 50; padding: 0 16px; }
   margin-bottom: clamp(14px, 2vh, 22px);
   text-shadow: none;
 }
-.hero h1 em { font-style: italic; color: var(--ink); text-shadow: none; }
+.hero h1 em { font-style: normal; color: var(--ink); text-shadow: none; }
 .hero-sub {
   font-size: 18px; line-height: 28px; color: var(--ink-2); max-width: 520px;
   margin: 0 auto clamp(18px, 2.7vh, 32px);
@@ -634,7 +637,7 @@ nav { position: sticky; top: 12px; z-index: 50; padding: 0 16px; }
   letter-spacing: -0.02em; line-height: 1.083;
   max-width: 15ch;
 }
-.closing h2 em { font-style: italic; }
+.closing h2 em { font-style: normal; color: var(--ink-2); }
 .closing-act { padding-bottom: 4px; }
 .closing-note { margin-top: 14px; font-size: 14px; line-height: 20px; color: var(--ink-3); }
 
@@ -669,7 +672,7 @@ footer {
   font-size: 18px; font-weight: 400; line-height: 1.3;
   color: #EFEDE8; max-width: 300px;
 }
-.footer-tag em { font-style: italic; }
+.footer-tag em { font-style: normal; }
 .footer-cols { display: flex; gap: 56px; }
 .footer-col { display: grid; gap: 9px; align-content: start; }
 .footer-col h2, .footer-col h3 {
@@ -709,7 +712,7 @@ footer {
 .motto {
   display: inline-flex; align-items: baseline;
   font-family: var(--font-serif);
-  font-style: italic; font-size: 16px;
+  font-size: 16px; font-weight: 500;
   color: inherit; opacity: 0.85;
   outline: none; cursor: default;
 }
@@ -2345,3 +2348,18 @@ footer {
   filter: drop-shadow(0 5px 7px rgba(4, 10, 26, 0.35));
 }
 .ipop-plate[hidden] { display: none; }
+
+/* ── Type system: one family, Notion/Opal style ──
+   Inter only. Headlines are bold and set tight, names and card titles are
+   semibold, reading text is regular. The section stylesheets were tuned
+   for a rounded face and a serif at many different weights; this block
+   evens them out in one place, so it wins over them on purpose. */
+h1, h2 {
+  font-weight: 700 !important;
+  letter-spacing: -0.032em !important;
+}
+.editorial-lockup { letter-spacing: -0.05em !important; }
+h3, h4 { font-weight: 600 !important; }
+/* Inter ships no italic here, and a slanted copy of the upright looks
+   cheap at headline size: emphasis in a headline stays upright. */
+:is(h1, h2, h3) :is(em, i) { font-style: normal; }

@@ -2,7 +2,7 @@
 .mythic-edition{--myth-accent:#b58a43;background:#e9e5dc;color:#263440;scroll-margin-top:78px;padding-block:76px;overflow:hidden}
 .myth-heading{display:grid;grid-template-columns:1.15fr 1fr;gap:0 70px;align-items:end;margin-bottom:36px}
 .myth-eyebrow{grid-column:1/-1;font:600 11px/1.5 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:#716044;margin:0 0 16px}
-.myth-heading h2{font:600 clamp(40px,4.8vw,64px)/1.04 var(--font-serif);letter-spacing:-.03em;white-space:pre-line;margin:0}
+.myth-heading h2{font:700 clamp(36px,4vw,52px)/1.06 var(--font-display);letter-spacing:-.03em;white-space:pre-line;margin:0}
 .myth-heading>p:last-child{font:400 16px/1.75 var(--font-body);color:#58636a;max-width:375px;margin:0 0 4px}
 .myth-feature{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:70px}
 .myth-showcase,.myth-story{min-width:0}
@@ -45,5 +45,5 @@
 .myth-choice[aria-pressed=true]{background:#fffaf0;border-color:#bbb09b;box-shadow:0 3px 0 #c9c0b0}
 .myth-includes{font-size:12px;line-height:1.7;color:#697078;text-align:center;margin:27px 0 0}
 @media(max-width:900px){.myth-heading,.myth-feature{gap:28px}.myth-choices{grid-template-columns:repeat(5,minmax(0,1fr))}.myth-choice img{width:42px;height:42px}}
-@media(max-width:620px){.mythic-edition{padding-block:54px}.myth-heading{display:block;margin-bottom:25px}.myth-heading>p:last-child{margin-top:18px;font-size:14px;max-width:none}.myth-feature{grid-template-columns:1fr;gap:27px}.myth-stage{border-radius:24px}.myth-story{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.myth-access,.myth-origin,.myth-name,.myth-role{grid-column:1/-1}.myth-access{margin-bottom:18px}.myth-name{font-size:34px}.myth-role{margin-bottom:20px}.myth-world{margin:0}.myth-world-note,.myth-power-note{font-size:12px}.myth-picker{margin-top:30px}.myth-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.myth-choice{padding:10px 6px}.myth-choice img{width:45px;height:45px}.myth-choice span{font-size:10px}.myth-toolbar{justify-content:center}.myth-heading h2{font-size:clamp(38px,9vw,51px)}}
+@media(max-width:620px){.mythic-edition{padding-block:54px}.myth-heading{display:block;margin-bottom:25px}.myth-heading>p:last-child{margin-top:18px;font-size:14px;max-width:none}.myth-feature{grid-template-columns:1fr;gap:27px}.myth-stage{border-radius:24px}.myth-story{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.myth-access,.myth-origin,.myth-name,.myth-role{grid-column:1/-1}.myth-access{margin-bottom:18px}.myth-name{font-size:34px}.myth-role{margin-bottom:20px}.myth-world{margin:0}.myth-world-note,.myth-power-note{font-size:12px}.myth-picker{margin-top:30px}.myth-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.myth-choice{padding:10px 6px}.myth-choice img{width:45px;height:45px}.myth-choice span{font-size:10px}.myth-toolbar{justify-content:center}.myth-heading h2{font-size:clamp(32px,8.4vw,44px)}}
 @media(prefers-reduced-motion:reduce){.mythic-edition button{transition:none}}
