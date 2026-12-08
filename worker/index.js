@@ -1,6 +1,7 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PAGE_ALIASES = new Map([
   ["/index", "/"], ["/index/", "/"], ["/index.html", "/"],
+  ["/collection.html", "/collection"], ["/collection/", "/collection"],
   ["/launch.html", "/launch"], ["/launch/", "/launch"],
   ["/support.html", "/support"], ["/support/", "/support"],
   ["/privacy.html", "/privacy"], ["/privacy/", "/privacy"],
@@ -162,7 +163,7 @@ export default {
       return Response.redirect(url.href, 308);
     }
     if (["/founders", "/founders/", "/founders.html"].includes(url.pathname)) {
-      const destination = new URL("/", url);
+      const destination = new URL("/collection", url);
       if (url.searchParams.get("lang") === "zh") destination.searchParams.set("lang", "zh");
       destination.hash = "founders";
       return Response.redirect(destination.href, 301);

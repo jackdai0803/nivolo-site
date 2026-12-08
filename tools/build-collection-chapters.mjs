@@ -14,7 +14,7 @@ function chapter(group){const data=chapters[group.id],id=data.representative,loo
     </div><p class="chapter-announcement sr-only" aria-live="polite" aria-atomic="true"></p>
   </div>
 </section>`;}
-const file=new URL('../index.html',import.meta.url);let html=fs.readFileSync(file,'utf8');
+const file=new URL('../collection.html',import.meta.url);let html=fs.readFileSync(file,'utf8');
 const replace=(tag,content)=>{const pattern=new RegExp(`<!-- ${tag}:start -->[\\s\\S]*?<!-- ${tag}:end -->`);if(!pattern.test(html))throw Error(`Missing ${tag} markers`);html=html.replace(pattern,`<!-- ${tag}:start -->\n${content}\n<!-- ${tag}:end -->`)};
 replace('collection-chapters',collections.filter(c=>chapters[c.id]&&c.id!=='supporters').map(chapter).join('\n'));replace('supporter-chapter',chapter(collections.find(c=>c.id==='supporters')));
 fs.writeFileSync(file,html);console.log('Built seven collection chapters.');

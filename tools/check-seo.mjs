@@ -8,7 +8,7 @@ import { runInNewContext } from 'node:vm';
 import test from 'node:test';
 
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const pages = [['index.html', '/'], ['launch.html', '/launch'], ['support.html', '/support'], ['privacy.html', '/privacy']];
+const pages = [['index.html', '/'], ['collection.html', '/collection'], ['launch.html', '/launch'], ['support.html', '/support'], ['privacy.html', '/privacy']];
 const meta = (html, name) => html.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]+)"`))?.[1];
 
 function checkPage(html, path) {
@@ -24,7 +24,7 @@ function checkPage(html, path) {
   assert.equal(meta(html, 'twitter:image'), meta(html, 'og:image'));
   assert.equal(meta(html, 'robots'), 'index, follow, max-image-preview:large');
   assert.equal((html.match(/<h1\b/g) || []).length, 1, 'one main page heading');
-  assert.doesNotMatch(html, /href="\/?(?:index|launch|support|privacy)\.html(?:["?#])/);
+  assert.doesNotMatch(html, /href="\/?(?:index|collection|launch|support|privacy)\.html(?:["?#])/);
   for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(block[1]);
 }
 
@@ -93,6 +93,7 @@ test('canonical, local and private preview origins do not redirect', async () =>
 test('page aliases use permanent single-hop redirects, including www and query strings', async () => {
   for (const [alias, target] of [
     ['/index.html', '/'], ['/index', '/'], ['/index/', '/'],
+    ['/collection.html', '/collection'], ['/collection/', '/collection'],
     ['/launch.html', '/launch'], ['/launch/', '/launch'],
     ['/support.html', '/support'], ['/support/', '/support'],
     ['/privacy.html', '/privacy'], ['/privacy/', '/privacy'],
@@ -109,7 +110,7 @@ test('maintenance keeps a retryable 503 and retired founders links keep their ta
   assert.equal(offline.headers.get('Retry-After'), '3600');
   const founders = await worker.fetch(new Request('https://nivolo.app/founders.html?lang=zh'), env, {});
   assert.equal(founders.status, 301);
-  assert.equal(founders.headers.get('Location'), 'https://nivolo.app/?lang=zh#founders');
+  assert.equal(founders.headers.get('Location'), 'https://nivolo.app/collection?lang=zh#founders');
 });
 
 if (process.argv.includes('--live')) {

@@ -29,7 +29,7 @@ fs.mkdirSync(path.join(site,'assets/myths'),{recursive:true});
 if (!selected.size) for (const file of fs.readdirSync(path.join(app,'src/assets/myths')).filter(f => f.endsWith('.png'))) {
  await sharp(path.join(app,'src/assets/myths',file)).resize(256,256).webp({quality:94}).toFile(path.join(site,'assets/myths',file.replace('.png','-icon.webp')));
 }
-if (!selected.size) for (const file of ['index.html','launch.html']) {
+if (!selected.size) for (const file of ['index.html','collection.html','launch.html']) {
  const target=path.join(site,file);
  let html=fs.readFileSync(target,'utf8');
  html=html.replace(/(assets\/(?:icons\/[^"?]+\.png|flowers\/[^"?]+-icon\.webp))(?:\?v=[^"\s]+)?/g,'$1?v=20261109');
