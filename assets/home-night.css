@@ -87,6 +87,7 @@
 }
 .log:hover { background: #1D1D25; border-color: rgba(255, 255, 255, .34); }
 .log:active { transform: scale(.97); }
+.log[hidden] { display: none; }
 .thread.is-logged .today { color: var(--amber); }
 .thread .fine { margin-top: 34px; max-width: 30em; }
 

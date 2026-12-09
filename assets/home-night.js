@@ -187,16 +187,17 @@
   const today = document.getElementById('today');
   const words = {
     log: ['Log this action', '记录这个行动'],
-    undo: ['Undo', '撤销'],
     today: ['Today · Step 3 of 4', '今天 · 第 3 步，共 4 步'],
     saved: ['Footprint saved. Done for today.', '脚印已记下。今天就到这里。'],
   };
+  // A footprint stays once it is down, as in the app: no Undo.
   const showLog = () => {
     const on = thread.classList.contains('is-logged');
-    log.textContent = pick(on ? words.undo : words.log);
+    log.textContent = pick(words.log);
+    log.hidden = on;
     today.textContent = pick(on ? words.saved : words.today);
   };
-  log.addEventListener('click', () => { thread.classList.toggle('is-logged'); showLog(); });
+  log.addEventListener('click', () => { thread.classList.add('is-logged'); showLog(); });
   showLog();
 
   // ── The shelf ──
