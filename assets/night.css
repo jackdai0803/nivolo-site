@@ -93,7 +93,6 @@ h2 { font-size: clamp(2rem, 4.3vw, 3.4rem); line-height: 1.04; }
 .mascot[data-look="snowy"] { --g1: #78C8FF; --g2: #96AAFF; }
 .mascot[data-look="blaze"] { --g1: #FF7A3C; --g2: #FF4632; }
 .mascot[data-look="party"] { --g1: #BE5AFF; --g2: #FF78D2; }
-.mascot[data-look="melting"] { --g1: #6EAABE; --g2: #FFAA5A; }
 .mascot[data-look="sick"] { --g1: #A0D26E; --g2: #78BE96; }
 .mascot[data-look="ghost"] { --g1: #AAC8FF; --g2: #788CFF; }
 .mascot[data-look="gold"] { --g1: #FFE8D6; --g2: #FFBEE1; }

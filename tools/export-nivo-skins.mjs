@@ -10,7 +10,7 @@ const source = readFileSync(resolve(app, 'src/App.jsx'), 'utf8').split('const MA
 const looks = [...source.matchAll(/\{ id: "([^"]+)",\s*name: "([^"]+)"[^\n]+/g)]
   .filter(match => !match[0].includes('retired: true'))
   .map(([, id, name]) => ({ id, name }))
-  .filter(({ id }) => ['classic', 'deepsea', 'love', 'melting'].includes(id) || hasSeriesWorld(id));
+  .filter(({ id }) => ['classic', 'deepsea', 'love'].includes(id) || hasSeriesWorld(id));
 const modulePath = file => JSON.stringify(resolve(app, 'src', file));
 await build({ configFile: false, root: site, logLevel: 'warn', plugins: [{
   name: 'website-nivo-snapshot', enforce: 'pre',

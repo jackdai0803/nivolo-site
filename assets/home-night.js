@@ -294,7 +294,7 @@
   const look = document.getElementById('look');
   // The Chinese names are the Collection page's (assets/collection-chapters-data.js).
   const zhLooks = {
-    classic: '经典', deepsea: '深海', snowy: '雪花', blaze: '余烬', party: '派对', melting: '守火者', sick: '生病', ghost: '小幽灵',
+    classic: '经典', deepsea: '深海', snowy: '雪花', blaze: '余烬', party: '派对', sick: '生病', ghost: '小幽灵',
     gold: '珍珠', glitch: '故障', porcelain: '青花瓷', jade: '翡翠', kintsugi: '金缮', focused: '专注', love: '爱心',
     starstruck: '星星眼', champion: '冠军', sleepy: '困困', rainy: '雨天',
   };

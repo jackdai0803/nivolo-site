@@ -4,7 +4,6 @@ export const looks = {
     snowy: ['Snowy', '雪花', 'Arrives after your first proper week. Nivo swears it always snows right before something starts to stick.', '在你完整坚持一周之后到来。Nivo 坚称，事情快要成形之前总会下雪。', '#e0f2fc'],
     blaze: ['Cinder', '余烬', 'Carried up out of the old fire under the ice. It finds the ones who don\'t cool off.', '从冰层底下那团旧火里带上来的。它只找那些不会冷下来的人。', '#ffe7ce'],
     party: ['Party', '派对', 'He\'s held that confetti since the day you set the goal. Finishing it opens his hands.', '从你定下目标那天起，那把彩纸就攥在他手里。完成目标，他才松手。', '#eee2fc'],
-    melting: ['Emberkeeper', '守火者', 'When the cold wind picks up, Nivo shields the little flame that keeps your streak alive.', '寒风吹起时，Nivo 护住那一簇小小的火苗，让你的连续记录延续下去。', '#cad9df'],
     ghost: ['Ghost', '小幽灵', 'A long stretch of quiet, faithful days leaves something behind.', '一长段安静而忠实的日子，总会留下点什么。', '#e8ecf8'],
     gold: ['Pearl', '珍珠', 'Fifty days of showing up. A little pearl, with all that quiet effort inside.', '坚持了五十天。一颗小珍珠，藏着每一天安静的努力。', '#f5eaf2'],
     glitch: ['Glitch', '故障', 'You went so far the ice started skipping. Almost nobody sees this one.', '你走得太远，冰面开始跳帧。几乎没人见过这一枚。', '#eee7f8'],

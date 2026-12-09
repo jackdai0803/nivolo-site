@@ -1,11 +1,11 @@
-import { withHomeAction } from './home-action-art.js?v=home-character-motion-20261201';
+import { withHomeAction } from './home-action-art.js?v=weather-20261208';
 import { withPearlToss } from './pearl-toss.js?v=home-shell-toss-20261201';
 import {switchTaiChiCoat,taiChiBlinkTime,withTaiChiCoat} from './tai-chi/motion.js?v=tai-chi-blink-20261201';
-import { mountPaintedMotion } from './painted-motion.js?v=love-letter-20261207';
-import { welcomePose } from './edition-motion.js?v=chat-store-20261205';
-import {collections} from './nivo-collections.js?v=20261111-mythic';
-import {chapters,looks,destinations} from './collection-chapters-data.js?v=design-review-20261206';
-import {unlocks,worlds} from './collection-unlocks.js?v=love-letter-20261207';
+import { mountPaintedMotion } from './painted-motion.js?v=weather-20261208';
+import { welcomePose } from './edition-motion.js?v=weather-20261208';
+import {collections} from './nivo-collections.js?v=weather-20261208';
+import {chapters,looks,destinations} from './collection-chapters-data.js?v=weather-20261208';
+import {unlocks,worlds} from './collection-unlocks.js?v=weather-20261208';
 import {createRig,applyClassicCoat,blinkAt,idleAt,neutralPose} from './nivo-rig.js?v=feather-flick-20261129';
 import {withLightweightIdle} from './nivo-idle.js?v=steadier-deepsea-glow-20261203';
 const cn=()=>document.documentElement.lang.startsWith('zh');
@@ -14,10 +14,10 @@ const copy={
  zh:{matching:'Nivo 与配套应用图标',day:'日间',night:'午夜',pause:'暂停 Nivo',play:'播放 Nivo',inspect:'探索图标 ↗',retry:'重新加载预览',error:'预览暂时无法加载，请重试。',terms:'任何付费会员方案均可。免费试用与加入上线通知名单不占名额。',choose:'选择 Nivo',selected:'已选中',free:'从一开始就属于你',plus:'Nivolo Plus 会员包含',krill:'{n} 磷虾',streak:'连续记录 {n} 天',goal:'完成一个目标',freeze:'使用一次连续记录保护',comeback:'休息后重新开始',early:'上午 8 点前记录',nightUnlock:'午夜后记录',bigday:'一天内记录 5 次行动',count:'累计 {n} 次行动',supporter:'献给最初 20 位付费会员'}
 };
 const t=(key,n)=>copy[cn()?'zh':'en'][key]?.replace('{n}',n) || key;
-const icon=id=>id==='blaze'?'assets/icons/blaze.png?v=cinder-20261202':id==='glitch'?'assets/icons/glitch.png?v=glitch-face-20261130':id==='tai-chi'?'assets/icons/tai-chi.png?v=tai-chi-classic-fit-20261207':id==='melting'?'assets/icons/melting.png?v=emberkeeper-scarf-20261201':id==='gold'?'assets/icons/gold.png?v=20261120-icon-contrast':['rainy','sleepy','sick'].includes(id)?`assets/icons/${id}.png?v=20261113-smooth-beak`:id==='love'?'assets/icons/love.png?v=love-letter-20261207':`assets/icons/${id}.png?v=${["jade","porcelain","champion","relieved"].includes(id)?'20261113-retina':'20261110-classic-eyes'}`;
+const icon=id=>id==='blaze'?'assets/icons/blaze.png?v=cinder-20261202':id==='glitch'?'assets/icons/glitch.png?v=glitch-face-20261130':id==='tai-chi'?'assets/icons/tai-chi.png?v=tai-chi-classic-fit-20261207':id==='gold'?'assets/icons/gold.png?v=20261120-icon-contrast':['rainy','sleepy','sick'].includes(id)?`assets/icons/${id}.png?v=20261113-smooth-beak`:id==='love'?'assets/icons/love.png?v=love-letter-20261207':`assets/icons/${id}.png?v=${["jade","porcelain","champion","relieved"].includes(id)?'20261113-retina':'20261110-classic-eyes'}`;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let rendererPromise;
-function renderer(){return rendererPromise ||= import('./nivo-skins.js?v=love-letter-20261207').catch(error=>{rendererPromise=null;throw error})}
+function renderer(){return rendererPromise ||= import('./nivo-skins.js?v=weather-20261208').catch(error=>{rendererPromise=null;throw error})}
 const controllers=new Map();let serial=0;
 for(const section of document.querySelectorAll('[data-chapter]')){
  const group=collections.find(c=>c.id===section.dataset.chapter),data=chapters[group.id];

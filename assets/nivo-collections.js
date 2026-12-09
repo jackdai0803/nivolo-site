@@ -28,7 +28,6 @@ export const collections = [
     "ids": [
       "snowy",
       "rainy",
-      "melting",
       "blaze"
     ]
   },

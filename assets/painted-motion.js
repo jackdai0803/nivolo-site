@@ -34,11 +34,6 @@ const scenes = {
     day: { drizzle: [42, 83] },
     night: { lights: [[146, 74, 3.1]] },
   },
-  melting: {
-    snow: [42, 86],
-    day: { lights: [[139, 117, 3.4]], birds: [14, 62, 82, 44] },
-    night: { lights: [[143, 130, 3.1]], mist: [33, 156, 44] },
-  },
   sleepy: {
     day: { motes: [48, 93], lights: [[70, 115, 3]], beam: [54, 53, 19, 52] },
     night: { lights: [[114, 88, 3], [68, 109, 2.5]], moth: [113, 88], stars: [34, 57] },

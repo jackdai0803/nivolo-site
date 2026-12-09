@@ -68,7 +68,6 @@
     snowy: scene("snowy", "snow"),
     blaze: { wide: "assets/scenes/blaze.webp?v=cinder-20261202", effect: "embers" },
     gold: scene("classic", "twinkles"),
-    melting: { wide: "assets/scenes/melting.webp?v=emberkeeper-20261129", tall: "assets/painted-homes/melting.webp?v=emberkeeper-20261129", effect: "snow" },
     sick: scene("sick", "haze"),
     party: { wide: "assets/scenes/party.webp?v=painted-homes-20261130", tall: "assets/painted-homes/party.webp?v=painted-homes-20261130", effect: "confetti" },
     ghost: scene("ghost", "wisps"),
@@ -94,7 +93,6 @@
   var NEW_ICONS = { "early-supporter": true, porcelain: true, jade: true, kintsugi: true, deepsea: true };
   function iconSrc(id, large) {
     var version = id === "blaze" ? "cinder-20261202" : id === "glitch" ? "glitch-face-20261130" : id === "tai-chi" ? "tai-chi-classic-fit-20261207" : id === "gold" ? "20261120-icon-contrast" : ["rainy","sleepy","sick"].indexOf(id) !== -1 ? "20261113-smooth-beak" : ["jade","porcelain","champion","relieved"].indexOf(id) !== -1 ? "20261113-retina" : id === "love" ? "love-letter-20261207" : (id === "porcelain" || id === "jade") ? "20261110-signature"
-      : id === "melting" ? "emberkeeper-scarf-20261201"
       : id === "focused" ? "20261110" : "20261109";
     return "assets/icons-3d/" + id + (large ? "-lg" : "") + (NEW_ICONS[id] ? ".jpg" : ".webp") + "?v=" + version;
   }
@@ -102,7 +100,7 @@
   /* The artwork is a wide vista; on a portrait phone a cover-crop would show
      only its empty middle, so a taller cut of the same scene is used there. */
   var portraitQ = window.matchMedia("(max-aspect-ratio: 4/5)");
-  var paperLooks = new Set("anubis apollo artemis athena blaze camellia champion classic crabapple deepsea early-supporter focused ghost glitch gold hades hearthside horus jade jasmine kintsugi love magnolia maplewood medusa melting orchid osmanthus party peony plum-blossom porcelain poseidon rainy sick sleepy snowy spider-lily sproutling starstruck sunsplash tai-chi tree-peony white-lotus zeus".split(" "));
+  var paperLooks = new Set("anubis apollo artemis athena blaze camellia champion classic crabapple deepsea early-supporter focused ghost glitch gold hades hearthside horus jade jasmine kintsugi love magnolia maplewood medusa orchid osmanthus party peony plum-blossom porcelain poseidon rainy sick sleepy snowy spider-lily sproutling starstruck sunsplash tai-chi tree-peony white-lotus zeus".split(" "));
   var paperNight = false;
   function sceneSrc(id) {
     if (paperLooks.has(id)) return "assets/" + (paperNight ? "painted-midnight-homes/" : "painted-homes/") + id + ".webp?v=" + (id === "love" ? "love-letter-20261207" : "quiet-foregrounds-20261203");
@@ -532,7 +530,7 @@
        of the tile sitting empty while it downloads. */
     tile.classList.remove("icon-ready");
     tile.classList.remove("icon-instant");
-    front.style.backgroundImage = 'url("' + (collectible ? iconSrc(id, false) : 'assets/icons/' + id + '.png?v=' + (id === 'glitch' ? 'glitch-face-20261130' : id === 'tai-chi' ? 'tai-chi-classic-fit-20261207' : id === 'melting' ? 'emberkeeper-scarf-20261201' : id === 'gold' ? '20261120-icon-contrast' : ['rainy','sleepy','sick'].includes(id) ? '20261113-smooth-beak' : '20261109')) + '")';
+    front.style.backgroundImage = 'url("' + (collectible ? iconSrc(id, false) : 'assets/icons/' + id + '.png?v=' + (id === 'glitch' ? 'glitch-face-20261130' : id === 'tai-chi' ? 'tai-chi-classic-fit-20261207' : id === 'gold' ? '20261120-icon-contrast' : ['rainy','sleepy','sick'].includes(id) ? '20261113-smooth-beak' : '20261109')) + '")';
     img.onload = function () { tile.classList.add("icon-ready"); };
     if (layered) {
       setSrc(img, layered.bg);

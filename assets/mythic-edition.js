@@ -1,5 +1,5 @@
-import { mountPaintedMotion } from './painted-motion.js?v=classic-cove-smooth-20261205';
-import { welcomePose } from './edition-motion.js?v=home-character-motion-20261201';
+import { mountPaintedMotion } from './painted-motion.js?v=weather-20261208';
+import { welcomePose } from './edition-motion.js?v=weather-20261208';
 import { myths, powers, worlds, zh, price } from './mythic-catalog.js?v=mythic-tide-20261203';
 const section = document.querySelector('#mythic-edition');
 if (section) {
@@ -82,7 +82,7 @@ if (section) {
     if (api || loading) return loading;
     loading = (async () => {
       try {
-        api = await import('./mythic-art.js?v=mythic-tide-20261203');
+        api = await import('./mythic-art.js?v=weather-20261208');
         const image = new Image(); image.src = new URL('./nivo-body.webp?v=feather-flick-20261129', import.meta.url); await image.decode();
         failed = false; select(selected.id);
         section.querySelectorAll('button').forEach(button => button.disabled = false);

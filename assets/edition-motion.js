@@ -1,8 +1,8 @@
-import { homeWelcomeAt } from './home-welcome.js?v=chat-store-20261205';
+import { homeWelcomeAt } from './home-welcome.js?v=weather-20261208';
 // Accent the existing rig pose. Each gesture starts and ends at rest so the
 // accessory animation, blinks and gallery pause all keep their original clock.
 const gestureGroups = {
-  nod: ['anubis', 'athena', 'hades', 'focused', 'sick', 'sleepy', 'melting', 'kintsugi', 'early-supporter'],
+  nod: ['anubis', 'athena', 'hades', 'focused', 'sick', 'sleepy', 'kintsugi', 'early-supporter'],
   lift: ['horus', 'zeus', 'blaze', 'party', 'champion', 'starstruck', 'glitch'],
   drift: ['poseidon', 'medusa', 'ghost', 'deepsea', 'rainy', 'white-lotus', 'orchid', 'spider-lily'],
   lean: ['artemis', 'apollo', 'jade', 'porcelain', 'jasmine', 'plum-blossom', 'osmanthus', 'crabapple'],

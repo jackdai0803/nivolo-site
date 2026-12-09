@@ -142,7 +142,6 @@
 .mascot:has([data-nivo-appearance="snowy"]) { --g1: #78C8FF; --g2: #96AAFF; }
 .mascot:has([data-nivo-appearance="blaze"]) { --g1: #FF7A3C; --g2: #FF4632; }
 .mascot:has([data-nivo-appearance="party"]) { --g1: #BE5AFF; --g2: #FF78D2; }
-.mascot:has([data-nivo-appearance="melting"]) { --g1: #6EAABE; --g2: #FFAA5A; }
 .mascot:has([data-nivo-appearance="sick"]) { --g1: #A0D26E; --g2: #78BE96; }
 .mascot:has([data-nivo-appearance="ghost"]) { --g1: #AAC8FF; --g2: #788CFF; }
 .mascot:has([data-nivo-appearance="gold"]) { --g1: #FFE8D6; --g2: #FFBEE1; }
