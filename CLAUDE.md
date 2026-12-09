@@ -31,6 +31,13 @@ Static site for nivolo.app, served by Cloudflare (wrangler.jsonc).
   contour that clips the screenshot. `.device` and `.phone` in
   `assets/night.css` tie them together; wrap a screenshot in
   `<div class="device"><span class="phone">` to frame it.
+- The Collection page is off the site (Jack, 2026-12-08):
+  `collection.html` and every link to it are gone, and
+  the `/collection` and `/founders` addresses
+  redirect to the homepage (`RETIRED_PATHS` in `worker/index.js`).
+  The gallery scripts, styles and art stay in `assets/`; Nivo's looks on the
+  homepage and launch page share the skins. Do not add the page or links
+  to it back unless Jack asks.
 - Corners use `corner-shape: superellipse(2)` on all UI, including
   navigation, buttons, pills and badges. Only true circles, illustration
   shapes and particles opt into `corner-shape: round`. The frost canvas

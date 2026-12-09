@@ -160,7 +160,7 @@ test('new interface copy has a Chinese path', async () => {
 });
 
 test('all HTML launch CTAs are links before scripts load; store enhancement retains them', () => {
-  for (const file of ['index.html', 'collection.html', 'support.html', 'privacy.html', '404.html']) {
+  for (const file of ['index.html', 'support.html', 'privacy.html', '404.html']) {
     const html = read(file);
     const tags = [...html.matchAll(/<([a-z]+)\b[^>]*\bdata-store\b[^>]*>/g)];
     assert.ok(tags.length);

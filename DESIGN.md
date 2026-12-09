@@ -101,11 +101,11 @@ Files. `assets/night.css` is the shared system and every page loads it: the toke
 
 - `index.html`: `assets/home-night.css` and `assets/home-night.js` (plus `assets/app-opals.css`, which belongs to the app's gem renderer).
 - `launch.html`, `support.html`, `privacy.html`, `404.html`: `assets/pages-night.css`. `.sheet` is the reading column for support and privacy, `.launch` the launch-list card, `.lost` the not-found page.
-- `collection.html`: `assets/collection-night.css`, loaded last. The galleries keep their own layout files (`collection-looks.css`, `mythic-edition.css`, `flower-edition.css`); `collection-night.css` gives them the night colours and type and sets the older setting names those files read (`--ink`, `--font-display` and so on). `assets/icon-pop.css` styles the icon viewer that "Explore icon" opens.
+- The Collection page is off the site (Jack, 2026-12-08): `collection.html` and every link to it are gone, and the `/collection` and `/founders` addresses redirect to the homepage (`RETIRED_PATHS` in `worker/index.js`). Its stylesheets (`collection-night.css`, `collection-looks.css`, `mythic-edition.css`, `flower-edition.css`, `icon-pop.css`), gallery scripts and art stay in `assets/`, unlinked, so the commit that removed the page can be reverted to bring it back.
 
 No page loads the earlier white system any more. `styles.css` and `assets/launch-success.css` stay in the repo only because the old review fixtures in `assets/waitlist-preview/` still load them.
 
-On the Collection the painted scenes are the colour: the page stays black around them and each scene spills a little of its own colour onto it. The small line above a gallery heading there ("The Mythic Edition") is the edition's name, not a decorative eyebrow, and is set as plain small text. Do not run `tools/build-collection-chapters.mjs` without checking its output: it writes older `?v=` values for some icons than the page now carries.
+If the Collection comes back: the painted scenes are the colour, the page stays black around them, and the small line above a gallery heading ("The Mythic Edition") is the edition's name, not a decorative eyebrow. Check the output of `tools/build-collection-chapters.mjs` before keeping it: it writes older `?v=` values for some icons than the page carried.
 
 ## Colors
 
@@ -220,7 +220,7 @@ Motion is opt-in: a script in the head adds `html.js` only when reduced motion i
 ### Do:
 
 - Keep every `assets/screens/current-*.webp` the app publishes referenced from `index.html`, along with `assets/app-opals.js`, `assets/app-opals.css` and `assets/editorial-concept.js`: the app's screenshot publisher refuses to run otherwise. The two captures the page does not show (`current-achievements`, `current-action-card`) are listed in the structured data's `screenshot` field for this reason.
-- Bump `?v=` on a stylesheet or script in every page that loads it whenever it changes (`night.css` is on all six pages), and give each release a new `Nivolo release` marker.
+- Bump `?v=` on a stylesheet or script in every page that loads it whenever it changes (`night.css` is on all five pages), and give each release a new `Nivolo release` marker.
 - Give every page the small motion script in its `<head>` that adds the `js` class: `night.css` holds all motion still without it.
 - Add a Chinese line to `zhCopy` (or `zhLabels` for `aria-label`s) in `assets/home-night.js` for every new `data-home-copy` or `data-home-label` key. Lines shared with other pages use `data-site-copy` and live in `assets/editorial-concept.js`.
 - Use the app's own art for anything the app has: footprint, flame, Krill, gems, Nivo.

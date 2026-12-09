@@ -16,11 +16,11 @@
   // Wording follows the app's own Simplified Chinese (磷虾, 脚印, 连续冻结, 宝石).
   const zhCopy = {
     skip: '跳到正文',
-    navHow: '如何使用', navGems: '宝石', navCollection: '收藏',
+    navHow: '如何使用', navGems: '宝石',
     title: '大目标，每天一小步。',
     lead: 'Nivolo 是一款温柔的 iPhone 习惯应用。把目标拆成几步，今天只做一个小行动。',
     how: '看看怎么用',
-    wearing: 'Nivo 现在的造型：', wearingShort: '造型：', everyLook: '查看全部造型',
+    wearing: 'Nivo 现在的造型：', wearingShort: '造型：',
     say: '每天五分钟，一个月就是 150 分钟。一年下来超过 30 小时，留给那件你一直想开始的事。',
     basis: '按每月 30 天、每年 365 天计算。',
     howTitle: '从大目标，到今天的一小步。',
@@ -52,7 +52,6 @@
     gemsNote: '示例奖杯架。轻点宝石，看看另一款。',
     chatTitle: '和 Nivo 聊一聊。',
     chatBody: '在支持的地区，可以免费和温柔派聊天，每天最多 3 条消息。Plus 还有教练派、犀利派和思考派，每天 20 条消息。',
-    teaserLink: '查看 Nivo 的全部收藏',
     privateBody: '你的目标、连续记录、磷虾、宝石和本地个人资料都保存在你的 iPhone 上，不在 Nivolo 账户或用户数据库里。',
     dataBody: '如果你允许 AI 共享，计划草稿会发送你提交的目标文字，聊天会发送你的消息和可选的目标背景，Plus 洞察可能会发送每周的统计数字。另外，一个随机的应用 ID 会用来核对你的早期支持者图标；你的个人资料始终留在手机上。',
     privacyLink: '阅读隐私政策',
@@ -81,7 +80,7 @@
     a4: 'Nivolo 支持 14 种语言：英语、简体中文、西班牙语、法语、德语、日语、巴西葡萄牙语、意大利语、韩语、荷兰语、印度尼西亚语、越南语、印地语和繁体中文。设置时选择，之后可随时在设置中切换。',
     q5: '有 Android 版本吗？', a5: '暂时没有。Nivolo 目前只支持 iPhone。',
     q6: '换手机了怎么办？', a6: '你的数据包含在 iPhone 的标准备份里。把备份恢复到新手机，Nivolo 里的内容也会一起回来。',
-    motto: '一点一点来', footCollection: '全部收藏', footFlower: '花卉系列', footMythic: '神话系列', footPrivacy: '隐私政策',
+    motto: '一点一点来', footPrivacy: '隐私政策',
     closeTitle: '你的第一个目标，只要 30 秒。',
     closeNote: '免费 · 无需云端账户',
   };
@@ -292,7 +291,7 @@
   const mascot = document.getElementById('mascot');
   const hero = mascot.querySelector('[data-nivo]');
   const look = document.getElementById('look');
-  // The Chinese names are the Collection page's (assets/collection-chapters-data.js).
+  // The Chinese names match the app's catalogue (assets/collection-chapters-data.js).
   const zhLooks = {
     classic: '经典', deepsea: '深海', snowy: '雪花', blaze: '余烬', party: '派对', sick: '生病', ghost: '小幽灵',
     gold: '珍珠', glitch: '故障', porcelain: '青花瓷', jade: '翡翠', kintsugi: '金缮', focused: '专注', love: '爱心',

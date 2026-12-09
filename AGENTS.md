@@ -5,6 +5,7 @@
 - For every UI change, including follow-up refinements, consult the installed `/Users/jackdai/.codex/skills/apple-design/SKILL.md`. Assess whether each recommendation is relevant and improves this interaction before applying it; preserve Nivolo's playful identity.
 - Reuse guidance already read in the conversation. Research once per conversation; do not repeat web/Mobbin research on follow-ups unless Jack asks.
 - Verify UI changes in the local browser preview, including phone layout and the actual interaction.
+- The Collection page is off the site (Jack, 2026-12-08): `collection.html` and every link to it are gone, and the `/collection` and `/founders` addresses redirect to the homepage (`RETIRED_PATHS` in `worker/index.js`). Gallery scripts, styles and art stay in `assets/`. Do not add the page or links to it back unless Jack asks; look changes from the app no longer need a website Collection update.
 - Keep changes focused and preserve unrelated work. Existing website workflow is documented in CLAUDE.md.
 - Phone development preview: after completing website changes, run `npm run phone:website` from `/Users/jackdai/pebble-app` and verify success. This publishes the working files to an authenticated development Worker; Jack refreshes its private Safari link. See `/Users/jackdai/pebble-app/scripts/phone-preview/README.md`; access credentials are in ignored local files there. Do not use `tools/deploy.sh` for this workflow: that publishes production. No automatic background deployment is running.
 

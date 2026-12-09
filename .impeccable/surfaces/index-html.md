@@ -2,14 +2,14 @@
 version: 1
 slug: "index-html"
 primary_target: "index.html"
-related_targets: ["collection.html"]
+related_targets: []
 ---
 
 # Homepage (index.html)
 
 Mode: Persuade. Visitor: someone with a goal they keep putting off, on a phone or laptop, before the app is in the App Store. Job: get curious, understand what Nivolo does, and join the launch list. Proof on hand: real app screens, the app's own art (Nivo, footprint, flame, Krill, gems), pricing and privacy facts. Nothing else may be claimed.
 
-Must stay: pricing, FAQ, privacy and contact copy as facts; the launch-list action in the first and last screens; every `assets/screens/current-*.webp` the app publishes referenced from index.html (the app's screenshot publisher checks for them). The mascot collection lives on collection.html.
+Must stay: pricing, FAQ, privacy and contact copy as facts; the launch-list action in the first and last screens; every `assets/screens/current-*.webp` the app publishes referenced from index.html (the app's screenshot publisher checks for them). The site has no mascot collection page (removed 2026-12-08); do not link to one.
 
 ## Direction contract
 

@@ -34,7 +34,7 @@ Big goal, small daily step. The page must leave a visitor believing that Nivolo 
 ## Brand Commitments
 
 - Name Nivolo, mascot Nivo the penguin, motto "paulatim" (little by little), currency Krill.
-- The mascot collection (Originals, Elements, Weather Days, Little Feelings, Celebrations, Oddities, Mythic, Flower, Founder's) lives on its own Collection page; the homepage is about the app (Jack, 2026-12-08).
+- The site has no mascot collection page: Jack first moved it off the homepage, then took it off the site (2026-12-08). The homepage is about the app; Nivo's looks appear only as the look he wears in the hero and on the launch page.
 - Reference products for the level of craft: Notion, Opal, Headspace and Duolingo (Jack, 2026-12-08). The homepage took Opal's dark ground as a starting point but must not read as a copy of Opal's site.
 - The homepage should feel a little mysterious, something to find out about, while still giving the key facts. A first version built around many phone screenshots read as "info" and was dropped; three sparser ideas read as too little (Jack, 2026-12-08).
 - The gem a finished goal leaves behind is called a gem, never an opal.

@@ -1,7 +1,7 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const RETIRED_PATHS = new Set(["/collection", "/collection/", "/collection.html", "/founders", "/founders/", "/founders.html"]);
 const PAGE_ALIASES = new Map([
   ["/index", "/"], ["/index/", "/"], ["/index.html", "/"],
-  ["/collection.html", "/collection"], ["/collection/", "/collection"],
   ["/launch.html", "/launch"], ["/launch/", "/launch"],
   ["/support.html", "/support"], ["/support/", "/support"],
   ["/privacy.html", "/privacy"], ["/privacy/", "/privacy"],
@@ -162,11 +162,12 @@ export default {
     if (redirectHost || canonicalPath) {
       return Response.redirect(url.href, 308);
     }
-    if (["/founders", "/founders/", "/founders.html"].includes(url.pathname)) {
-      const destination = new URL("/collection", url);
+    // The Collection page is off the site (2026-12-08). Its addresses, and the older founders ones that
+    // pointed into it, go to the homepage. Temporary, so nothing is cached if the page comes back.
+    if (RETIRED_PATHS.has(url.pathname)) {
+      const destination = new URL("/", url);
       if (url.searchParams.get("lang") === "zh") destination.searchParams.set("lang", "zh");
-      destination.hash = "founders";
-      return Response.redirect(destination.href, 301);
+      return Response.redirect(destination.href, 302);
     }
     if (url.pathname === "/api/early-supporter/status") {
       if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
