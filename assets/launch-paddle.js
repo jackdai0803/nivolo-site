@@ -4,7 +4,7 @@ import { makeMyth } from './mythic-art.js?v=weather-20261208';
 import { idleAt, neutralPose } from './nivo-rig.js?v=feather-flick-20261129';
 
 import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=weather-20261208';
-import { withLightweightIdle } from './nivo-idle.js?v=steadier-deepsea-glow-20261203';
+import { withLightweightIdle } from './nivo-idle.js?v=nivo-rim-20261209';
 import { makeFlower, flowers } from './flower-art.js?v=art-20261202';
 
 // The launch page owns this rig so the flipper and its paddle share one motion.

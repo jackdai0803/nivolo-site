@@ -1,7 +1,7 @@
 import { accentPose } from './edition-motion.js?v=weather-20261208';
 import { createRig, idleAt, neutralPose, smallWinAt, celebrationAt, SMALL_WIN_MS, CELEBRATION_MS } from './nivo-rig.js?v=feather-flick-20261129';
 import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=weather-20261208';
-import { withLightweightIdle } from './nivo-idle.js?v=steadier-deepsea-glow-20261203';
+import { withLightweightIdle } from './nivo-idle.js?v=nivo-rim-20261209';
 
 const strings = {
   en: { pause: 'Pause animation', resume: 'Resume animation', off: 'Sound: off', on: 'Sound: on' },

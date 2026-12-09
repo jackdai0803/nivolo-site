@@ -1,13 +1,17 @@
+import { applyNivoRim } from './nivo-rim.js?v=nivo-rim-20261209';
 import { applyPreparedNivoCoat } from './prepared-nivo-coat.js?v=porcelain-motion-20261124';
 
 const porcelainCoat = new URL('./porcelain-coat.webp?v=feather-flick-20261129', import.meta.url).href;
 
 export function withLightweightIdle(rig, host, appearance) {
-  if (appearance === 'porcelain') applyPreparedNivoCoat(host.querySelector('svg'), porcelainCoat);
-  if (appearance !== 'deepsea') return rig;
+  const svg = host.querySelector('svg');
+  if (appearance === 'porcelain') applyPreparedNivoCoat(svg, porcelainCoat);
+  if (appearance !== 'deepsea') {
+    applyNivoRim(svg, appearance);
+    return rig;
+  }
   // Keep one rig and its halo visible. Move the host visually without
   // changing the artwork when Nivo starts or finishes a reaction.
-  const svg = host.querySelector('svg');
   const { x, y, width, height } = svg.viewBox.baseVal;
   const layer = document.createElement('span');
   Object.assign(layer.style, {

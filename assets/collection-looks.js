@@ -7,7 +7,7 @@ import {collections} from './nivo-collections.js?v=weather-20261208';
 import {chapters,looks,destinations} from './collection-chapters-data.js?v=weather-20261208';
 import {unlocks,worlds} from './collection-unlocks.js?v=weather-20261208';
 import {createRig,applyClassicCoat,blinkAt,idleAt,neutralPose} from './nivo-rig.js?v=feather-flick-20261129';
-import {withLightweightIdle} from './nivo-idle.js?v=steadier-deepsea-glow-20261203';
+import {withLightweightIdle} from './nivo-idle.js?v=nivo-rim-20261209';
 const cn=()=>document.documentElement.lang.startsWith('zh');
 const copy={
  en:{matching:'Nivo + matching app icon',day:'Day',night:'Midnight',pause:'Pause Nivo',play:'Play Nivo',inspect:'Explore icon ↗',retry:'Reload preview',error:'The preview could not load. Try again.',terms:'Any paid membership counts. Free trials and launch-list signups do not reserve a place.',choose:'Choose a Nivo',selected:' selected',free:'Yours from the start',plus:'Included with Nivolo Plus',krill:'{n} Krill',streak:'{n}-day streak',goal:'Complete a goal',freeze:'Use a streak freeze',comeback:'Return after a break',early:'Log before 8 AM',nightUnlock:'Log after midnight',bigday:'5 actions in one day',count:'{n} actions total',supporter:'For the first 20 paying members'},
