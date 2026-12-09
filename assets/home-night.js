@@ -38,7 +38,7 @@
     kMoonlit: '月灯鮟鱇鱼', kMoonlitHow: '晚上 10 点至次日凌晨 4 点之间留下一个脚印。',
     kEmber: '余烬寄居蟹', kEmberHow: '连续记录每满 7 天。',
     kGolden: '黄金鹦鹉螺', kGoldenHow: '每第 100 个脚印。',
-    kSnow: '冰雪鱿鱼', kSnowHow: '在 12 月留下一个脚印。',
+    kSnow: '冰雪鱿鱼', kSnowHow: '在周六或周日留下一个脚印。',
     kDeep: '深海', kDeepHow: '来自深海的一点微光，Nivolo Plus 专属。',
     krillNote: '在应用里，特别的收获要等你第一次遇见，才会显示出来。',
     restBody: '如果错过一天，回来时 Nivolo 会使用一个可用的连续冻结，并告诉你它保护了哪一天。',
