@@ -93,13 +93,19 @@ components:
 
 ## Overview
 
-The homepage is night. A near-black page, and on it the things the app gives you, each lit by its own colour: Nivo with a soft light behind him, amber footprints, the eight kinds of Krill, the streak flame, the gems on a shelf. It should feel like something to find out about, not a feature list, while still stating the key facts plainly (what the app does, what is free, what is private, what it costs). One action: join the launch list.
+The whole site is night. A near-black page, and on it the things the app gives you, each lit by its own colour: Nivo with a soft light behind him, amber footprints, the eight kinds of Krill, the streak flame, the gems on a shelf. It should feel like something to find out about, not a feature list, while still stating the key facts plainly (what the app does, what is free, what is private, what it costs). One action: join the launch list.
 
 The look is Nivolo's own. Opal's site was a reference for the level of craft and for the dark ground only: no hero gem, no white pill buttons, and the accent is the amber of Nivo's footprint (Jack, 2026-12-08). Gems are called gems, never opals.
 
-Files: `index.html`, `assets/home-night.css` (tokens are the custom properties at the top) and `assets/home-night.js`. The homepage loads no other site stylesheet except `assets/app-opals.css`, which belongs to the app's gem renderer.
+Files. `assets/night.css` is the shared system and every page loads it: the tokens (the custom properties at the top), reset, type, buttons, top bar, footer, Nivo's light, the phone frame (`.device > .phone`), the fold list and the contact section. Each page then adds one stylesheet of its own:
 
-The other pages have not moved to this look. `collection.html` uses the earlier white system in `assets/home.css` (scoped under `.home-v2`, class prefixes `hv-` and `cv-`) on top of `styles.css`; support, privacy, launch and 404 use `styles.css`.
+- `index.html`: `assets/home-night.css` and `assets/home-night.js` (plus `assets/app-opals.css`, which belongs to the app's gem renderer).
+- `launch.html`, `support.html`, `privacy.html`, `404.html`: `assets/pages-night.css`. `.sheet` is the reading column for support and privacy, `.launch` the launch-list card, `.lost` the not-found page.
+- `collection.html`: `assets/collection-night.css`, loaded last. The galleries keep their own layout files (`collection-looks.css`, `mythic-edition.css`, `flower-edition.css`); `collection-night.css` gives them the night colours and type and sets the older setting names those files read (`--ink`, `--font-display` and so on). `assets/icon-pop.css` styles the icon viewer that "Explore icon" opens.
+
+No page loads the earlier white system any more. `styles.css` and `assets/launch-success.css` stay in the repo only because the old review fixtures in `assets/waitlist-preview/` still load them.
+
+On the Collection the painted scenes are the colour: the page stays black around them and each scene spills a little of its own colour onto it. The small line above a gallery heading there ("The Mythic Edition") is the edition's name, not a decorative eyebrow, and is set as plain small text. Do not run `tools/build-collection-chapters.mjs` without checking its output: it writes older `?v=` values for some icons than the page now carries.
 
 ## Colors
 
@@ -158,7 +164,7 @@ No card shadows. Depth is light: a blurred glow behind a thing, the phone's drop
 
 ## Shapes
 
-Corners use `corner-shape: superellipse(2)` on everything (set on `*` in `home-night.css`). True circles (day rings, walk buttons, glows, dots) opt into `corner-shape: round`. Radii: `{rounded.control}` to `{rounded.plan}`.
+Corners use `corner-shape: superellipse(2)` on everything (set on `*` in `night.css`). True circles (day rings, walk buttons, glows, dots) opt into `corner-shape: round`. Radii: `{rounded.control}` to `{rounded.plan}`.
 
 ## Components
 
@@ -214,7 +220,8 @@ Motion is opt-in: a script in the head adds `html.js` only when reduced motion i
 ### Do:
 
 - Keep every `assets/screens/current-*.webp` the app publishes referenced from `index.html`, along with `assets/app-opals.js`, `assets/app-opals.css` and `assets/editorial-concept.js`: the app's screenshot publisher refuses to run otherwise. The two captures the page does not show (`current-achievements`, `current-action-card`) are listed in the structured data's `screenshot` field for this reason.
-- Bump `?v=` on `home-night.css` and `home-night.js` in `index.html` whenever they change, and give each release a new `Nivolo release` marker.
+- Bump `?v=` on a stylesheet or script in every page that loads it whenever it changes (`night.css` is on all six pages), and give each release a new `Nivolo release` marker.
+- Give every page the small motion script in its `<head>` that adds the `js` class: `night.css` holds all motion still without it.
 - Add a Chinese line to `zhCopy` (or `zhLabels` for `aria-label`s) in `assets/home-night.js` for every new `data-home-copy` or `data-home-label` key. Lines shared with other pages use `data-site-copy` and live in `assets/editorial-concept.js`.
 - Use the app's own art for anything the app has: footprint, flame, Krill, gems, Nivo.
 

@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Join the Habit App Launch List — Nivolo</title>
+  <!-- Motion is opt-in: the page is complete without it, and ?still=1 holds it still for captures. -->
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]still=1/.test(location.search)) document.documentElement.classList.add("js");</script>
   <meta name="description" content="Join the Nivolo launch list for one email when the iPhone habit tracker is ready. Build habits, plan goals, and collect rewards with Nivo." />
   <link rel="canonical" href="https://nivolo.app/launch" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -21,7 +23,7 @@
   <meta name="twitter:description" content="Join the Nivolo launch list for one email when the iPhone habit tracker is ready. Build habits, plan goals, and collect rewards with Nivo." />
   <meta name="twitter:image" content="https://nivolo.app/assets/og-image-nivo.png" />
   <meta name="twitter:image:alt" content="Nivolo — the cozy habit app, with Nivo the penguin" />
-  <meta name="theme-color" content="#F2F1EE" />
+  <meta name="theme-color" content="#050506" />
   <link rel="manifest" href="site.webmanifest" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=feather-flick-20261129" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=feather-flick-20261129" />
@@ -29,34 +31,34 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=feather-flick-20261129" />
   <link rel="apple-touch-icon" href="assets/app-icon.png" />
   <link rel="stylesheet" href="assets/fonts.css?v=6-inter" />
-  <link rel="stylesheet" href="styles.css?v=product-home-20261208" />
-  <link rel="stylesheet" href="assets/nivo.css?v=20261124-larger-hero" />
-  <link rel="stylesheet" href="assets/launch-success.css?v=5" />
+  <link rel="stylesheet" href="assets/night.css?v=night-site-20261208" />
+  <link rel="stylesheet" href="assets/pages-night.css?v=night-site-20261208" />
 </head>
-<body class="launch-body">
+<body>
   <a class="skip-link" href="#main">Skip to form</a>
 
-  <nav>
-    <div class="nav-pill launch-nav">
-      <a class="logo" href="/"><span class="logo-mark"><img src="assets/nivo-mark.png?v=feather-flick-20261129" width="128" height="128" alt="" /></span>nivolo</a>
-      <a class="launch-back btn-moonlit btn-moonlit--quiet" href="/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5-7 7 7 7M5 12h14" /></svg><span>Back to the app</span></a>
-    </div>
-  </nav>
+  <header class="nav is-stuck" id="nav">
+    <a class="brand" href="/"><img src="assets/logo-face.webp" alt="" width="136" height="74"><span>nivolo</span></a>
+    <a class="btn btn--sm btn--ghost" href="/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5-7 7 7 7M5 12h14" /></svg><span>Back to the app</span></a>
+  </header>
 
-  <main id="main" tabindex="-1" class="launch-page">
+  <main id="main" tabindex="-1" class="launch">
     <section class="launch-card" id="launchCard" aria-labelledby="launch-title">
       <div class="launch-art">
-        <span class="launch-orbit launch-orbit--one"></span>
-        <span class="launch-orbit launch-orbit--two"></span>
-        <button type="button" class="site-nivo launch-nivo-toggle" data-launch-nivo aria-label="Transform Nivo" disabled><svg viewBox="90 40 1120 1120"><image href="assets/nivo-body.webp?v=feather-flick-20261129" width="1254" height="1254" /></svg></button>
-        <span class="launch-sparkles"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="mascot">
+          <span class="mascot-light" aria-hidden="true"></span>
+          <!-- assets/launch-paddle.js draws Nivo here; a tap changes his look, and he holds up a paddle once you have joined. -->
+          <button type="button" class="site-nivo launch-nivo-toggle" data-launch-nivo aria-label="Transform Nivo" disabled><svg viewBox="90 40 1120 1120"><image href="assets/nivo-body.webp?v=feather-flick-20261129" width="1254" height="1254" /></svg></button>
+          <span class="launch-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
         <span class="launch-art-note" id="launchArtNote" data-launch-copy="waiting">Nivo is waiting too.</span>
       </div>
 
       <div class="launch-copy">
-        <div id="launchIntro"><p class="section-kicker">One email. That&rsquo;s it.</p>
-        <h1 id="launch-title">Know when Nivolo <em>lands.</em></h1>
-        <p class="launch-lede">Leave your email and we&rsquo;ll send one note when the iPhone app is ready. No newsletter, no weekly drip.</p></div>
+        <div id="launchIntro">
+          <h1 id="launch-title">Know when Nivolo lands.</h1>
+          <p class="launch-lede">Leave your email and we&rsquo;ll send one note when the iPhone app is ready. No newsletter, no weekly drip.</p>
+        </div>
 
         <form class="launch-form" id="launchForm" action="/api/launch-alert" method="post">
           <div class="launch-field">
@@ -68,10 +70,7 @@
             <label for="launchCompany">Company</label>
             <input id="launchCompany" name="company" type="text" autocomplete="off" tabindex="-1" />
           </div>
-          <button class="btn-dark btn-moonlit launch-submit" id="launchSubmit" type="submit">
-            <span data-launch-copy="join">Join the launch list</span>
-            <span aria-hidden="true">→</span>
-          </button>
+          <button class="btn launch-submit" id="launchSubmit" type="submit"><span data-launch-copy="join">Join the launch list</span></button>
           <p class="launch-status" id="launchStatus" role="status" aria-live="polite"></p>
           <div class="launch-help" id="launchHelp" hidden>
             <p><span data-launch-copy="help">Need a hand?</span> <a href="mailto:support@nivolo.app">support@nivolo.app</a></p>
@@ -81,7 +80,8 @@
         </form>
 
         <div class="launch-success" id="launchSuccess" hidden tabindex="-1" aria-labelledby="launch-success-title" aria-describedby="launchSuccessNote launchSavedEmail">
-          <p class="launch-success-eyebrow"><span class="launch-success-mark" aria-hidden="true">✓</span><span data-launch-copy="reserved">A little spot, just for you</span></p>
+          <!-- The mark is Nivo's footprint, the same one the app stamps when a step is logged. -->
+          <p class="launch-success-eyebrow"><span class="launch-success-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3c-1.6 0-2.5 1.4-2.700 3.300l-.7 6.800-5.300-4C5.800 8 3.800 8.400 3.200 10c-.5 1.100-.1 2.300.7 3.500l8 13c1.800 2.900 6.400 2.900 8.200 0l8-13c.8-1.200 1.200-2.400.7-3.500-.6-1.600-2.600-2-4.100-.9l-5.300 4-.7-6.800C18.500 4.400 17.600 3 16 3Z" fill="#F2B64F" stroke="#A56A1D" stroke-width="1.5" stroke-linejoin="round"/><path d="m10.500 16 3 5M21.500 16l-3 5M16 12v8" fill="none" stroke="#A56A1D" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg></span><span data-launch-copy="reserved">A little spot, just for you</span></p>
           <h2 id="launch-success-title" data-launch-copy="successTitle">You’re on the list.</h2>
           <p id="launchSuccessNote" data-launch-copy="successNote">Nivo’s saving you a place. We’ll send one email when Nivolo is ready for your iPhone.</p>
           <div class="launch-email-receipt" id="launchReceipt" hidden>
@@ -90,7 +90,7 @@
           </div>
           <p class="launch-success-promise" data-launch-copy="promise">Just the launch. No newsletters. Pinky promise.</p>
           <div class="launch-success-actions">
-            <a class="btn-dark btn-moonlit" href="/"><span data-launch-copy="back">Back to Nivolo</span><span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="/"><span data-launch-copy="back">Back to Nivolo</span></a>
             <button class="launch-text-action" id="launchEdit" type="button" data-launch-copy="another" hidden>Use another email</button>
           </div>
           <p class="launch-removal" id="launchRemoval" hidden><span data-launch-copy="remove">To remove a previous address, email</span> <a href="mailto:support@nivolo.app?subject=Remove%20my%20launch-list%20address">support@nivolo.app</a>.</p>

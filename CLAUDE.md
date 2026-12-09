@@ -28,8 +28,9 @@ Static site for nivolo.app, served by Cloudflare (wrangler.jsonc).
 - The phone frames: `assets/iphone16-frame.svg` is the chassis (Xcode
   iPhone 16 Pro Max proportions, screen punched out) and
   `assets/device-iphone16-screen-mask.svg` is the real framebuffer
-  contour that clips the screenshot. `.phone` in styles.css ties them
-  together; wrap a screenshot in `<span class="phone">` to frame it.
+  contour that clips the screenshot. `.device` and `.phone` in
+  `assets/night.css` tie them together; wrap a screenshot in
+  `<div class="device"><span class="phone">` to frame it.
 - Corners use `corner-shape: superellipse(2)` on all UI, including
   navigation, buttons, pills and badges. Only true circles, illustration
   shapes and particles opt into `corner-shape: round`. The frost canvas

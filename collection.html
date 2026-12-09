@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Nivo Collection — Looks &amp; App Icons | Nivolo</title>
-  <script>document.documentElement.classList.add("reveal-ready");</script>
+  <!-- Motion is opt-in: the page is complete without it, and ?still=1 holds it still for captures. -->
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]still=1/.test(location.search)) document.documentElement.classList.add("js");</script>
   <meta name="description" content="Every Nivo look and matching app icon in Nivolo: Originals, Elements, Weather Days, Little Feelings, Celebrations, Oddities, the Mythic and Flower Editions, and the Founder&rsquo;s Edition." />
   <link rel="canonical" href="https://nivolo.app/collection" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#F2F1EE" />
+  <meta name="theme-color" content="#050506" />
   <link rel="manifest" href="site.webmanifest" />
 
   <!-- Link previews (iMessage, Slack, Discord, X, Reddit…) -->
@@ -43,86 +44,68 @@
     @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(assets/fonts/inter-tight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     @font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 106.7%; ascent-override: 90.79%; descent-override: 22.61%; line-gap-override: 0%; }
   </style>
-  <link rel="stylesheet" href="styles.css?v=product-home-20261208" />
-  <link rel="stylesheet" href="assets/editorial-concept.css?v=inter-type-20261208" />
+  <link rel="stylesheet" href="assets/night.css?v=night-site-20261208" />
   <link rel="stylesheet" href="assets/nivo.css?v=20261124-larger-hero" />
   <link rel="stylesheet" href="assets/collection-looks.css?v=inter-type-20261208" />
-  <link rel="stylesheet" href="assets/keepsakes.css?v=20261123-bolder-type" />
   <link rel="stylesheet" href="assets/flower-edition.css?v=inter-type-20261208" />
-  <link rel="stylesheet" href="assets/krill.css?v=5" />
-  <link rel="stylesheet" href="assets/early-supporter.css?v=20261110-icon-only" />
   <link rel="stylesheet" href="assets/mythic-edition.css?v=inter-type-20261208" />
-  <link rel="stylesheet" href="assets/home.css?v=product-home-20261208" />
+  <link rel="stylesheet" href="assets/icon-pop.css?v=night-site-20261208" />
+  <link rel="stylesheet" href="assets/collection-night.css?v=night-site-20261208" />
 </head>
-<body class="short-home premium-home collection-page">
+<body class="collection-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav>
-    <div class="nav-pill">
-      <a class="logo" href="/"><span class="logo-mark"><img src="assets/nivo-mark.png?v=feather-flick-20261129" width="128" height="128" alt="" /></span>nivolo</a>
-      <div class="nav-links">
-        <a class="nav-plain" href="/#features">Features</a>
-        <a class="nav-plain" href="/collection" aria-current="page">Collection</a>
-        <a class="nav-plain" href="/#pricing">Pricing</a>
-        <a class="nav-plain" href="/#faq">FAQ</a>
-        <a class="nav-plain" href="/support">Support</a>
-        <!-- assets/store.js upgrades this launch.html link when an App Store URL is available. -->
-        <a class="nav-cta btn-moonlit" data-store href="/launch"><span data-live="Get the app" data-soon="Join the launch list">Join the launch list</span></a>
-      </div>
+  <header class="nav is-stuck" id="nav">
+    <a class="brand" href="/"><img src="assets/logo-face.webp" alt="" width="136" height="74"><span>nivolo</span></a>
+    <nav aria-label="Main">
+      <a href="/#how" data-menu-copy="navHow">How it works</a>
+      <a href="/#gems" data-menu-copy="navGems">Gems</a>
+      <a href="/#pricing" data-site-copy="navPricing">Pricing</a>
+      <a href="/#faq" data-site-copy="navFaq">FAQ</a>
+      <a href="/collection" aria-current="page" data-menu-copy="navCollection">Collection</a>
+    </nav>
+    <div class="nav-end">
+      <!-- assets/store.js upgrades this launch link when an App Store URL is available. -->
+      <a class="btn btn--sm" data-store href="/launch"><span data-live="Get the app" data-soon="Join the launch list" data-site-store-label>Join the launch list</span></a>
       <details class="phone-menu">
-        <summary class="btn-moonlit btn-moonlit--quiet"><span class="phone-menu-label" data-site-copy="menu">Menu</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></summary>
+        <summary aria-label="Menu" data-site-label="menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
         <div class="phone-menu-links">
-          <a href="/#how" data-home-copy="navHow">How it works</a>
-          <a href="/#features" data-site-copy="navFeatures">Features</a>
-          <a href="/collection" data-home-copy="navCollection" aria-current="page">Collection</a>
+          <a href="/#how" data-menu-copy="navHow">How it works</a>
+          <a href="/#gems" data-menu-copy="navGems">Gems</a>
           <a href="/#pricing" data-site-copy="navPricing">Pricing</a>
           <a href="/#faq" data-site-copy="navFaq">FAQ</a>
+          <a href="/collection" aria-current="page" data-menu-copy="navCollection">Collection</a>
           <a href="/support" data-site-copy="navSupport">Support</a>
         </div>
       </details>
     </div>
-  </nav>
-
-  <main id="main" tabindex="-1">
-  <header class="cv-hero home-v2">
-    <div class="wrap">
-      <h1 data-site-copy="collectionTitle">Turn small steps into keepsakes.</h1>
-      <p class="hv-lead">Some icons mark a milestone. Others are little keepsakes you choose with the Krill you earn. Each one tells a different part of your story.</p>
-      <ul class="cv-jump" aria-label="Editions">
-          <li><a href="#originals-edition">Originals</a></li>
-          <li><a href="#elements-edition">Elements</a></li>
-          <li><a href="#weather-edition">Weather Days</a></li>
-          <li><a href="#feelings-edition">Little Feelings</a></li>
-          <li><a href="#celebrations-edition">Celebrations</a></li>
-          <li><a href="#oddities-edition">Oddities</a></li>
-          <li><a href="#mythic-edition">Mythic Edition</a></li>
-          <li><a href="#flower-edition">Flower Edition</a></li>
-          <li><a href="#founders">Founder&rsquo;s Edition</a></li>
-      </ul>
-    </div>
   </header>
 
-  <section class="cv-krill home-v2" aria-labelledby="krill-title">
-    <div class="wrap">
-      <h2 id="krill-title" data-site-copy="krill">Meet the Krill</h2>
-          <div class="krill-family" id="krill" aria-label="Meet the Krill">
-            <article class="krill-specimen">
-              <img src="assets/krill-token.webp" width="252" height="252" alt="Amber Krill with two curved antennae" loading="lazy" />
-              <div><h4>Amber</h4><p>Your everyday little reward.</p></div>
-              <span class="krill-tag">Everyday</span>
-            </article>
-            <article class="krill-specimen krill-specimen--deepsea">
-              <img src="assets/krill-deepsea.webp" width="252" height="252" alt="Dark midnight Krill with a cyan glow" loading="lazy" />
-              <div><h4>Deep-Sea</h4><p>A little light from the depths.</p></div>
-              <span class="krill-tag">Nivolo Plus</span>
-            </article>
-            <article class="krill-specimen krill-specimen--pearl">
-              <img src="assets/krill-pearl.webp" width="252" height="252" alt="Pearl-white Krill with mint and lavender accents" loading="lazy" />
-              <div><h4>Pearl Aurora</h4><p>A rare discovery for everyone.</p></div>
-              <span class="krill-tag">Rare</span>
-            </article>
-          </div>
-    </div>
+  <main id="main" tabindex="-1">
+  <header class="coll-hero">
+    <h1 data-site-copy="collectionTitle">Turn small steps into keepsakes.</h1>
+    <p class="body">Some icons mark a milestone. Others are little keepsakes you choose with the Krill you earn. Each one tells a different part of your story.</p>
+    <!-- Each edition is shown by one of its own icons. -->
+    <ul class="coll-jump" aria-label="Editions">
+        <li><a href="#originals-edition" style="--glow:150, 190, 220"><img src="assets/icons/classic.png?v=20261110-classic-eyes" width="68" height="68" alt="" /><span>Originals</span></a></li>
+        <li><a href="#elements-edition" style="--glow:90, 210, 160"><img src="assets/icons/jade.png?v=20261113-retina" width="68" height="68" alt="" /><span>Elements</span></a></li>
+        <li><a href="#weather-edition" style="--glow:120, 200, 255"><img src="assets/icons/snowy.png?v=20261110-classic-eyes" width="68" height="68" alt="" /><span>Weather Days</span></a></li>
+        <li><a href="#feelings-edition" style="--glow:255, 120, 150"><img src="assets/icons/love.png?v=love-letter-20261207" width="68" height="68" alt="" /><span>Little Feelings</span></a></li>
+        <li><a href="#celebrations-edition" style="--glow:190, 90, 255"><img src="assets/icons/party.png?v=20261110-classic-eyes" width="68" height="68" alt="" /><span>Celebrations</span></a></li>
+        <li><a href="#oddities-edition" style="--glow:170, 200, 255"><img src="assets/icons/ghost.png?v=20261110-classic-eyes" width="68" height="68" alt="" /><span>Oddities</span></a></li>
+        <li><a href="#mythic-edition" style="--glow:214, 170, 90"><img src="assets/myths/anubis-icon.webp?v=mythic-tide-20261203" width="68" height="68" alt="" /><span>Mythic Edition</span></a></li>
+        <li><a href="#flower-edition" style="--glow:140, 200, 170"><img src="assets/flowers/white-lotus-icon.webp?v=20261120-icon-contrast" width="68" height="68" alt="" /><span>Flower Edition</span></a></li>
+        <li><a href="#founders" style="--glow:230, 190, 100"><img src="assets/icons/early-supporter.png?v=20261110-classic-eyes" width="68" height="68" alt="" /><span>Founder&rsquo;s Edition</span></a></li>
+    </ul>
+  </header>
+
+  <section class="mid coll-krill" aria-labelledby="krill-title">
+    <h2 id="krill-title" data-site-copy="krill">Meet the Krill</h2>
+    <ul class="krill-trio" id="krill">
+      <li style="--glow:255, 176, 74"><img src="assets/krill-token.webp" width="252" height="252" alt="Amber Krill with two curved antennae" loading="lazy" /><b>Amber</b><span>Your everyday little reward.</span><small>Everyday</small></li>
+      <li class="is-plus" style="--glow:70, 190, 255"><img src="assets/krill-deepsea.webp" width="252" height="252" alt="Dark midnight Krill with a cyan glow" loading="lazy" /><b>Deep-Sea</b><span>A little light from the depths.</span><small>Nivolo Plus</small></li>
+      <li style="--glow:176, 176, 255"><img src="assets/krill-pearl.webp" width="252" height="252" alt="Pearl-white Krill with mint and lavender accents" loading="lazy" /><b>Pearl Aurora</b><span>A rare discovery for everyone.</span><small>Rare</small></li>
+    </ul>
   </section>
 
 <!-- collection-chapters:start -->
@@ -308,101 +291,41 @@ For our first twenty.</h2><p data-chapter-copy="intro">A little reminder you wer
 </section>
 <!-- supporter-chapter:end -->
 
-  <section class="hv-close home-v2" aria-labelledby="close-title">
-    <div class="hv-close-stage">
-      <div class="hv-close-copy">
-        <h2 id="close-title">Your first goal takes 30&nbsp;seconds.</h2>
-        <!-- assets/store.js upgrades this launch.html link when an App Store URL is available. -->
-        <a class="hv-cta btn-moonlit" data-store href="/launch"><span data-live="Download on the App Store" data-soon="Join the launch list">Join the launch list</span></a>
-        <p class="hv-note">Free &middot; No cloud account required</p>
-      </div>
-      <span class="phone"><img src="assets/screens/current-new-goal.webp?v=0fb37929feda" width="393" height="852" loading="lazy" alt="New Goal asks: What&rsquo;s your goal, Alex? Run my first 5K is typed in." /></span>
+  <section class="row coll-close" aria-labelledby="close-title">
+    <div>
+      <h2 id="close-title">Your first goal takes 30&nbsp;seconds.</h2>
+      <!-- assets/store.js upgrades this launch link when an App Store URL is available. -->
+      <a class="btn" data-store href="/launch"><span data-live="Download on the App Store" data-soon="Join the launch list">Join the launch list</span></a>
+      <p class="fine">Free &middot; No cloud account required</p>
+    </div>
+    <div class="art">
+      <div class="device"><span class="phone"><img src="assets/screens/current-new-goal.webp?v=0fb37929feda" width="393" height="852" loading="lazy" alt="New Goal asks: What&rsquo;s your goal, Alex? Run my first 5K is typed in." /></span></div>
     </div>
   </section>
 
   </main>
 
-  <footer class="home-footer" id="footer">
-    <div class="wrap">
-      <div class="footer-inner">
-        <p class="footer-tag">Habits that hold,<br /><em>even when you don&rsquo;t.</em></p>
-        <div class="footer-cols">
-          <div class="footer-col">
-            <h3>Nivolo</h3>
-            <a href="/#features">Features</a>
-            <a href="/collection">The collection</a>
-            <a href="/collection#flower-edition">The Flower Edition</a>
-            <a href="/collection#mythic-edition">The Mythic Edition</a>
-            <a href="/#pricing">Pricing</a>
-            <a href="/#faq">FAQ</a>
-          </div>
-          <div class="footer-col">
-            <h3>Help</h3>
-            <a href="/#contact">Contact us</a>
-            <a href="/support">Support</a>
-            <a href="/privacy">Privacy Policy</a>
-          </div>
-          <div class="footer-col">
-            <h3>Get it</h3>
-            <!-- assets/store.js upgrades this launch.html link when an App Store URL is available. -->
-            <a class="footer-download btn-moonlit" data-store href="/launch"><span data-live="App Store" data-soon="Join the launch list">Join the launch list</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
-            <a class="footer-domain" href="/">nivolo.app</a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-base">
-        <span class="footer-mark">&copy; 2026 Nivolo<span class="motto" tabindex="0" title="Latin: little by little">paulatim<em>little by little</em></span></span>
-        <span>Free on iPhone &middot; No cloud account required</span>
-      </div>
-    </div>
-    <span class="footer-word" aria-hidden="true">nivolo</span>
+  <footer class="foot" id="footer">
+    <span>&copy; 2026 Nivolo &middot; <i lang="la">paulatim</i>, little by little</span>
+    <nav aria-label="Footer">
+      <a href="/collection" aria-current="page">The collection</a>
+      <a href="#flower-edition">The Flower Edition</a>
+      <a href="#mythic-edition">The Mythic Edition</a>
+      <a href="/support" data-site-copy="navSupport">Support</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/#contact">Contact us</a>
+    </nav>
   </footer>
 
   <script>
-    // Reveal sections on scroll. A block with data-stagger lets its children
-    // arrive one after another: the number is the gap between them, in ms.
-    const reveals = [...document.querySelectorAll(".reveal")];
-    document.querySelectorAll(".reveal[data-stagger]").forEach((el) => {
-      const step = +el.dataset.stagger;
-      [...el.children].forEach((kid, i) => kid.style.setProperty("--d", i * step + "ms"));
+    // assets/editorial-concept.js has no Chinese line for these three menu names (the homepage keeps its own in home-night.js).
+    const zhMenu = { navHow: '如何使用', navGems: '宝石', navCollection: '收藏' };
+    addEventListener('DOMContentLoaded', () => {
+      if (!document.documentElement.lang.startsWith('zh')) return;
+      document.querySelectorAll('[data-menu-copy]').forEach((a) => { a.textContent = zhMenu[a.dataset.menuCopy]; });
     });
 
-    const showReveal = (el) => el.classList.add("in");
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          showReveal(entry.target);
-          io.unobserve(entry.target);
-        });
-      }, { rootMargin: "0px 0px 12% 0px" });
-      reveals.forEach((el) => io.observe(el));
-
-      // Keep fast jumps visible, but read all geometry before revealing any
-      // section, and do at most one pass per display frame.
-      let revealFrame = 0;
-      const showCurrentViewport = () => {
-        revealFrame = 0;
-        const visible = reveals.filter((el) => {
-          if (el.classList.contains("in")) return false;
-          const rect = el.getBoundingClientRect();
-          return rect.top < innerHeight * 1.12 && rect.bottom > -80;
-        });
-        visible.forEach((el) => {
-          showReveal(el);
-          io.unobserve(el);
-        });
-      };
-      const queueReveal = () => { if (!revealFrame) revealFrame = requestAnimationFrame(showCurrentViewport); };
-      addEventListener("scroll", queueReveal, { passive: true });
-      addEventListener("resize", queueReveal, { passive: true });
-      requestAnimationFrame(showCurrentViewport);
-    } else {
-      reveals.forEach(showReveal);
-    }
-
-    // Responsive images and the icon stage change the page height after
-    // first paint. Re-apply deep links once the layout has settled.
+    // The icon stages change the page height after first paint. Re-apply deep links once the layout has settled.
     const settleHash = () => {
       if (!location.hash) return;
       const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));

@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support — Nivolo</title>
+  <!-- Motion is opt-in: the page is complete without it, and ?still=1 holds it still for captures. -->
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]still=1/.test(location.search)) document.documentElement.classList.add("js");</script>
   <meta name="description" content="Help with Nivolo: contact support, back up your data, repair a streak, restore a purchase, or change the language." />
   <link rel="canonical" href="https://nivolo.app/support" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -24,7 +26,7 @@
   <meta name="twitter:description" content="Help with Nivolo: contact support, back up your data, repair a streak, restore a purchase, or change the language." />
   <meta name="twitter:image" content="https://nivolo.app/assets/og-image-nivo.png" />
   <meta name="twitter:image:alt" content="Nivolo — the cozy habit app, with Nivo the penguin" />
-  <meta name="theme-color" content="#F2F1EE" />
+  <meta name="theme-color" content="#050506" />
   <link rel="manifest" href="site.webmanifest" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=feather-flick-20261129" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=feather-flick-20261129" />
@@ -32,85 +34,85 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=feather-flick-20261129" />
   <link rel="apple-touch-icon" href="assets/app-icon.png" />
   <link rel="stylesheet" href="assets/fonts.css?v=6-inter" />
-  <link rel="stylesheet" href="styles.css?v=product-home-20261208" />
-  <link rel="stylesheet" href="assets/contact.css?v=20261123-bolder-type" />
+  <link rel="stylesheet" href="assets/night.css?v=night-site-20261208" />
+  <link rel="stylesheet" href="assets/pages-night.css?v=night-site-20261208" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav>
-    <div class="nav-pill">
-      <a class="logo" href="/"><span class="logo-mark"><img src="assets/nivo-mark.png?v=feather-flick-20261129" width="128" height="128" alt="" /></span>nivolo</a>
-      <div class="nav-links">
-        <a class="nav-plain" href="/#features">Features</a>
-        <a class="nav-plain" href="/collection">Collection</a>
-        <a class="nav-plain" href="/#pricing">Pricing</a>
-        <a class="nav-plain" href="/#faq">FAQ</a>
-        <a class="nav-plain" href="/support">Support</a>
-        <a class="nav-cta btn-moonlit" data-store href="/launch"><span data-live="Get the app" data-soon="Join the launch list">Join the launch list</span></a>
-      </div>
+  <header class="nav is-stuck" id="nav">
+    <a class="brand" href="/"><img src="assets/logo-face.webp" alt="" width="136" height="74"><span>nivolo</span></a>
+    <nav aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/#gems">Gems</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/collection">Collection</a>
+    </nav>
+    <div class="nav-end">
+      <!-- assets/store.js upgrades this launch link when an App Store URL is available. -->
+      <a class="btn btn--sm" data-store href="/launch"><span data-live="Get the app" data-soon="Join the launch list">Join the launch list</span></a>
+      <details class="phone-menu">
+        <summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="phone-menu-links">
+          <a href="/#how">How it works</a>
+          <a href="/#gems">Gems</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/collection">Collection</a>
+          <a href="/support" aria-current="page">Support</a>
+        </div>
+      </details>
     </div>
-  </nav>
+  </header>
 
-  <main id="main" tabindex="-1" class="page">
+  <main id="main" tabindex="-1" class="sheet">
     <h1>Support</h1>
-    <p class="updated">We're happy to help.</p>
+    <p class="lede">We&rsquo;re happy to help.</p>
 
-    <section class="contact-card" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" data-contact-copy="title">Questions or concerns?</h2>
-      <p data-contact-copy="body">Something not working, a question on your mind, or an idea to share? We&rsquo;d love to hear from you.</p>
-      <div class="contact-actions">
-        <a class="contact-send btn-moonlit" data-contact-email href="mailto:support@nivolo.app?subject=Nivolo%20%E2%80%94%20questions%20or%20concerns"><span data-contact-copy="send">Email us</span><span aria-hidden="true">↗</span></a>
-        <a class="contact-email" data-contact-email href="mailto:support@nivolo.app">support@nivolo.app</a>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title" data-contact-copy="title">Questions or concerns?</h2>
+        <p class="body" data-contact-copy="body">Something not working, a question on your mind, or an idea to share? We&rsquo;d love to hear from you.</p>
       </div>
-      <p class="contact-note" data-contact-copy="note">Choose your email app, or copy our address. You&rsquo;ll be writing directly to Nivolo&rsquo;s developer.</p>
+      <div class="contact-actions">
+        <a class="btn btn--ghost" data-contact-email href="mailto:support@nivolo.app?subject=Nivolo%20%E2%80%94%20questions%20or%20concerns"><span data-contact-copy="send">Email us</span></a>
+        <a class="link" data-contact-email href="mailto:support@nivolo.app">support@nivolo.app</a>
+      </div>
+      <p class="fine" data-contact-copy="note">Choose your email app, or copy our address. You&rsquo;ll be writing directly to Nivolo&rsquo;s developer.</p>
     </section>
 
-    <h2>Common questions</h2>
-
-    <h2 style="font-size: 18px;">Is my data backed up?</h2>
-    <p>Your goals, streaks, and Krill are stored on your device and included in your normal iPhone backup (iCloud or computer). Restoring your phone from a backup restores your Nivolo data too.</p>
-
-    <h2 style="font-size: 18px;">I lost my streak — can I get it back?</h2>
-    <p>If you miss one day, Nivolo uses an available Streak Freeze when you return and shows which day it protected. Out of freezes? You can spend 150 earned Krill to cover yesterday, or continue without spending. You get a free freeze each week. To revisit an available repair later that day, tap your streak on Home.</p>
-
-    <h2 style="font-size: 18px;">How do I restore a purchase?</h2>
-    <p>Go to Settings inside the app and tap "Restore Purchases". Purchases are tied to your Apple ID.</p>
-
-    <h2 style="font-size: 18px;">How do I change the language?</h2>
-    <p>Nivolo supports <a href="/#faq">14 languages</a>. You can choose one during setup and switch anytime in Settings.</p>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <div class="footer-inner">
-        <p class="footer-tag">Habits that hold,<br /><em>even when you don&rsquo;t.</em></p>
-        <div class="footer-cols">
-          <div class="footer-col">
-            <h3>Nivolo</h3>
-            <a href="/#features">Features</a>
-            <a href="/collection">The collection</a>
-            <a href="/#pricing">Pricing</a>
-            <a href="/#faq">FAQ</a>
-          </div>
-          <div class="footer-col">
-            <h3>Help</h3>
-            <a href="/support">Support</a>
-            <a href="/privacy">Privacy Policy</a>
-          </div>
-          <div class="footer-col">
-            <h3>Get it</h3>
-            <!-- Links to launch.html until assets/store.js has the App Store URL -->
-            <a data-store href="/launch"><span data-live="App Store" data-soon="Join the launch list">Join the launch list</span></a>
-          </div>
-        </div>
+    <h2 id="questions">Common questions</h2>
+    <div class="qa">
+      <div>
+        <h3>Is my data backed up?</h3>
+        <p>Your goals, streaks, and Krill are stored on your device and included in your normal iPhone backup (iCloud or computer). Restoring your phone from a backup restores your Nivolo data too.</p>
       </div>
-      <span class="footer-word" aria-hidden="true">nivolo.app</span>
-      <div class="footer-base">
-        <span class="footer-mark">&copy; 2026 Nivolo<span class="motto" tabindex="0" title="Latin: little by little">paulatim<em>little by little</em></span></span>
-        <span>Free on iPhone &middot; No cloud account required</span>
+      <div>
+        <h3>I lost my streak — can I get it back?</h3>
+        <p>If you miss one day, Nivolo uses an available Streak Freeze when you return and shows which day it protected. Out of freezes? You can spend 150 earned Krill to cover yesterday, or continue without spending. You get a free freeze each week. To revisit an available repair later that day, tap your streak on Home.</p>
+      </div>
+      <div>
+        <h3>How do I restore a purchase?</h3>
+        <p>Go to Settings inside the app and tap "Restore Purchases". Purchases are tied to your Apple ID.</p>
+      </div>
+      <div>
+        <h3>How do I change the language?</h3>
+        <p>Nivolo supports <a href="/#faq">14 languages</a>. You can choose one during setup and switch anytime in Settings.</p>
       </div>
     </div>
+  </main>
+
+  <footer class="foot">
+    <span>&copy; 2026 Nivolo &middot; <i lang="la">paulatim</i>, little by little</span>
+    <nav aria-label="Footer">
+      <a href="/collection">The collection</a>
+      <a href="/collection#flower-edition">The Flower Edition</a>
+      <a href="/collection#mythic-edition">The Mythic Edition</a>
+      <a href="/support" aria-current="page">Support</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/#contact">Contact us</a>
+    </nav>
   </footer>
 
   <!-- No ?v= on purpose: this is the one file edited at launch, and it should be the only edit. -->
