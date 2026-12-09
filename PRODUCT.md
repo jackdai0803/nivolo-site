@@ -28,25 +28,27 @@ Big goal, small daily step. The page must leave a visitor believing that Nivolo 
 
 - Site copy must match the shipped app. Prices, limits and privacy statements are facts, not copy to improve: Free is $0 with unlimited goals, steps and actions, streaks, rest days, a weekly freeze, Krill, goal gems, the shop, widgets and reminders. Plus is $7.99 a month or $49.99 a year with a 7-day free trial: chat with Coach, Critic or Thinker (20 messages a day), AI plan drafts and weekly insights, Deep-Sea Nivo and app icon, double Krill, a streak freeze every day.
 - No analytics and no third-party font or script hosts: the privacy promise forbids them.
-- The homepage copy is translated in the browser through `data-*-copy` attributes; new copy is English until translated.
+- The homepage copy is translated in the browser through `data-*-copy` attributes (`?lang=zh`); every line on the homepage has a Simplified Chinese version that follows the app's own wording.
 - Every page carries the launch-list action; the waitlist form lives on `launch.html`.
 
 ## Brand Commitments
 
 - Name Nivolo, mascot Nivo the penguin, motto "paulatim" (little by little), currency Krill.
 - The mascot collection (Originals, Elements, Weather Days, Little Feelings, Celebrations, Oddities, Mythic, Flower, Founder's) lives on its own Collection page; the homepage is about the app (Jack, 2026-12-08).
-- Reference products for the level of craft: Notion, Opal, Headspace and Duolingo (Jack, 2026-12-08).
+- Reference products for the level of craft: Notion, Opal, Headspace and Duolingo (Jack, 2026-12-08). The homepage took Opal's dark ground as a starting point but must not read as a copy of Opal's site.
+- The homepage should feel a little mysterious, something to find out about, while still giving the key facts. A first version built around many phone screenshots read as "info" and was dropped; three sparser ideas read as too little (Jack, 2026-12-08).
+- The gem a finished goal leaves behind is called a gem, never an opal.
 - Corners use `corner-shape: superellipse(2)`; phone screenshots sit in the `.phone` frame.
 
 ## Evidence on Hand
 
-- Eleven real app screens in `assets/screens/current-*.webp`.
-- Gem artwork in `assets/gems/`, Nivo icons in `assets/icons/`, the animated Nivo in `assets/nivo.js`.
+- Real app screens in `assets/screens/current-*.webp`.
+- The app's own art: gem artwork drawn by `assets/app-opals.js`, the eight Krill in `assets/krill-*.webp`, the footprint and streak flame shapes, Nivo icons in `assets/icons/`, the animated Nivo in `assets/nivo.js`.
 - No testimonials, press, download counts or ratings exist. Do not invent them.
 
 ## Product Principles
 
-1. Show the app doing its job before showing anything collectible.
+1. Show what the app gives you, using the app's own things, before anything collectible.
 2. Say only what the shipped app does.
 3. One action per page: join the launch list.
 4. Gentle, never guilt: nothing on the page should scold.

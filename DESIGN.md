@@ -1,196 +1,229 @@
 ---
 name: Nivolo site
-description: Product-led marketing site for the Nivolo iPhone app. White page, lagoon-sky stages, real app screens.
+description: Marketing site for the Nivolo iPhone app. The homepage is a black page where the app's own things glow: Nivo, footprints, Krill, the streak flame, gems.
 colors:
-  paper: "#FFFFFF"
-  ink: "#10283A"
-  text: "#44525C"
-  mute: "#5B6973"
-  faint: "#B9C6CE"
-  line: "#DBE5EB"
-  ice: "#EEF5F9"
-  sky: "#CDE4F5"
-  navy: "#0E2233"
-  navy-raised: "#183A51"
-  action: "#14709F"
-  action-edge: "#0D5378"
-  sand: "#F6E7C3"
-  done-green: "#0B6A49"
-  on-navy-text: "#C9D8E2"
+  bg: "#050506"
+  bg-1: "#0C0C10"
+  bg-2: "#15151B"
+  bg-hover: "#1D1D25"
+  line: "rgba(255, 255, 255, .10)"
+  line-2: "rgba(255, 255, 255, .18)"
+  text: "#F4F4F6"
+  text-2: "#A8A8B4"
+  text-3: "#7F7F8C"
+  unlit: "#33333B"
+  amber: "#FFB04A"
+  action: "#FFB648"
+  action-hover: "#FFC468"
+  on-action: "#1E1000"
+  footprint: "#F2B64F"
+  footprint-line: "#A56A1D"
+  ice: "#8FD3FF"
+  moon: "#CFE0FF"
+  mint: "#9BFFD3"
 typography:
   display:
-    fontFamily: "Inter, Inter Fallback, -apple-system, system-ui, sans-serif"
-    fontSize: "clamp(42px, 6.6vw, 88px)"
+    fontFamily: "Inter Tight, Inter, Inter Fallback, system-ui, sans-serif"
+    fontSize: "clamp(2.3rem, 6.6vw, 5.25rem)"
     fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.032em"
+    lineHeight: 1.01
+    letterSpacing: "-0.034em"
   section:
-    fontFamily: "Inter, Inter Fallback, -apple-system, system-ui, sans-serif"
-    fontSize: "clamp(34px, 4.6vw, 60px)"
+    fontFamily: "Inter Tight, Inter, Inter Fallback, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 4.3vw, 3.4rem)"
     fontWeight: 700
     lineHeight: 1.04
-    letterSpacing: "-0.032em"
-  tile-title:
-    fontFamily: "Inter, Inter Fallback, -apple-system, system-ui, sans-serif"
-    fontSize: "clamp(22px, 2.2vw, 28px)"
+    letterSpacing: "-0.034em"
+  statement:
+    fontFamily: "Inter Tight, Inter, Inter Fallback, system-ui, sans-serif"
+    fontSize: "clamp(1.6rem, 3.7vw, 3rem)"
     fontWeight: 600
-    lineHeight: 1.14
-    letterSpacing: "-0.024em"
-  lead:
-    fontFamily: "Inter, Inter Fallback, -apple-system, system-ui, sans-serif"
-    fontSize: "clamp(17px, 1.45vw, 20px)"
+    lineHeight: 1.2
+    letterSpacing: "-0.028em"
+  item-title:
+    fontFamily: "Inter Tight, Inter, Inter Fallback, system-ui, sans-serif"
+    fontSize: "1.3rem"
+    fontWeight: 650
+    lineHeight: 1.2
+    letterSpacing: "-0.016em"
+  body:
+    fontFamily: "Inter, Inter Fallback, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  fine:
+    fontFamily: "Inter, Inter Fallback, system-ui, sans-serif"
+    fontSize: ".84rem"
     fontWeight: 400
     lineHeight: 1.5
-  body:
-    fontFamily: "Inter, Inter Fallback, -apple-system, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.625
-  fine:
-    fontFamily: "Inter, Inter Fallback, -apple-system, system-ui, sans-serif"
-    fontSize: "14px"
-    fontWeight: 400
-    lineHeight: 1.43
 rounded:
-  step-row: "14px"
-  card: "clamp(16px, 1.8vw, 24px)"
-  tile: "clamp(22px, 2.6vw, 34px)"
-  stage: "clamp(24px, 3vw, 40px)"
-  pill: "999px"
+  control: "14px"
+  button: "18px"
+  menu: "22px"
+  dialog: "28px"
+  plan: "36px"
 spacing:
-  grid-gap: "clamp(14px, 1.8vw, 22px)"
-  tile-pad: "clamp(24px, 3vw, 40px)"
-  section: "clamp(72px, 9vw, 128px)"
+  wrap: "min(1120px, 100% - 48px)"
+  section: "clamp(80px, 13svh, 150px)"
+  column-gap: "clamp(40px, 7vw, 112px)"
 components:
   button-primary:
     backgroundColor: "{colors.action}"
-    textColor: "{colors.paper}"
+    textColor: "{colors.on-action}"
+    rounded: "{rounded.button}"
     height: "52px"
-    padding: "0 26px 2px"
-  button-quiet:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+    padding: "0 26px"
+  button-ghost:
+    backgroundColor: "{colors.bg-2}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.button}"
     height: "52px"
-  tab:
-    backgroundColor: "rgba(16, 40, 58, .07)"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    height: "44px"
-  tab-selected:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-  tile-ice:
-    backgroundColor: "{colors.ice}"
-    rounded: "{rounded.tile}"
-    padding: "{spacing.tile-pad}"
-  tile-navy:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-navy-text}"
-    rounded: "{rounded.tile}"
+  button-deep:
+    backgroundColor: "rgba(143, 211, 255, .14)"
+    textColor: "#EEF8FF"
+    rounded: "{rounded.button}"
+    height: "52px"
+  walk-button:
+    backgroundColor: "{colors.bg-2}"
+    textColor: "{colors.text}"
+    size: "46px"
 ---
 
 # Design System: Nivolo site
 
 ## Overview
 
-The site sells the app by showing it. A white page carries real app screens in the iPhone frame, set on stages filled with the app's own painted lagoon sky. The homepage answers one question, "what does this app do for me today?", and has one action: join the launch list. The mascot collection lives on its own page (`collection.html`) and keeps its older, richer styling.
+The homepage is night. A near-black page, and on it the things the app gives you, each lit by its own colour: Nivo with a soft light behind him, amber footprints, the eight kinds of Krill, the streak flame, the gems on a shelf. It should feel like something to find out about, not a feature list, while still stating the key facts plainly (what the app does, what is free, what is private, what it costs). One action: join the launch list.
 
-The new system lives in `assets/home.css`, scoped under `.home-v2` (homepage, plus the hero, Krill and closing sections of the collection page). Class prefixes: `hv-` for homepage pieces, `cv-` for collection-page pieces. Tokens are the `--h-*` custom properties at the top of that file. Pricing, FAQ, contact, nav and footer still come from `styles.css` and `assets/editorial-concept.css`.
+The look is Nivolo's own. Opal's site was a reference for the level of craft and for the dark ground only: no hero gem, no white pill buttons, and the accent is the amber of Nivo's footprint (Jack, 2026-12-08). Gems are called gems, never opals.
 
-Support, privacy, launch and 404 pages have not moved to this system yet.
+Files: `index.html`, `assets/home-night.css` (tokens are the custom properties at the top) and `assets/home-night.js`. The homepage loads no other site stylesheet except `assets/app-opals.css`, which belongs to the app's gem renderer.
+
+The other pages have not moved to this look. `collection.html` uses the earlier white system in `assets/home.css` (scoped under `.home-v2`, class prefixes `hv-` and `cv-`) on top of `styles.css`; support, privacy, launch and 404 use `styles.css`.
 
 ## Colors
 
-One action colour, borrowed from the app's own buttons. Everything else is ink on white, with two tints and one dark band.
+Black ground, grey text in three steps, and one accent. Every other colour on the page belongs to a thing from the app and appears only on that thing.
 
-### Primary
+### Accent
 
-- **action**: every "Join the launch list" button, the current step's ring in the ladder, focus outlines. Nothing decorative uses it.
-- **action-edge**: the 3px inset bottom edge that gives the button its pressed-key look.
+- **action** (`#FFB648`, hover `#FFC468`, label `#1E1000`): every "Join the launch list" button and the contact dialog's copy button. Nothing else is a filled amber shape.
+- **amber** (`#FFB04A`): text selection and the lit dashes of the step counter.
 
 ### Neutral
 
-- **paper**: page ground. **ink**: headings and strong UI text. **text**: body. **mute**: captions and fine print (4.5:1 on paper and on ice). **faint** and **line**: rings, rules, underlines.
-- **ice**: the quiet section ground (ladder panel, "Room for real life" band). **sky**: fallback behind the painted stage image.
-- **navy**: the rewards band and the privacy tile. Text on it is **on-navy-text**; headings are white.
-- **sand**: the rest-day tile only.
-- **done-green**: the "Footprint saved" status line only.
+- **bg**: page ground. **bg-1**: menus and the dialog. **bg-2**: quiet controls (the log button, walk buttons, ghost button); **bg-hover** on hover.
+- **text**: headings and strong text. **text-2**: body copy and links. **text-3**: fine print and captions. **line** and **line-2**: rules and control borders. **unlit**: a step not reached yet.
+
+### Things from the app
+
+- **footprint** and **footprint-line**: Nivo's footprint, exactly as the app draws it (`src/assets/footprint.svg` in the app). The same pair fills the bell, chat and plan glyphs in the Free plan's list.
+- **Flame**: the app's streak flame gradient (`#ffb64d` → `#fc8a3d` → `#e9643c`, core `#fff0b4`). **ice** and the ice gradient (`#B4ECFA` → `#5DB8E3` → `#2A74AC`): a Streak Freeze, and everything inside the Plus plan.
+- **moon**: the light behind Nivo and the footprint of today's step.
+- Each Krill carries its own glow colour, set inline as `--glow`.
 
 ### Named Rules
 
-- **One blue.** If something is blue, it is the launch-list action or the step you are on.
-- **Heading colour is scoped.** `--h-ink` is applied to headings inside the new sections only, so the pricing cards keep their own heading colours.
+- **One amber button.** If a filled amber shape is in view, it is the launch-list action.
+- **A glow belongs to a thing.** Light sits behind Nivo, a Krill, a flame or a gem. Never behind a heading, a card or empty space.
+- **Blue means Plus or a freeze.** The Plus plan is the only panel with a ground of its own (deep-sea navy).
 
 ## Typography
 
-Inter, self-hosted, for everything. No third-party font hosts (the privacy promise forbids them). Display sizes are bold with tight tracking; reading text is regular weight at 16 to 20px. Headings use `text-wrap: balance`.
+Inter for reading and Inter Tight for display, both self-hosted (no third-party font hosts: the privacy promise forbids them). Display is bold with tight tracking; reading text is regular at about 17px. Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`.
 
 ### Hierarchy
 
-- **display**: the one h1 per page.
-- **section**: each section's h2. The five-minutes statement uses the same family at `clamp(30px, 4.5vw, 62px)`.
-- **tile-title**: tile and "today" card headings. Column headings under the ladder are 20px/26px.
-- **lead**, **body**, **fine**: one-line section intros, paragraph text, notes under buttons.
+- **display**: the one h1.
+- **section**: every section's h2. The contact heading is smaller, `clamp(1.5rem, 2.6vw, 2rem)`.
+- **statement**: the five-minutes sentence.
+- **item-title**: plan names, fact headings, the goal name. FAQ questions are 1.125rem semibold.
+- **body**, **fine**: paragraph text, and notes under things. The Free price is the largest text on the page after the h1: `clamp(5rem, 9.5vw, 7.75rem)`.
 
 ### Named Rules
 
-- **No eyebrows.** New sections open with their heading. Small labels appear only inside the ladder cards, where they name a field.
+- **No eyebrows.** Sections open with their heading.
 
 ## Layout
 
-Sections are `.hv-section` with `{spacing.section}` top and bottom inside the site's `.wrap`. The hero copy is centred, max 1080px; the stage under it is max 1240px. "Room for real life" is a 12-column bento: rest tile 7, privacy tile 5, chat tile 7, facts 5.
+Sections are `.row` (text beside art, two equal columns; `.row--flip` puts the art first) or `.mid` (centred), each with `{spacing.section}` above and below inside `{spacing.wrap}`. Order: hero, the five-minutes trail, how it works, Krill, room for real life, gems, talk with Nivo, private by design (with the phone), three facts, pricing, FAQ, contact, the closing call, footer.
 
-Breakpoints: at 900px and below the ladder, columns, bento and rewards head stack to one column. At 640px and below the hero shows one phone (Home), tile phones become a clipped 300px block with a centred 230px phone, and the nav uses the existing phone menu.
+The hero fills the first screen: Nivo, the h1, one line, the action, and at the very bottom which look he is wearing.
+
+At 860px and below rows become one column, the top bar's links move into a menu (`.phone-menu`), and the plans stack. At 380px and below the wordmark hides and the face mark stays.
 
 ## Elevation & Depth
 
-Flat. Depth comes from the phone frame and from stages with a full-bleed image, not from card shadows. The only shadows are the button's inset edge and a soft one under the cropped action-card screenshot.
+No card shadows. Depth is light: a blurred glow behind a thing, the phone's drop shadow, and each gem's reflection on the shelf line. A fixed grain layer over the page (`body::before`) keeps the glows from banding on black.
 
 ## Shapes
 
-Corners use `corner-shape: superellipse(2)` site-wide (set in `styles.css`). True circles (step rings, the status check, the goal tabs' pill ends) opt into `corner-shape: round`. Radii step up with size: step row, card, tile, stage.
+Corners use `corner-shape: superellipse(2)` on everything (set on `*` in `home-night.css`). True circles (day rings, walk buttons, glows, dots) opt into `corner-shape: round`. Radii: `{rounded.control}` to `{rounded.plan}`.
 
 ## Components
 
 ### Buttons
 
-- **button-primary** (`.button.hv-cta`): the launch-list action. Blue fill, white 17px semibold label, inset bottom edge. Appears in the hero, the nav, pricing and the closing section.
-- **button-quiet** (`.hv-log` once logged): white with a 1.5px line; used for "Undo".
-- **Text link** (`.hv-link`): ink, underlined in `faint`, darkens on hover; 44px tall.
+- **button-primary** (`.btn`): the launch-list action, with `data-store` so `assets/store.js` can turn it into the App Store link. `.btn--sm` in the top bar.
+- **button-deep** (`.btn--deep`): the same action inside the Plus plan.
+- **button-ghost** (`.btn--ghost`): "Email us".
+- **Text link** (`.link`): underlined in `line-2`, brightens on hover.
 
-### Phone and stage
+### Nivo
 
-Real screenshots sit in `<span class="phone">` (frame and mask from `styles.css`). `.hv-stage` is a rounded panel filled with `assets/painted-homes/classic.webp` holding up to three phones with captions beneath. `.hv-peek` is a phone that rises out of a tile's edge and is clipped by it. `.hv-entry` is a 2:1 cropped window onto one screenshot, positioned with `--crop`.
+`<span class="site-nivo" data-nivo>` is drawn by `assets/nivo.js`. In the hero (`data-nivo-cycle`) he changes look every few seconds; `home-night.js` copies the look's id to `#mascot[data-look]` so the light behind him takes that look's colour, and writes its name beside "Nivo is wearing". In the closing section (`data-demo-nivo`) he cheers when the button is hovered or focused.
 
-### Goal ladder (signature)
+### The trail
 
-`[data-ladder]` in "How it works": three goal tabs (`aria-pressed`), a goal card, a steps card and a today card. Picking a goal swaps its steps and today's action; "Log this action" answers "Footprint saved" and turns into "Undo". Sample goals and wording live in `assets/home.js`.
+`.say`: thirty footprints, one per day of a month. With motion on, the scene is pinned for 250svh and one footprint lights per step of scroll while the counter runs from "Day 1 · 5 minutes" to "Day 30 · 150 minutes". Without motion it is an ordinary section with all thirty lit.
 
-### Tiles
+### The path (how it works)
 
-`.hv-tile` with a ground per message: sand for rest days, navy for privacy, ice for chat. Text takes at most the width left beside the phone.
+`.thread`: a sample goal as a path of footprints, not a checklist. Done steps are amber prints, today's is an outlined print with a four-dash counter and the "Log this action" button, later steps are unlit, and the last stop is the goal's gem. Logging stamps today's print amber and answers "Footprint saved. Done for today."; the button becomes "Undo".
 
-### Rewards band
+### Krill
 
-`.hv-rewards.midnight-chapter`: navy, white headings, the app's opal (`[data-app-opal]`, tap to see another cut), two phones rising from the bottom edge, then the collection teaser with a link to `/collection`. The nav turns dark while it overlaps this band.
+`.catch`: the eight kinds with the rule for finding each. Art is the app's own (`assets/krill-*.webp`).
+
+### The week
+
+`.week`: seven day rings showing logged days (flame), a rest day (moon), a frozen day (ice flame) and today (unlit). The flame at the top flickers with the same motion as the app's.
+
+### The shelf
+
+`.shelf`: three finished goals and two still dark. Every gem is drawn by the app's renderer, `assets/app-opals.js`, inside a `.step-art--gem` wrapper; `home-night.js` sends it `gem-variation` events to pick a cut and to change it on tap. The sheet of cuts is about 1 MB, so it is requested only when the shelf is within 1200px of the screen.
+
+### The phone
+
+One phone, in the `.phone` frame, that walks through eight real screens with previous and next buttons (`.walk`), the screen's name, "3 of 8" and a one-line caption. Only the first screen loads with the page; the rest carry `data-src` and are fetched when the phone is near.
+
+### Plans
+
+`.plan--free` sits directly on the page with a very large "$0". `.plan--plus` is the one panel: deep-sea navy with slow light rays and Deep-Sea Nivo rising over its top edge. "See everything included" under them opens the full lists.
+
+### Folds, contact, footer
+
+`.fold` is the one disclosure style (FAQ, the data note, the included lists): a rule above, a plus that turns to a cross. The contact section's links open the email chooser built by `assets/contact.js` (`dialog.contact-dialog`, styled here for the dark page).
 
 ### Motion
 
-Two moments, both off under `prefers-reduced-motion`: the hero phones rise once on load (900ms, staggered 90ms), and the five-minutes sentence inks in as it scrolls into view (`animation-timeline: view()`, with the full-ink text as the fallback where that is unsupported).
+Motion is opt-in: a script in the head adds `html.js` only when reduced motion is off (and `?still=1` is absent, for captures). Without it everything is visible and nothing is pinned. With it: Nivo kindles once on load; the trail is the one pinned scene; list items (`[data-each] > li`) and blocks (`[data-reveal]`) arrive when scrolled to, once; the flame flickers and the Plus rays turn only while on screen.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- Show a real app screen wherever a claim is made.
-- Keep the launch-list button the only filled blue element in view.
-- Keep every `assets/screens/current-*.webp` referenced from `index.html`; the app's screenshot publisher checks for them.
-- Bump `?v=` on `home.css` and `home.js` in both pages whenever they change.
-- Add a Chinese line to `zhCopy` in `assets/home.js` for every new `data-home-copy` key.
+- Keep every `assets/screens/current-*.webp` the app publishes referenced from `index.html`, along with `assets/app-opals.js`, `assets/app-opals.css` and `assets/editorial-concept.js`: the app's screenshot publisher refuses to run otherwise. The two captures the page does not show (`current-achievements`, `current-action-card`) are listed in the structured data's `screenshot` field for this reason.
+- Bump `?v=` on `home-night.css` and `home-night.js` in `index.html` whenever they change, and give each release a new `Nivolo release` marker.
+- Add a Chinese line to `zhCopy` (or `zhLabels` for `aria-label`s) in `assets/home-night.js` for every new `data-home-copy` or `data-home-label` key. Lines shared with other pages use `data-site-copy` and live in `assets/editorial-concept.js`.
+- Use the app's own art for anything the app has: footprint, flame, Krill, gems, Nivo.
 
 ### Don't:
 
-- Don't put collection chapters, edition art or the animated Nivo back on the homepage; link to the Collection page.
+- Don't call a gem an opal anywhere a visitor can read it.
+- Don't add a second accent colour, white pill buttons, or a glow with nothing in it.
+- Don't add more phones: one, walking through the screens.
 - Don't add testimonials, ratings, download counts or press: none exist.
 - Don't reword prices, limits or the privacy statement; they are facts from the shipped app.
 - Don't load fonts, scripts or analytics from another host.
+- Don't give an element the classes `step-art` or `collector-pricing`: `assets/editorial-concept.js` attaches the old page's behaviour to them.

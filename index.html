@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nivolo — Gentle Habit Tracker &amp; Goal Planner for iPhone</title>
-  <script>document.documentElement.classList.add("reveal-ready");</script>
+  <!-- Motion is opt-in: the page is complete without it, and ?still=1 holds it still for captures. -->
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]still=1/.test(location.search)) document.documentElement.classList.add("js");</script>
   <meta name="description" content="Build daily habits and reach your goals with Nivolo for iPhone. Take small steps, set reminders, and earn rewards with Nivo. Free core tools, no account needed." />
   <link rel="canonical" href="https://nivolo.app/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#050506" />
   <link rel="manifest" href="site.webmanifest" />
 
   <!-- Link previews (iMessage, Slack, Discord, X, Reddit…) -->
@@ -43,13 +44,8 @@
     @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(assets/fonts/inter-tight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     @font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 106.7%; ascent-override: 90.79%; descent-override: 22.61%; line-gap-override: 0%; }
   </style>
-  <link rel="stylesheet" href="styles.css?v=product-home-20261208" />
-  <link rel="stylesheet" href="assets/contact.css?v=20261123-bolder-type" />
-  <link rel="stylesheet" href="assets/plus/dive/motion.css?v=1" />
-  <link rel="stylesheet" href="assets/editorial-concept.css?v=inter-type-20261208" />
-  <link rel="stylesheet" href="assets/nivo.css?v=20261124-larger-hero" />
   <link rel="stylesheet" href="assets/app-opals.css?v=9228edbb5ad9" />
-  <link rel="stylesheet" href="assets/home.css?v=product-home-20261208" />
+  <link rel="stylesheet" href="assets/home-night.css?v=night-home-20261208" />
 
   <script type="application/ld+json">
 {
@@ -127,509 +123,366 @@
         "Streak freezes and same-day rest days",
         "Collectible rewards",
         "iPhone widget"
+      ],
+      "screenshot": [
+        "https://nivolo.app/assets/screens/current-home.webp",
+        "https://nivolo.app/assets/screens/current-new-goal.webp",
+        "https://nivolo.app/assets/screens/current-log-action.webp",
+        "https://nivolo.app/assets/screens/current-action-card.webp",
+        "https://nivolo.app/assets/screens/current-rest.webp",
+        "https://nivolo.app/assets/screens/current-store.webp",
+        "https://nivolo.app/assets/screens/current-achievements.webp",
+        "https://nivolo.app/assets/screens/current-gem-detail.webp"
       ]
     }
   ]
 }
   </script>
-<!-- Nivolo release: product-home-20261208 -->
+<!-- Nivolo release: night-home-20261208 -->
 </head>
-<body class="short-home premium-home home-v2">
-  <a class="skip-link" href="#main">Skip to content</a>
+<body>
+<a class="skip-link" href="#main" data-home-copy="skip">Skip to content</a>
 
-  <nav>
-    <div class="nav-pill">
-      <a class="logo" href="/"><span class="logo-mark"><img src="assets/nivo-mark.png?v=feather-flick-20261129" width="128" height="128" alt="" /></span>nivolo</a>
-      <div class="nav-links">
-        <a class="nav-plain" href="#features">Features</a>
-        <a class="nav-plain" href="/collection">Collection</a>
-        <a class="nav-plain" href="#pricing">Pricing</a>
-        <a class="nav-plain" href="#faq">FAQ</a>
-        <a class="nav-plain" href="/support">Support</a>
-        <!-- assets/store.js upgrades this launch.html link when an App Store URL is available. -->
-        <a class="nav-cta btn-moonlit" data-store href="/launch"><span data-live="Get the app" data-soon="Join the launch list">Join the launch list</span></a>
-      </div>
-      <details class="phone-menu">
-        <summary class="btn-moonlit btn-moonlit--quiet"><span class="phone-menu-label" data-site-copy="menu">Menu</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></summary>
-        <div class="phone-menu-links">
-          <a href="#how" data-home-copy="navHow">How it works</a>
-          <a href="#features" data-site-copy="navFeatures">Features</a>
-          <a href="/collection" data-home-copy="navCollection">Collection</a>
-          <a href="#pricing" data-site-copy="navPricing">Pricing</a>
-          <a href="#faq" data-site-copy="navFaq">FAQ</a>
-          <a href="/support" data-site-copy="navSupport">Support</a>
-        </div>
-      </details>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bell" viewBox="0 0 32 32"><path d="M16 4.500c-4.400 0-7.600 3.300-7.600 7.700v4.300c0 1.400-.5 2.700-1.500 3.700l-.8.8c-.9.9-.3 2.500 1 2.500h17.800c1.300 0 1.900-1.600 1-2.500l-.8-.8c-1-1-1.500-2.300-1.500-3.700v-4.300c0-4.400-3.200-7.700-7.600-7.700Z" stroke-width="1.5" stroke-linejoin="round" style="fill:var(--foot);stroke:var(--foot-line)"/><path d="M12.800 26.400c.6 1 1.800 1.600 3.200 1.600s2.600-.6 3.200-1.600" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke:var(--foot-line)"/><path d="M12.200 12.600c.2-2 1.500-3.500 3.300-4" fill="none" stroke-width="1.5" stroke-linecap="round" opacity=".5" style="stroke:var(--foot-line)"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 32 32"><path d="M9 5.500h14c2.800 0 5 2.200 5 5v6.500c0 2.800-2.200 5-5 5h-6.300l-5 4.300c-.7.6-1.700.1-1.700-.8V22H9c-2.800 0-5-2.200-5-5v-6.500c0-2.800 2.200-5 5-5Z" stroke-width="1.5" stroke-linejoin="round" style="fill:var(--foot);stroke:var(--foot-line)"/><path d="M11 13.800h.01M16 13.800h.01M21 13.800h.01" fill="none" stroke-width="2.600" stroke-linecap="round" opacity=".55" style="stroke:var(--foot-line)"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 32 32"><path d="M10 4h12c2.200 0 4 1.800 4 4v16c0 2.200-1.800 4-4 4H10c-2.200 0-4-1.800-4-4V8c0-2.200 1.800-4 4-4Z" stroke-width="1.5" stroke-linejoin="round" style="fill:var(--foot);stroke:var(--foot-line)"/><path d="M11 11h10M11 16h10M11 21h5.500" fill="none" stroke-width="1.5" stroke-linecap="round" opacity=".5" style="stroke:var(--foot-line)"/></symbol>
+  <symbol id="i-foot" viewBox="0 0 32 32"><path d="M16 3c-1.6 0-2.5 1.4-2.700 3.300l-.7 6.800-5.300-4C5.800 8 3.800 8.400 3.200 10c-.5 1.100-.1 2.300.7 3.500l8 13c1.800 2.900 6.400 2.900 8.200 0l8-13c.8-1.200 1.200-2.400.7-3.500-.6-1.600-2.600-2-4.100-.9l-5.300 4-.7-6.800C18.500 4.400 17.600 3 16 3Z" stroke-width="1.5" stroke-linejoin="round" style="fill:var(--foot);stroke:var(--foot-line)"/><path d="m10.500 16 3 5M21.500 16l-3 5M16 12v8" fill="none" stroke-width="1.5" stroke-linecap="round" opacity=".5" style="stroke:var(--foot-line)"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.4A8.2 8.2 0 0 1 9.600 4a8.200 8.200 0 1 0 10.400 10.400z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <linearGradient id="g-flame" x1=".18" y1="0" x2=".76" y2="1"><stop stop-color="#ffb64d"/><stop offset=".51" stop-color="#fc8a3d"/><stop offset="1" stop-color="#e9643c"/></linearGradient>
+  <linearGradient id="g-ice" x1=".18" y1="0" x2=".76" y2="1"><stop stop-color="#B4ECFA"/><stop offset=".51" stop-color="#5DB8E3"/><stop offset="1" stop-color="#2A74AC"/></linearGradient>
+  <symbol id="i-flame" viewBox="0 0 100 100"><path d="M50 94 C32 94 18 82 19 65 C19 54 27 44 27 32 C33 38 31 46 35 49 C36 35 53 22 47 7 C63 17 68 33 64 46 C63 50 64 52 65 54 C69 51 75 45 75 39 C78 49 75 54 79 62 C87 81 69 94 50 94Z" fill="url(#g-flame)"/><path d="M50 86 C40 86 34 80 35 72 C36 65 42 61 46 55 Q50 49 49 45 C59 51 65 62 65 71 C65 80 59 86 50 86Z" fill="#fff0b4"/></symbol>
+  <symbol id="i-ice" viewBox="0 0 100 100"><path d="M50 94 C32 94 18 82 19 65 C19 54 27 44 27 32 C33 38 31 46 35 49 C36 35 53 22 47 7 C63 17 68 33 64 46 C63 50 64 52 65 54 C69 51 75 45 75 39 C78 49 75 54 79 62 C87 81 69 94 50 94Z" fill="url(#g-ice)"/><path d="M50 86 C40 86 34 80 35 72 C36 65 42 61 46 55 Q50 49 49 45 C59 51 65 62 65 71 C65 80 59 86 50 86Z" fill="#F2FCFF"/></symbol>
+  <symbol id="i-unlit" viewBox="0 0 100 100"><path d="M50 94 C32 94 18 82 19 65 C19 54 27 44 27 32 C33 38 31 46 35 49 C36 35 53 22 47 7 C63 17 68 33 64 46 C63 50 64 52 65 54 C69 51 75 45 75 39 C78 49 75 54 79 62 C87 81 69 94 50 94Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><img src="assets/logo-face.webp" alt="" width="136" height="74"><span>nivolo</span></a>
+  <nav aria-label="On this page" data-home-label="onPage">
+    <a href="#how" data-home-copy="navHow">How it works</a>
+    <a href="#gems" data-home-copy="navGems">Gems</a>
+    <a href="#pricing" data-site-copy="navPricing">Pricing</a>
+    <a href="#faq" data-site-copy="navFaq">FAQ</a>
+    <a href="/collection" data-home-copy="navCollection">Collection</a>
   </nav>
-
-  <main id="main" tabindex="-1">
-  <header class="hv-hero">
-    <div class="hv-hero-copy">
-      <h1 data-home-copy="title">Big goals. <br />One small step a day.</h1>
-      <p class="hv-lead" data-home-copy="lead">Nivolo is a gentle habit app for iPhone. Break a goal into steps, then do one small action today.</p>
-      <div class="hv-actions">
-        <!-- assets/store.js upgrades this launch.html link when an App Store URL is available. -->
-        <a class="hv-cta btn-moonlit" data-store href="/launch"><span data-live="Get the app" data-soon="Join the launch list" data-site-store-label>Join the launch list</span></a>
-        <a class="hv-link" href="#how"><span data-home-copy="how">See how it works</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10.5m-4.5-4.5L8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+  <div class="nav-end">
+    <!-- assets/store.js upgrades this launch link when an App Store URL is available. -->
+    <a class="btn btn--sm" data-store href="/launch"><span data-live="Get the app" data-soon="Join the launch list" data-site-store-label>Join the launch list</span></a>
+    <details class="phone-menu">
+      <summary aria-label="Menu" data-site-label="menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+      <div class="phone-menu-links">
+        <a href="#how" data-home-copy="navHow">How it works</a>
+        <a href="#gems" data-home-copy="navGems">Gems</a>
+        <a href="#pricing" data-site-copy="navPricing">Pricing</a>
+        <a href="#faq" data-site-copy="navFaq">FAQ</a>
+        <a href="/collection" data-home-copy="navCollection">Collection</a>
+        <a href="/support" data-site-copy="navSupport">Support</a>
       </div>
-      <p class="hv-note"><span data-site-copy="heroKicker">Coming soon to iPhone</span> &middot; <span data-site-copy="heroReassurance">Free core tools · No account required</span></p>
+    </details>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" id="top">
+    <div class="mascot" id="mascot">
+      <span class="mascot-light" aria-hidden="true"></span>
+      <span class="site-nivo" data-nivo data-nivo-cycle><svg viewBox="90 40 1120 1120" role="img" aria-label="Nivo, the Nivolo penguin" data-home-label="nivo"><image href="assets/nivo-body.webp?v=feather-flick-20261129" width="1254" height="1254"/></svg></span>
     </div>
-    <div class="hv-stage-wrap">
-      <div class="hv-stage">
-        <figure><span class="phone"><img src="assets/screens/current-home.webp?v=488fd179880e" width="393" height="852" alt="Home with Nivo, the Learn guitar goal on step 3 of 4, and a Log this action button." /></span></figure>
-        <figure><span class="phone"><img src="assets/screens/current-log-action.webp?v=71cbaf3020e2" width="393" height="852" fetchpriority="high" alt="The log sheet for Play a full song slowly, with quick notes such as Practiced for 20 minutes." /></span></figure>
-        <figure><span class="phone"><img src="assets/screens/current-day-done.webp?v=7757fb89ca74" width="393" height="852" alt="Home says Done for today after one action for each active goal." /></span></figure>
-      </div>
-      <div class="hv-stage-captions" aria-hidden="true">
-        <span data-home-copy="capDay">Your day</span>
-        <span data-home-copy="capAction">One small action</span>
-        <span data-home-copy="capDone">Done for today</span>
-      </div>
+    <h1 data-home-copy="title">Big goals.<br><span class="nb">One small</span> <span class="nb">step a day.</span></h1>
+    <p class="lead" data-home-copy="lead">Nivolo is a gentle habit app for iPhone. Break a goal into steps, then do one small action today.</p>
+    <div class="hero-cta">
+      <!-- assets/store.js upgrades this launch link when an App Store URL is available. -->
+      <a class="btn" data-store href="/launch"><span data-live="Get the app" data-soon="Join the launch list" data-site-store-label>Join the launch list</span></a>
+      <a class="link" href="#how" data-home-copy="how">See how it works</a>
     </div>
-  </header>
-
-  <section class="hv-section hv-how" id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <h2 id="how-title" data-home-copy="howTitle">From a big goal to today&rsquo;s small step.</h2>
-      <p class="hv-lead" data-home-copy="howLead">Split any goal into a few steps. Nivolo shows you the one you&rsquo;re on, and one action a day moves it forward.</p>
-
-      <div class="hv-ladder" data-ladder>
-        <div class="hv-tabs" role="group" aria-label="Sample goals">
-          <button type="button" data-goal="guitar" aria-pressed="true">Learn guitar</button>
-          <button type="button" data-goal="run" aria-pressed="false">Run a 5K</button>
-          <button type="button" data-goal="cook" aria-pressed="false">Cook 20 meals</button>
-        </div>
-        <div class="hv-ladder-grid">
-          <div>
-            <span class="hv-label" data-home-copy="goalLabel">The goal</span>
-            <p class="hv-goal-name" data-ladder-name>Learn guitar</p>
-            <p class="hv-goal-why" data-ladder-why>In your words: &ldquo;Music calms me down after work.&rdquo;</p>
-          </div>
-          <div>
-            <span class="hv-label" data-home-copy="stepsLabel">Its steps</span>
-            <ol class="hv-steps" data-ladder-steps>
-              <li class="is-done"><span><span class="sr-only">Done: </span>Learn three open chords</span></li>
-              <li class="is-done"><span><span class="sr-only">Done: </span>Switch chords in time</span></li>
-              <li class="is-now" aria-current="step"><span>Play a full song slowly</span></li>
-              <li><span>Play it for a friend</span></li>
-            </ol>
-          </div>
-          <div class="hv-today">
-            <span class="hv-label" data-home-copy="todayLabel">Today</span>
-            <p class="hv-today-step" data-ladder-today>Play a full song slowly</p>
-            <p class="hv-today-count" data-ladder-count>Step 3 of 4</p>
-            <div class="hv-today-foot">
-              <p class="hv-status" data-ladder-status role="status"></p>
-              <button type="button" class="hv-log hv-cta btn-moonlit" data-ladder-log>Log this action</button>
-            </div>
-          </div>
-        </div>
-        <p class="hv-fine" data-home-copy="ladderNote">Sample goals. Try the button: in the app, Nivo leaves a footprint each time you log.</p>
-      </div>
-
-      <div class="hv-cols">
-        <div>
-          <span class="hv-entry" style="--crop: 41%"><img src="assets/screens/current-new-goal.webp?v=0fb37929feda" width="393" height="852" loading="lazy" alt="New Goal asks: What&rsquo;s your goal, Alex? Run my first 5K is typed in." /></span>
-          <h3 data-home-copy="colGoal">Choose a goal</h3>
-          <p data-home-copy="colGoalBody">Pick something you&rsquo;d love to do, like playing your first song on guitar.</p>
-        </div>
-        <div>
-          <span class="hv-entry hv-entry--sheet"><img src="assets/screens/current-action-card.webp?v=2ca9a3f9c5df" width="786" height="1534" loading="lazy" alt="Learn guitar, step 3 of 4: Play a full song slowly. What did you do?" /></span>
-          <h3 data-home-copy="colLog">Log a little practice</h3>
-          <p data-home-copy="colLogBody">Play one chord or practice for 15 minutes. Log one action from Home.</p>
-        </div>
-        <div>
-          <span class="hv-entry" style="--crop: 39%"><img src="assets/screens/current-profile.webp?v=c0d579edf216" width="393" height="852" loading="lazy" alt="Profile: Level 7, a 12 day streak, 240 Krill, 4 gems and 7 steps." /></span>
-          <h3 data-home-copy="colKeep">See your progress</h3>
-          <p data-home-copy="colKeepBody">Nivo leaves a footprint when you log an action and lets you know when you&rsquo;re done for today. Finish the whole goal to collect its opal.</p>
-        </div>
+    <p class="fine"><span data-site-copy="heroKicker">Coming soon to iPhone</span> · <span data-site-copy="heroReassurance">Free core tools · No account required</span></p>
+    <div class="hero-foot">
+      <a class="wearing" href="/collection"><span class="lg" data-home-copy="wearing">Nivo is wearing</span><span class="sm" data-home-copy="wearingShort">Wearing</span><b id="look">Classic</b><u data-home-copy="everyLook">See every look</u></a>
+      <div class="nivo-play-controls" data-nivo-controls hidden>
+        <button type="button" class="nivo-sound" data-nivo-sound aria-pressed="false"><span data-nivo-sound-label></span></button>
       </div>
     </div>
   </section>
 
-  <section class="hv-statement" aria-labelledby="statement-title">
-    <div class="wrap">
-      <h2 id="statement-title"><span data-home-copy="s1">Five minutes a day is 150&nbsp;minutes a month.</span> <span data-home-copy="s2">That&rsquo;s more than 30&nbsp;hours a year</span> <span data-home-copy="s3">for the thing you keep meaning to start.</span></h2>
-      <p class="hv-fine" data-home-copy="basis">Based on a 30-day month and a 365-day year.</p>
+  <section class="say" aria-label="What five minutes a day adds up to" data-home-label="say">
+    <div class="say-pin">
+    <p class="say-text" data-home-copy="say">Five minutes a day is 150 minutes a month. That’s more than 30 hours a year for the thing you keep meaning to start.</p>
+    <div class="trail" id="trail" role="img" aria-label="Thirty footprints in a row, one for each day of a month" data-home-label="trail"><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i><i><svg aria-hidden="true"><use href="#i-foot"/></svg></i></div>
+    <p class="trail-count" aria-hidden="true"><b id="trailDay">Day 30</b><span id="trailMin">150 minutes</span></p>
+    <p class="fine" data-home-copy="basis">Based on a 30-day month and a 365-day year.</p>
     </div>
   </section>
 
-  <section class="hv-section hv-life" id="features" aria-labelledby="features-title">
-    <div class="wrap">
-      <h2 id="features-title" data-site-copy="kindTitle">Room for real life.</h2>
-      <p class="hv-lead" data-site-copy="kindBody">Take a rest day when you need one. You also get a free weekly freeze to protect your streak.</p>
-      <div class="hv-bento">
-        <article class="hv-tile hv-tile--rest">
-          <div>
-            <h3 data-home-copy="restTitle">A missed day doesn&rsquo;t have to break your streak.</h3>
-            <p data-home-copy="restBody">If you miss one day, Nivolo uses an available Streak Freeze when you return and shows which day it protected.</p>
-          </div>
-          <span class="hv-peek"><span class="phone"><img src="assets/screens/current-rest.webp?v=ed1bc23d5a5d" width="393" height="852" loading="lazy" alt="Streak: a 12 day streak, protected today, above the month calendar." /></span></span>
-        </article>
-        <article class="hv-tile hv-tile--private" id="privacy">
-          <h3 data-site-copy="private">Private by design.</h3>
-          <p class="hv-tile-sub" data-site-copy="account">No cloud account. No ad trackers.</p>
-          <p data-home-copy="privateBody">Your goals, streaks, Krill, gems and local profile live on your iPhone, not in a Nivolo account or user database.</p>
-          <details>
-            <summary data-site-copy="data">How AI and icon checks use data</summary>
-            <p>If you allow AI sharing, plan drafts send the goal text you submit, chat sends your messages and optional goal context, and Plus insights can send weekly counts. A random app ID also checks your Early Supporter icon; your profile stays on your phone. <a href="/privacy">Read the privacy policy</a>.</p>
-          </details>
-        </article>
-        <article class="hv-tile hv-tile--chat">
-          <div>
-            <h3 data-home-copy="chatTitle">Talk it over with Nivo.</h3>
-            <p data-home-copy="chatBody">Chat with Gentle for free, up to 3 messages a day in supported regions. Plus adds Coach, Critic and Thinker, with 20 messages a day.</p>
-          </div>
-          <span class="hv-peek"><span class="phone"><img src="assets/screens/current-store.webp?v=bec99af80842" width="393" height="852" loading="lazy" alt="Store: a Streak Freeze for 150 Krill, then Nivo&rsquo;s personalities, starting with Gentle and Critic." /></span></span>
-        </article>
-        <div class="hv-facts">
-          <div>
-            <h3 data-home-copy="factReminders">Reminders on your schedule</h3>
-            <p data-home-copy="factRemindersBody">Set a daily check-in and separate weekly schedules for up to six goals.</p>
-          </div>
-          <div>
-            <h3 data-home-copy="factLanguages">14 languages</h3>
-            <p data-home-copy="factLanguagesBody">Including English and 简体中文. Pick yours during setup and switch any time in Settings.</p>
-          </div>
-          <div>
-            <h3 data-home-copy="factFree">No ads</h3>
-            <p data-home-copy="factFreeBody">The core habit tools are free and there are no ads.</p>
-          </div>
-        </div>
-      </div>
+  <!-- Other pages link to /#features; it lands at the start of the tour. -->
+  <div id="features"></div>
+  <section class="row" id="how">
+    <div>
+      <h2 data-home-copy="howTitle">From a big goal to today’s small step.</h2>
+      <p class="body" data-home-copy="howLead">Split any goal into a few steps. Nivolo shows you the one you’re on, and one action a day moves it forward.</p>
+    </div>
+    <div class="art thread" id="thread">
+      <p class="thread-goal"><b data-home-copy="goalName">Learn guitar</b><span data-home-copy="goalWhy">In your words: “Music calms me down after work.”</span></p>
+      <ol class="path" data-each>
+        <li class="is-done"><svg class="print" aria-hidden="true"><use href="#i-foot"/></svg><span class="step"><span class="sr-only" data-home-copy="done">Done: </span><span data-home-copy="step1">Learn three open chords</span></span></li>
+        <li class="is-done"><svg class="print" aria-hidden="true"><use href="#i-foot"/></svg><span class="step"><span class="sr-only" data-home-copy="done">Done: </span><span data-home-copy="step2">Switch chords in time</span></span></li>
+        <li class="is-now"><svg class="print" aria-hidden="true"><use href="#i-foot"/></svg><span class="step" data-home-copy="step3">Play a full song slowly</span>
+          <span class="today"><span class="dashes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="today" aria-live="polite">Today · Step 3 of 4</span></span>
+          <button class="log" id="log" type="button">Log this action</button></li>
+        <li><svg class="print" aria-hidden="true"><use href="#i-foot"/></svg><span class="step" data-home-copy="step4">Play it for a friend</span></li>
+        <li class="prize"><span class="print" data-app-opal data-opal-size="46" data-opal-static aria-hidden="true"></span><span class="step" data-home-copy="prize">Then the goal’s gem is yours</span></li>
+      </ol>
+      <p class="fine" data-home-copy="ladderNote">Sample goal. Try the button: in the app, Nivo leaves a footprint each time you log.</p>
     </div>
   </section>
 
-  <section class="hv-rewards midnight-chapter" id="rewards" aria-labelledby="rewards-title">
-    <div class="wrap hv-rewards-head">
-      <div class="hv-rewards-copy">
-        <h2 id="rewards-title" data-home-copy="rewardsTitle">Keep an opal for every goal you finish.</h2>
-        <p class="hv-lead" data-home-copy="rewardsLead">Finish the whole goal to collect its opal. It stays on your Trophy Shelf with the date you finished.</p>
-        <button class="hv-opal step-art--gem" type="button" data-opal-button>
-          <span data-app-opal data-opal-size="60" aria-hidden="true"><img src="assets/screens/current-gem-art.webp?v=9f50c1fe6f8f" width="60" height="60" alt="" /></span>
-          <span data-home-copy="opal">Try another opal</span>
-        </button>
-      </div>
-      <div class="hv-rewards-phones">
-        <figure><span class="phone"><img src="assets/screens/current-gem-detail.webp?v=4e695829a801" width="393" height="852" loading="lazy" alt="Cook 20 meals: its collected opal, the date it was completed, and 50 Krill earned." /></span></figure>
-        <figure><span class="phone"><img src="assets/screens/current-achievements.webp?v=b4477ec798f5" width="393" height="852" loading="lazy" alt="Profile: Alex at Level 7 with a 12 day streak, 240 Krill, 4 gems and 7 steps." /></span></figure>
-      </div>
+  <section class="mid" id="krill">
+    <h2 data-home-copy="krillTitle">Earn Krill along the way.</h2>
+    <p class="body" data-home-copy="krillLead">3 Krill for each step you finish, 10 for a milestone and 50 for a whole goal. Spend them in the shop. Some Krill only turn up at certain times.</p>
+    <ul class="catch" id="catch" data-each>
+      <li style="--i:0;--glow:255, 176, 74"><i><img src="assets/krill-token.webp" alt="" width="512" height="512" loading="lazy"></i><b data-home-copy="kAmber">Amber</b><span data-home-copy="kAmberHow">Your everyday little reward.</span></li>
+      <li style="--i:1;--glow:176, 176, 255"><i><img src="assets/krill-pearl.webp" alt="" width="512" height="512" loading="lazy"></i><b data-home-copy="kPearl">Pearl Aurora</b><span data-home-copy="kPearlHow">Turns up about 1 day in 20.</span></li>
+      <li style="--i:2;--glow:255, 150, 80"><i><img src="assets/krill-sunrise.webp" alt="" width="512" height="512" loading="lazy"></i><b data-home-copy="kSunrise">Sunrise Dart</b><span data-home-copy="kSunriseHow">Log a footprint between 4 am and 8 am.</span></li>
+      <li style="--i:3;--glow:140, 110, 255"><i><img src="assets/krill-moonlit.webp" alt="" width="512" height="512" loading="lazy"></i><b data-home-copy="kMoonlit">Moonlit Angler</b><span data-home-copy="kMoonlitHow">Log a footprint between 10 pm and 4 am.</span></li>
+      <li style="--i:4;--glow:255, 100, 60"><i><img src="assets/krill-ember.webp" alt="" width="512" height="512" loading="lazy"></i><b data-home-copy="kEmber">Ember Hermit</b><span data-home-copy="kEmberHow">Every 7 days on your streak.</span></li>
+      <li style="--i:5;--glow:255, 204, 92"><i><img src="assets/krill-golden.webp" alt="" width="512" height="512" loading="lazy"></i><b data-home-copy="kGolden">Golden Nautilus</b><span data-home-copy="kGoldenHow">Every 100th footprint.</span></li>
+      <li style="--i:6;--glow:150, 214, 255"><i><img src="assets/krill-snow.webp" alt="" width="512" height="512" loading="lazy"></i><b data-home-copy="kSnow">Snow Squid</b><span data-home-copy="kSnowHow">Log a footprint in December.</span></li>
+      <li style="--i:7;--glow:70, 220, 255"><i><img src="assets/krill-deepsea.webp" alt="" width="512" height="512" loading="lazy"></i><b data-home-copy="kDeep">Deep-Sea</b><span data-home-copy="kDeepHow">A little light from the depths, with Nivolo Plus.</span></li>
+    </ul>
+    <p class="fine" data-home-copy="krillNote">In the app, a special catch stays hidden until the first time you find it.</p>
+  </section>
+
+  <section class="row row--flip" id="life">
+    <div>
+      <h2 data-site-copy="kindTitle">Room for real life.</h2>
+      <p class="body" data-site-copy="kindBody">Take a rest day when you need one. You also get a free weekly freeze to protect your streak.</p>
+      <p class="body" data-home-copy="restBody">If you miss one day, Nivolo uses an available Streak Freeze when you return and shows which day it protected.</p>
     </div>
-    <div class="hv-collection">
-      <div class="wrap">
-        <div>
-          <h3 data-site-copy="collectionTitle">Turn small steps into keepsakes.</h3>
-          <p data-home-copy="teaserBody">Some icons mark a milestone. Others are little keepsakes you choose with the Krill you earn. Each Nivo look comes with a matching app icon.</p>
-          <a class="hv-link hv-link--light" href="/collection"><span data-home-copy="teaserLink">See the whole collection</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8H13m-4.5-4.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
-        </div>
-        <ul class="hv-icons" aria-hidden="true">
-          <li><img src="assets/icons/classic.png?v=20261109" width="128" height="128" loading="lazy" alt="" /></li>
-          <li><img src="assets/icons/snowy.png?v=20261109" width="128" height="128" loading="lazy" alt="" /></li>
-          <li><img src="assets/icons/jade.png?v=20261109" width="128" height="128" loading="lazy" alt="" /></li>
-          <li><img src="assets/icons/party.png?v=20261109" width="128" height="128" loading="lazy" alt="" /></li>
-          <li><img src="assets/icons/porcelain.png?v=20261109" width="128" height="128" loading="lazy" alt="" /></li>
-          <li><img src="assets/icons/detective.png?v=20261109" width="128" height="128" loading="lazy" alt="" /></li>
-          <li><img src="assets/icons/kintsugi.png?v=20261109" width="128" height="128" loading="lazy" alt="" /></li>
-          <li><img src="assets/icons/sleepy.png?v=20261109" width="128" height="128" loading="lazy" alt="" /></li>
-          <li><img src="assets/icons/tai-chi.png?v=20261109" width="128" height="128" loading="lazy" alt="" /></li>
-          <li><img src="assets/icons/love.png?v=20261109" width="128" height="128" loading="lazy" alt="" /></li>
-          <li><img src="assets/icons/gold.png?v=20261109" width="128" height="128" loading="lazy" alt="" /></li>
-          <li><img src="assets/icons/deepsea.png?v=20261109" width="128" height="128" loading="lazy" alt="" /></li>
+    <div class="art week" id="week" data-reveal>
+      <p class="week-head"><svg class="week-flame" id="flame" viewBox="0 0 100 100" aria-hidden="true"><path class="streak-outline" d="M50 94 C32 94 18 82 19 65 C19 54 27 44 27 32 C33 38 31 46 35 49 C36 35 53 22 47 7 C63 17 68 33 64 46 C63 50 64 52 65 54 C69 51 75 45 75 39 C78 49 75 54 79 62 C87 81 69 94 50 94Z" fill="url(#g-flame)"/><path class="streak-core" d="M50 86 C40 86 34 80 35 72 C36 65 42 61 46 55 Q50 49 49 45 C59 51 65 62 65 71 C65 80 59 86 50 86Z" fill="#fff0b4"/></svg><span data-home-copy="weekHead">Your streak is protected.</span></p>
+      <ul class="days" role="img" aria-label="A sample week. Monday and Tuesday logged, Wednesday a rest day, Thursday logged, Friday missed and covered by a Streak Freeze, shown as an ice-blue flame, Saturday logged, Sunday is today and not logged yet." data-home-label="week">
+        <li class="on" style="--i:0"><i><svg aria-hidden="true"><use href="#i-flame"/></svg></i><b data-home-copy="d1">M</b></li>
+        <li class="on" style="--i:1"><i><svg aria-hidden="true"><use href="#i-flame"/></svg></i><b data-home-copy="d2">T</b></li>
+        <li class="rest" style="--i:2"><i><svg aria-hidden="true"><use href="#i-moon"/></svg></i><b data-home-copy="d3">W</b></li>
+        <li class="on" style="--i:3"><i><svg aria-hidden="true"><use href="#i-flame"/></svg></i><b data-home-copy="d4">T</b></li>
+        <li class="frozen" style="--i:4"><i><svg aria-hidden="true"><use href="#i-ice"/></svg></i><b data-home-copy="d5">F</b></li>
+        <li class="on" style="--i:5"><i><svg aria-hidden="true"><use href="#i-flame"/></svg></i><b data-home-copy="d6">S</b></li>
+        <li class="now" style="--i:6"><i><svg aria-hidden="true"><use href="#i-unlit"/></svg></i><b data-home-copy="d7">Today</b></li>
+      </ul>
+      <p class="week-key">
+        <span><svg aria-hidden="true"><use href="#i-moon"/></svg><span data-home-copy="keyRest">Rest day</span></span>
+        <span class="k-ice"><svg aria-hidden="true"><use href="#i-ice"/></svg><span data-home-copy="keyFreeze">Streak Freeze</span></span>
+        <span class="fine" data-home-copy="keySample">Sample week</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="mid" id="gems">
+    <h2 data-home-copy="gemsTitle">Keep a gem for every goal you finish.</h2>
+    <p class="body" data-home-copy="gemsLead">Finish the whole goal to collect its gem. It stays on your Trophy Shelf with the date you finished.</p>
+    <!-- assets/app-opals.js draws each gem from the app's own artwork. -->
+    <ul class="shelf" id="shelf" data-reveal>
+      <li style="--i:0"><button class="cut step-art--gem" type="button" data-gem="0" aria-label="Gem for Learn guitar. Try another gem" data-home-label="gem1"><span data-app-opal></span></button><span class="tag"><b data-home-copy="gem1">Learn guitar</b><span data-home-copy="gem1Date">Mar 14</span></span></li>
+      <li style="--i:1"><button class="cut step-art--gem" type="button" data-gem="38" aria-label="Gem for Run a 5K. Try another gem" data-home-label="gem2"><span data-app-opal></span></button><span class="tag"><b data-home-copy="gem2">Run a 5K</b><span data-home-copy="gem2Date">Jun 2</span></span></li>
+      <li style="--i:2"><button class="cut step-art--gem" type="button" data-gem="3" aria-label="Gem for Cook 20 meals. Try another gem" data-home-label="gem3"><span data-app-opal></span></button><span class="tag"><b data-home-copy="gem3">Cook 20 meals</b><span data-home-copy="gem3Date">Oct 13</span></span></li>
+      <li class="next" style="--i:3"><span class="cut step-art--gem" data-gem="40" aria-hidden="true"><span data-app-opal></span></span><span class="tag"><b data-home-copy="gemNext">Your next goal</b></span></li>
+      <li class="next" style="--i:4"><span class="cut step-art--gem" data-gem="20" aria-hidden="true"><span data-app-opal></span></span><span class="tag"><b data-home-copy="gemAfter">And the one after</b></span></li>
+    </ul>
+    <p class="fine" data-home-copy="gemsNote">Sample shelf. Tap a gem to try another one.</p>
+  </section>
+
+  <section class="row" id="nivo">
+    <div>
+      <h2 data-home-copy="chatTitle">Talk it over with Nivo.</h2>
+      <p class="body" data-home-copy="chatBody">Chat with Gentle for free, up to 3 messages a day in supported regions. Plus adds Coach, Critic and Thinker, with 20 messages a day.</p>
+      <p class="body"><a class="link" href="/collection" data-home-copy="teaserLink">See Nivo’s whole collection</a></p>
+    </div>
+    <div class="art nivo-art">
+      <span class="nivo-light" aria-hidden="true"></span>
+      <span class="site-nivo" data-nivo><svg viewBox="90 40 1120 1120" role="img" aria-label="Nivo, a small penguin, lit from behind in the dark" data-home-label="nivoLit"><image href="assets/nivo-body.webp?v=feather-flick-20261129" width="1254" height="1254"/></svg></span>
+      <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+  </section>
+
+  <section class="row row--flip private" id="private">
+    <div>
+      <h2 data-site-copy="private">Private by design.</h2>
+      <p class="private-big" data-site-copy="account">No cloud account. No ad trackers.</p>
+      <p class="body" data-home-copy="privateBody">Your goals, streaks, Krill, gems and local profile live on your iPhone, not in a Nivolo account or user database.</p>
+      <details class="fold">
+        <summary data-site-copy="data">How AI and icon checks use data</summary>
+        <p data-home-copy="dataBody">If you allow AI sharing, plan drafts send the goal text you submit, chat sends your messages and optional goal context, and Plus insights can send weekly counts. A random app ID also checks your Early Supporter icon; your profile stays on your phone.</p>
+      </details>
+      <a class="link" href="/privacy" data-home-copy="privacyLink">Read the privacy policy</a>
+    </div>
+    <div class="art device">
+      <!-- The first screen loads with the page; assets/home-night.js fetches the rest when the phone is near. -->
+      <span class="phone" id="phone">
+        <img class="is-on" data-k="home" src="assets/screens/current-home.webp?v=488fd179880e" alt="Home with Nivo, the Learn guitar goal on step 3 of 4, and a Log this action button." width="786" height="1704" loading="lazy">
+        <img data-k="log" data-src="assets/screens/current-log-action.webp?v=71cbaf3020e2" alt="The log sheet for Play a full song slowly, with quick notes such as Practiced for 20 minutes." width="786" height="1704">
+        <img data-k="done" data-src="assets/screens/current-day-done.webp?v=7757fb89ca74" alt="Home says Done for today after one action for each active goal." width="786" height="1704">
+        <img data-k="goal" data-src="assets/screens/current-new-goal.webp?v=0fb37929feda" alt="New Goal asks: What’s your goal, Alex? Run my first 5K is typed in." width="786" height="1704">
+        <img data-k="streak" data-src="assets/screens/current-rest.webp?v=ed1bc23d5a5d" alt="Streak: a 12 day streak, protected today, above the month calendar." width="786" height="1704">
+        <img data-k="store" data-src="assets/screens/current-store.webp?v=bec99af80842" alt="Store: a Streak Freeze for 150 Krill, then Nivo’s personalities, starting with Gentle and Critic." width="786" height="1704">
+        <img data-k="profile" data-src="assets/screens/current-profile.webp?v=c0d579edf216" alt="Profile: Level 7, a 12 day streak, 240 Krill, 4 gems and 7 steps." width="786" height="1704">
+        <img data-k="gem" data-src="assets/screens/current-gem-detail.webp?v=4e695829a801" alt="Cook 20 meals: its collected gem, the date it was completed, and 50 Krill earned." width="786" height="1704">
+      </span>
+      <div class="walk" role="group" aria-label="Walk through the app, one screen at a time" data-home-label="walk">
+        <button class="walk-btn" id="walkPrev" type="button" aria-label="Previous app screen" data-home-label="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="walk-at"><b id="walkName">Home</b><span id="walkCount">1 of 8</span></p>
+        <button class="walk-btn" id="walkNext" type="button" aria-label="Next app screen" data-home-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="fine" id="cap" aria-live="polite">Home, with today’s one action for each goal.</p>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Also in Nivolo" data-home-label="facts">
+    <div><h3 data-home-copy="factReminders">Reminders on your schedule</h3><p data-home-copy="factRemindersBody">Set a daily check-in and separate weekly schedules for up to six goals.</p></div>
+    <div><h3 data-home-copy="factLanguages">14 languages</h3><p data-home-copy="factLanguagesBody">Including English and 简体中文. Pick yours during setup and switch any time in Settings.</p></div>
+    <div><h3 data-home-copy="factFree">No ads</h3><p data-home-copy="factFreeBody">The core habit tools are free and there are no ads.</p></div>
+  </section>
+
+  <section class="mid" id="pricing">
+    <h2 data-home-copy="priceTitle">Free is the whole habit app.</h2>
+    <p class="body" data-home-copy="priceLead">Your daily habits, free. A little more delight with Plus.</p>
+    <div class="plans">
+      <article class="plan plan--free">
+        <h3 class="plan-name">Nivolo</h3>
+        <p class="plan-sub" data-home-copy="freeSub">Your everyday companion.</p>
+        <p class="price">$0 <small data-home-copy="forever">forever</small></p>
+        <p class="fine" data-home-copy="freeNote">The core habit tools. No ads.</p>
+        <ul class="gets">
+          <li><svg aria-hidden="true"><use href="#i-foot"/></svg><span data-home-copy="free1">Unlimited goals, steps &amp; actions</span></li>
+          <li><svg aria-hidden="true"><use href="#i-flame"/></svg><span data-home-copy="free2">Streaks, rest days &amp; a weekly freeze</span></li>
+          <li><img src="assets/krill-token.webp" alt="" width="34" height="34" loading="lazy"><span data-home-copy="free3">Krill, goal gems &amp; the shop</span></li>
+          <li><svg aria-hidden="true"><use href="#i-bell"/></svg><span data-home-copy="free4">Widgets &amp; reminders</span></li>
         </ul>
-      </div>
+        <!-- assets/store.js upgrades this launch link when an App Store URL is available. -->
+        <a class="btn" data-store href="/launch"><span data-live="Get the app" data-soon="Join the launch list" data-site-store-label>Join the launch list</span></a>
+        <p class="fine" data-home-copy="freeFoot">No subscription needed.</p>
+      </article>
+      <article class="plan plan--plus" data-reveal>
+        <span class="deep" aria-hidden="true"></span>
+        <span class="dive" role="img" aria-label="Deep-Sea Nivo, glowing blue" data-home-label="dive"></span>
+        <h3 class="plan-name">Nivolo Plus</h3>
+        <p class="plan-sub" data-home-copy="plusSub">A little extra, all yours.</p>
+        <p class="price">$7.99 <small data-home-copy="perMonth">/ month</small></p>
+        <p class="price-alt" data-home-copy="plusYear">or $49.99 / year, about $4.17/month</p>
+        <p class="fine" data-home-copy="plusNote">USD · Final price shown in the App Store</p>
+        <p class="gets-lead" data-home-copy="plusLead">Everything in Free, and:</p>
+        <ul class="gets">
+          <li><svg aria-hidden="true"><use href="#i-talk"/></svg><span data-home-copy="plus1">Chat with Coach, Critic or Thinker, 20 messages a day</span></li>
+          <li><svg aria-hidden="true"><use href="#i-plan"/></svg><span data-home-copy="plus2">AI plan drafts &amp; weekly insights</span></li>
+          <li><img src="assets/krill-deepsea.webp" alt="" width="34" height="34" loading="lazy"><span data-home-copy="plus3">Deep-Sea Nivo &amp; app icon, double Krill</span></li>
+          <li><svg aria-hidden="true"><use href="#i-ice"/></svg><span data-home-copy="plus4">A streak freeze every day</span></li>
+        </ul>
+        <!-- assets/store.js upgrades this launch link when an App Store URL is available. -->
+        <a class="btn btn--deep" data-store href="/launch"><span data-live="Get the app" data-soon="Join the launch list" data-site-store-label>Join the launch list</span></a>
+        <p class="fine" data-home-copy="plusFoot">Starts with a 7-day free trial. Cancel any time.</p>
+      </article>
     </div>
-  </section>
-
-  <section class="section collector-pricing" id="pricing" aria-labelledby="pricing-title">
-    <div class="wrap">
-      <div class="section-head reveal" data-stagger="60">
-        <h2 class="section-title" id="pricing-title">Free is the whole<br />habit app.</h2>
-        <p class="section-sub">Your daily habits, free. A little more delight with Plus.</p>
-      </div>
-      <div class="collector-plans reveal" data-stagger="50">
-        <article class="collector-plan collector-plan--free" aria-labelledby="free-plan-title">
-          <div class="collector-plan-heading">
-            <h3 id="free-plan-title">Nivolo</h3>
-            <p>Your everyday companion.</p>
-          </div>
-          <div class="collector-art collector-art--free" aria-hidden="true">
-            <span class="collector-icon collector-icon--classic"><img src="assets/icons/classic.png?v=20261109" width="180" height="180" loading="lazy" alt="" /></span>
-            <span class="collector-gem collector-gem--current">
-              <img src="assets/gems/pebble-lagoon-v2.webp" width="92" height="92" loading="lazy" alt="" draggable="false" />
-              <img class="collector-gem-mix" src="assets/gems/pebble-lagoon-v2.webp" width="92" height="92" loading="lazy" alt="" draggable="false" />
-            </span>
-          </div>
-          <div class="collector-price-area">
-            <p class="collector-price"><strong>$0</strong><span>forever</span></p>
-            <p class="collector-price-note">The core habit tools. No ads.</p>
-          </div>
-          <ul class="collector-benefits">
-            <li><span class="collector-check" aria-hidden="true">✓</span>Unlimited goals, steps &amp; actions</li>
-            <li><span class="collector-check" aria-hidden="true">✓</span>Streaks, rest days &amp; a weekly freeze</li>
-            <li><span class="collector-check" aria-hidden="true">✓</span>Krill, goal gems &amp; the shop</li>
-            <li><span class="collector-check" aria-hidden="true">✓</span>Widgets &amp; reminders</li>
+    <details class="fold included">
+      <summary data-home-copy="includedTitle">See everything included</summary>
+      <div class="included-grid">
+        <div>
+          <h3 data-home-copy="includedFree">Also included with Free</h3>
+          <ul>
+            <li data-site-copy="freeChatPersona">Chat with Gentle for free, up to 3 messages a day in supported regions.</li>
+            <li data-home-copy="inc1">The Trophy Shelf and Season in Review, every season</li>
+            <li data-site-copy="languages">14 languages, including English and 简体中文</li>
+            <li data-site-copy="personalLooks">Matching Nivo looks, app icons and home colours</li>
+            <li data-site-copy="goalReminders">Weekly reminders for each goal, on the days and at the time you choose</li>
+            <li data-home-copy="inc2">No ads, ever</li>
           </ul>
-          <a class="collector-cta btn-moonlit" href="/launch" data-store><span data-live="Get Nivolo free" data-soon="Join the launch list">Join the launch list</span></a>
-          <p class="collector-plan-note">No subscription needed.</p>
-        </article>
-
-        <article class="collector-plan collector-plan--plus" aria-labelledby="plus-plan-title">
-          <div class="collector-plan-heading">
-            <h3 id="plus-plan-title">Nivolo Plus</h3>
-            <p>A little extra, all yours.</p>
-            <span class="collector-badge">Plus</span>
-          </div>
-          <div class="collector-art collector-art--plus" aria-hidden="true">
-            <span class="collector-dive" hidden>
-              <span class="plus-dive-stage">
-                <span class="plus-dive-ripple"></span>
-                <span class="plus-dive-waterline">
-                  <img class="plus-dive-before" data-src="assets/plus/dive/classic.webp?v=feather-flick-20261129" width="208" height="208" alt="" />
-                  <img class="plus-dive-after" data-src="assets/plus/dive/deepsea.webp?v=daily-follow-through-20261204" width="208" height="208" alt="" />
-                </span>
-                <span class="plus-dive-spray"><i></i><i></i><i></i><i></i></span>
-              </span>
-            </span>
-            <img class="collector-guest collector-guest--anubis" src="assets/plus/anubis.webp?v=feather-flick-20261129" width="512" height="512" loading="lazy" alt="" />
-            <img class="collector-guest collector-guest--peony" src="assets/plus/tree-peony.webp?v=feather-flick-20261129" width="512" height="512" loading="lazy" alt="" />
-            <span class="site-nivo collector-nivo-deepsea" data-nivo data-nivo-appearance="deepsea">
-              <svg viewBox="90 40 1120 1120"><image href="assets/nivo-deepsea-classic.webp?v=feather-flick-20261129" x="160" y="170" width="970" height="970" /></svg>
-            </span>
-            <span class="collector-krill"><img src="assets/krill-deepsea-badge.webp" width="30" height="30" loading="lazy" alt="" />2× Krill</span>
-          </div>
-          <p class="collector-nivo-caption" data-site-copy="deepseaCaption">Meet Deep-Sea Nivo. Give the app an ocean glow with matching backgrounds, Krill, an app icon, and a widget.</p>
-          <ul class="collector-benefits">
-            <li><span class="collector-check" aria-hidden="true">✦</span>Everything in Free</li>
-            <li><span class="collector-check" aria-hidden="true">✓</span>Chat with Coach, Critic or Thinker, 20 messages a day</li>
-            <li><span class="collector-check" aria-hidden="true">✓</span>AI plan drafts &amp; weekly insights</li>
-            <li><span class="collector-check" aria-hidden="true">✓</span>Deep-Sea Nivo &amp; app icon, double Krill</li>
-            <li><span class="collector-check" aria-hidden="true">✓</span>A streak freeze every day</li>
+        </div>
+        <div>
+          <h3 data-home-copy="includedPlus">More with Nivolo Plus</h3>
+          <ul>
+            <li data-site-copy="plusChatPersonas">Choose Critic, Coach or Thinker in the Store or in chat. Plus includes 20 daily chat messages, AI plan drafts and weekly insights in supported regions.</li>
+            <li data-home-copy="inc3">Three Plus-exclusive flowers to unlock with Krill</li>
+            <li data-home-copy="inc4">Nine Plus-exclusive legends to unlock with Krill</li>
+            <li data-site-copy="auroraFlame">An exclusive Aurora streak flame</li>
           </ul>
-          <div class="collector-offer">
-            <div class="collector-price-area">
-              <div class="collector-billing" role="group" aria-label="Nivolo Plus billing period" hidden>
-                <button type="button" data-billing-period="monthly" aria-pressed="true">Monthly<strong>$7.99</strong></button>
-                <button type="button" data-billing-period="yearly" aria-pressed="false">Yearly<strong>$49.99</strong></button>
-              </div>
-              <div aria-live="polite" aria-atomic="true">
-                <p class="collector-price"><strong data-plus-price>$7.99</strong><span data-plus-period>/ month</span></p>
-                <div class="collector-note-stack">
-                  <p class="collector-price-note" data-plus-price-note>Yearly works out to about $4.17/month · USD · Final price shown in the App Store</p>
-                  <span class="collector-price-note" data-site-copy="monthlyNote" aria-hidden="true"></span>
-                  <span class="collector-price-note" data-site-copy="yearlyNote" aria-hidden="true"></span>
-                </div>
-              </div>
-            </div>
-            <a class="collector-cta btn-moonlit" href="/launch" data-store><span data-live="Explore Plus in the app" data-soon="Join the launch list">Join the launch list</span></a>
-            <p class="collector-plan-note">Starts with a 7-day free trial. Cancel any time.</p>
-          </div>
-        </article>
-      </div>
-      <details class="collector-details">
-        <summary>See everything included</summary>
-        <div class="collector-details-grid">
-          <div>
-            <h3>Also included with Free</h3>
-            <ul>
-              <li data-site-copy="freeChatPersona">Chat with Gentle for free, up to 3 messages a day in supported regions.</li>
-              <li>The Trophy Shelf and Season in Review, every season</li>
-              <li data-site-copy="languages">14 languages, including English and 简体中文</li>
-              <li data-site-copy="personalLooks">Matching Nivo looks, app icons and home colours</li>
-              <li data-site-copy="goalReminders">Weekly reminders for each goal, on the days and at the time you choose</li>
-              <li>No ads, ever</li>
-            </ul>
-          </div>
-          <div>
-            <h3>More with Nivolo Plus</h3>
-            <ul>
-              <li data-site-copy="plusChatPersonas">Choose Critic, Coach or Thinker in the Store or in chat. Plus includes 20 daily chat messages, AI plan drafts and weekly insights in supported regions.</li>
-              <li data-flower-copy="plusFlowers">Three Plus-exclusive flowers to unlock with Krill</li>
-              <li data-myth-copy="plusMyths">Nine Plus-exclusive legends to unlock with Krill</li>
-              <li data-site-copy="auroraFlame">An exclusive Aurora streak flame</li>
-            </ul>
-            <!-- TODO: Confirm trial eligibility for each billing plan in App Store Connect before specifying which plans qualify. -->
-            <p>Nivolo Plus starts with a 7-day free trial. Cancel any time from your Apple ID settings.</p>
-          </div>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="wrap">
-      <div class="section-head reveal" data-stagger="60">
-        <h2 class="section-title"><span data-site-copy="faqTitle">Free habit tools. No account required.</span></h2>
-      </div>
-      <div class="faq reveal" data-stagger="60">
-        <details>
-          <summary>Do I need an account?</summary>
-          <p>No cloud account or password is required. The name and handle you choose make a local profile on your iPhone; they are not registered in a Nivolo user database.</p>
-        </details>
-        <details>
-          <summary data-site-copy="missedDayQuestion">What happens if I miss a day?</summary>
-          <p data-site-copy="missedDayAnswer">If you miss one day, Nivolo uses an available Streak Freeze when you return and shows which day it protected. Out of freezes? You can spend 150 earned Krill to cover yesterday, or continue without spending. You get a free freeze each week.</p>
-        </details>
-        <details>
-          <summary>Is it really free?</summary>
-          <p data-flower-copy="freeAnswer">Yes. The core habit tools are free and there are no ads. Everyone can unlock eight Flower Editions with earned Krill. Plus members can also unlock White Lotus, Tree Peony and Red Spider Lily with Krill. The nine Mythic Editions are also Plus-exclusive, at 900 Krill each. Plus adds AI planning and insights, double Krill, Deep-Sea, and a daily Streak Freeze.</p>
-        </details>
-        <details>
-          <summary>What languages does it support?</summary>
-          <p>Nivolo supports 14 languages: English, Simplified Chinese, Spanish, French, German, Japanese, Brazilian Portuguese, Italian, Korean, Dutch, Indonesian, Vietnamese, Hindi, and Traditional Chinese. Pick yours during setup and switch any time in Settings.</p>
-        </details>
-      </div>
-      <details class="compact-disclosure faq-disclosure">
-        <summary><span data-site-copy="questions">More questions</span><span class="disclosure-plus" aria-hidden="true">+</span></summary>
-        <div class="faq disclosure-body">
-        <details>
-          <summary>Is there an Android version?</summary>
-          <p>Not yet. Nivolo is iPhone-only for now.</p>
-        </details>
-        <details>
-          <summary data-site-copy="reminderQuestion">Can I choose when Nivolo reminds me?</summary>
-          <p data-site-copy="reminderAnswer">Yes. Set a daily check-in and separate weekly schedules for up to six goals. Nivolo stops reminders for a goal when you finish it. Manage notifications any time in Settings.</p>
-        </details>
-        <details>
-          <summary>What if I switch phones?</summary>
-          <p>Your data is included in your standard iPhone backup, so restoring a backup to a new phone brings Nivolo with it.</p>
-        </details>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <section class="contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <div class="contact-card">
-        <h2 id="contact-title" data-contact-copy="title">Questions or concerns?</h2>
-        <p data-contact-copy="body">Something not working, a question on your mind, or an idea to share? We&rsquo;d love to hear from you.</p>
-        <div class="contact-actions">
-          <a class="contact-send btn-moonlit" data-contact-email href="mailto:support@nivolo.app?subject=Nivolo%20%E2%80%94%20questions%20or%20concerns"><span data-contact-copy="send">Email us</span><span aria-hidden="true">↗</span></a>
-          <a class="contact-email" data-contact-email href="mailto:support@nivolo.app">support@nivolo.app</a>
-        </div>
-        <p class="contact-note" data-contact-copy="note">Choose your email app, or copy our address. You&rsquo;ll be writing directly to Nivolo&rsquo;s developer.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="hv-close" aria-labelledby="close-title">
-    <div class="hv-close-stage">
-      <div class="hv-close-copy">
-        <h2 id="close-title" data-home-copy="closeTitle">Your first goal takes 30&nbsp;seconds.</h2>
-        <!-- assets/store.js upgrades this launch.html link when an App Store URL is available. -->
-        <a class="hv-cta btn-moonlit" data-store href="/launch"><span data-live="Download on the App Store" data-soon="Join the launch list">Join the launch list</span></a>
-        <p class="hv-note" data-home-copy="closeNote">Free &middot; No cloud account required</p>
-      </div>
-      <span class="phone"><img src="assets/screens/current-new-goal.webp?v=0fb37929feda" width="393" height="852" loading="lazy" alt="New Goal asks: What&rsquo;s your goal, Alex? Run my first 5K is typed in." /></span>
-    </div>
-  </section>
-
-  </main>
-
-  <footer class="home-footer" id="footer">
-    <div class="wrap">
-      <div class="footer-inner">
-        <p class="footer-tag">Habits that hold,<br /><em>even when you don&rsquo;t.</em></p>
-        <div class="footer-cols">
-          <div class="footer-col">
-            <h3>Nivolo</h3>
-            <a href="/#features">Features</a>
-            <a href="/collection">The collection</a>
-            <a href="/collection#flower-edition">The Flower Edition</a>
-            <a href="/collection#mythic-edition">The Mythic Edition</a>
-            <a href="/#pricing">Pricing</a>
-            <a href="/#faq">FAQ</a>
-          </div>
-          <div class="footer-col">
-            <h3>Help</h3>
-            <a href="#contact" data-contact-copy="contact">Contact us</a>
-            <a href="/support">Support</a>
-            <a href="/privacy">Privacy Policy</a>
-          </div>
-          <div class="footer-col">
-            <h3>Get it</h3>
-            <!-- assets/store.js upgrades this launch.html link when an App Store URL is available. -->
-            <a class="footer-download btn-moonlit" data-store href="/launch"><span data-live="App Store" data-soon="Join the launch list">Join the launch list</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
-            <a class="footer-domain" href="/">nivolo.app</a>
-          </div>
+          <!-- TODO: Confirm trial eligibility for each billing plan in App Store Connect before specifying which plans qualify. -->
+          <p class="fine" data-home-copy="trialNote">Nivolo Plus starts with a 7-day free trial. Cancel any time from your Apple ID settings.</p>
         </div>
       </div>
-      <div class="footer-base">
-        <span class="footer-mark">&copy; 2026 Nivolo<span class="motto" tabindex="0" title="Latin: little by little">paulatim<em>little by little</em></span></span>
-        <span>Free on iPhone &middot; No cloud account required</span>
-      </div>
+    </details>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2 data-home-copy="faqTitle">Good to know.</h2>
+    <details class="fold">
+      <summary data-home-copy="q1">Do I need an account?</summary>
+      <p data-home-copy="a1">No cloud account or password is required. The name and handle you choose make a local profile on your iPhone; they are not registered in a Nivolo user database.</p>
+    </details>
+    <details class="fold">
+      <summary data-site-copy="missedDayQuestion">What happens if I miss a day?</summary>
+      <p data-site-copy="missedDayAnswer">If you miss one day, Nivolo uses an available Streak Freeze when you return and shows which day it protected. Out of freezes? You can spend 150 earned Krill to cover yesterday, or continue without spending. You get a free freeze each week.</p>
+    </details>
+    <details class="fold">
+      <summary data-home-copy="q3">Is it really free?</summary>
+      <p data-home-copy="a3">Yes. The core habit tools are free and there are no ads. Everyone can unlock eight Flower Editions with earned Krill. Plus members can also unlock White Lotus, Tree Peony and Red Spider Lily with Krill. The nine Mythic Editions are also Plus-exclusive, at 900 Krill each. Plus adds AI planning and insights, double Krill, Deep-Sea, and a daily Streak Freeze.</p>
+    </details>
+    <details class="fold">
+      <summary data-site-copy="reminderQuestion">Can I choose when Nivolo reminds me?</summary>
+      <p data-site-copy="reminderAnswer">Yes. Set a daily check-in and separate weekly schedules for up to six goals. Nivolo stops reminders for a goal when you finish it. Manage notifications any time in Settings.</p>
+    </details>
+    <details class="fold">
+      <summary data-home-copy="q4">What languages does it support?</summary>
+      <p data-home-copy="a4">Nivolo supports 14 languages: English, Simplified Chinese, Spanish, French, German, Japanese, Brazilian Portuguese, Italian, Korean, Dutch, Indonesian, Vietnamese, Hindi, and Traditional Chinese. Pick yours during setup and switch any time in Settings.</p>
+    </details>
+    <details class="fold">
+      <summary data-home-copy="q5">Is there an Android version?</summary>
+      <p data-home-copy="a5">Not yet. Nivolo is iPhone-only for now.</p>
+    </details>
+    <details class="fold">
+      <summary data-home-copy="q6">What if I switch phones?</summary>
+      <p data-home-copy="a6">Your data is included in your standard iPhone backup, so restoring a backup to a new phone brings Nivolo with it.</p>
+    </details>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title" data-contact-copy="title">Questions or concerns?</h2>
+      <p class="body" data-contact-copy="body">Something not working, a question on your mind, or an idea to share? We’d love to hear from you.</p>
     </div>
-    <span class="footer-word" aria-hidden="true">nivolo</span>
-  </footer>
+    <div class="contact-actions">
+      <a class="btn btn--ghost" data-contact-email href="mailto:support@nivolo.app?subject=Nivolo%20%E2%80%94%20questions%20or%20concerns"><span data-contact-copy="send">Email us</span></a>
+      <a class="link" data-contact-email href="mailto:support@nivolo.app">support@nivolo.app</a>
+    </div>
+    <p class="fine" data-contact-copy="note">Choose your email app, or copy our address. You’ll be writing directly to Nivolo’s developer.</p>
+  </section>
 
-  <script>
-    // Reveal sections on scroll. A block with data-stagger lets its children
-    // arrive one after another: the number is the gap between them, in ms.
-    const reveals = [...document.querySelectorAll(".reveal")];
-    document.querySelectorAll(".reveal[data-stagger]").forEach((el) => {
-      const step = +el.dataset.stagger;
-      [...el.children].forEach((kid, i) => kid.style.setProperty("--d", i * step + "ms"));
-    });
+  <section class="end" aria-labelledby="close-title">
+    <div class="mascot" aria-hidden="true">
+      <span class="mascot-light"></span>
+      <span class="site-nivo" data-nivo data-demo-nivo id="endNivo"><svg viewBox="90 40 1120 1120"><image href="assets/nivo-body.webp?v=feather-flick-20261129" width="1254" height="1254"/></svg></span>
+    </div>
+    <h2 id="close-title" data-home-copy="closeTitle">Your first goal takes 30 seconds.</h2>
+    <!-- assets/store.js upgrades this launch link when an App Store URL is available. -->
+    <a class="btn" data-store href="/launch" id="endCta"><span data-live="Get the app" data-soon="Join the launch list" data-site-store-label>Join the launch list</span></a>
+    <p class="fine" data-home-copy="closeNote">Free · No cloud account required</p>
+  </section>
+</main>
 
-    const showReveal = (el) => el.classList.add("in");
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          showReveal(entry.target);
-          io.unobserve(entry.target);
-        });
-      }, { rootMargin: "0px 0px 12% 0px" });
-      reveals.forEach((el) => io.observe(el));
+<footer class="foot">
+  <span>© 2026 Nivolo · <i lang="la">paulatim</i>, <span data-home-copy="motto">little by little</span></span>
+  <nav aria-label="Footer" data-home-label="footer">
+    <a href="/collection" data-home-copy="footCollection">The collection</a>
+    <a href="/collection#flower-edition" data-home-copy="footFlower">The Flower Edition</a>
+    <a href="/collection#mythic-edition" data-home-copy="footMythic">The Mythic Edition</a>
+    <a href="/support" data-site-copy="navSupport">Support</a>
+    <a href="/privacy" data-home-copy="footPrivacy">Privacy Policy</a>
+    <a href="#contact" data-contact-copy="contact">Contact us</a>
+  </nav>
+</footer>
 
-      // Keep fast jumps visible, but read all geometry before revealing any
-      // section, and do at most one pass per display frame.
-      let revealFrame = 0;
-      const showCurrentViewport = () => {
-        revealFrame = 0;
-        const visible = reveals.filter((el) => {
-          if (el.classList.contains("in")) return false;
-          const rect = el.getBoundingClientRect();
-          return rect.top < innerHeight * 1.12 && rect.bottom > -80;
-        });
-        visible.forEach((el) => {
-          showReveal(el);
-          io.unobserve(el);
-        });
-      };
-      const queueReveal = () => { if (!revealFrame) revealFrame = requestAnimationFrame(showCurrentViewport); };
-      addEventListener("scroll", queueReveal, { passive: true });
-      addEventListener("resize", queueReveal, { passive: true });
-      requestAnimationFrame(showCurrentViewport);
-    } else {
-      reveals.forEach(showReveal);
-    }
-
-    // Responsive images and the icon stage change the page height after
-    // first paint. Re-apply deep links once the layout has settled.
-    const settleHash = () => {
-      if (!location.hash) return;
-      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (target) {
-        let node = target;
-        while (node) { if (node.tagName === "DETAILS") node.open = true; node = node.parentElement; }
-        target.scrollIntoView({ block: "start" });
-      }
-    };
-    addEventListener("hashchange", settleHash);
-    addEventListener("load", () => {
-      settleHash();
-      setTimeout(settleHash, 500);
-    });
-  </script>
-  <!-- No ?v= on purpose: this is the one file edited at launch, and it should be the only edit. -->
-  <script src="assets/store.js" defer></script>
-  <script src="assets/home.js?v=product-home-20261208" defer></script>
-  <script src="assets/contact.js?v=3" defer></script>
-  <script src="assets/app-opals.js?v=7f46e0e94455" defer></script>
-  <script src="assets/editorial-concept.js?v=724759b2aa4d" defer></script>
-  <script src="assets/plus/dive/site.js?v=feather-flick-20261129" defer></script>
-  <script type="module" src="assets/nivo.js?v=love-letter-20261207"></script>
+<!-- No ?v= on purpose: this is the one file edited at launch, and it should be the only edit. -->
+<script src="assets/store.js" defer></script>
+<script src="assets/home-night.js?v=night-home-20261208" defer></script>
+<script src="assets/contact.js?v=3" defer></script>
+<script src="assets/app-opals.js?v=7f46e0e94455" defer></script>
+<script src="assets/editorial-concept.js?v=724759b2aa4d" defer></script>
+<script type="module" src="assets/nivo.js?v=love-letter-20261207"></script>
 </body>
 </html>
