@@ -29,7 +29,6 @@
     ["party", "Party"],
     ["ghost", "Ghost"],
     ["glitch", "Glitch"],
-    ["melting", "Emberkeeper"],
     ["sick", "Sick Day"],
     ["snowy", "Snowy"],
     ["bored", "Bored"],

@@ -1,9 +1,9 @@
-import { accentPose } from './edition-motion.js?v=1';
+import { accentPose } from './edition-motion.js?v=weather-20261208';
 import { myths } from './mythic-catalog.js?v=mythic-tide-20261203';
-import { makeMyth } from './mythic-art.js?v=mythic-tide-20261203';
+import { makeMyth } from './mythic-art.js?v=weather-20261208';
 import { idleAt, neutralPose } from './nivo-rig.js?v=feather-flick-20261129';
 
-import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=love-letter-20261207';
+import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=weather-20261208';
 import { withLightweightIdle } from './nivo-idle.js?v=steadier-deepsea-glow-20261203';
 import { makeFlower, flowers } from './flower-art.js?v=art-20261202';
 
