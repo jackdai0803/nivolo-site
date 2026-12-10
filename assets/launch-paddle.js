@@ -1,11 +1,16 @@
 import { accentPose } from './edition-motion.js?v=weather-20261208';
-import { myths } from './mythic-catalog.js?v=mythic-tide-20261203';
-import { makeMyth } from './mythic-art.js?v=weather-20261208';
 import { idleAt, neutralPose } from './nivo-rig.js?v=feather-flick-20261129';
 
 import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=weather-20261208';
 import { withLightweightIdle } from './nivo-idle.js?v=nivo-rim-20261209';
-import { makeFlower, flowers } from './flower-art.js?v=art-20261202';
+
+// The flower and mythic looks come after all the hero looks, so their art (most of this page's
+// script) is fetched once the page is idle rather than with the first paint.
+const loadExtras = () => Promise.all([
+  import('./mythic-catalog.js?v=mythic-tide-20261203'),
+  import('./mythic-art.js?v=weather-20261208'),
+  import('./flower-art.js?v=art-20261202'),
+]).then(([{ myths }, { makeMyth }, { makeFlower, flowers }]) => ({ myths, makeMyth, makeFlower, flowers }));
 
 // The launch page owns this rig so the flipper and its paddle share one motion.
 const container = document.querySelector('[data-launch-nivo]');
@@ -17,7 +22,21 @@ if (container && card) {
   const t = key => strings[document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'][key];
   container.setAttribute('aria-label', t('transform'));
   container.replaceChildren();
-  const looks = [...heroLooks, ...flowers, ...myths, { id: 'early-supporter' }];
+  let looks = [...heroLooks];
+  let extras = null;
+  let extrasLoading = null;
+  const whenExtras = () => extrasLoading ||= loadExtras()
+    // If the art cannot be fetched, the cycle goes on without the flower and mythic looks.
+    .catch(() => ({ myths: [], flowers: [] }))
+    .then(loaded => {
+      extras = loaded;
+      looks = [...heroLooks, ...loaded.flowers, ...loaded.myths, { id: 'early-supporter' }];
+    });
+  const idle = window.requestIdleCallback || (callback => setTimeout(callback, 1200));
+  // They are first needed about 97 s in, so wait a few seconds after load before fetching.
+  const fetchWhenIdle = () => setTimeout(() => idle(() => whenExtras(), { timeout: 4000 }), 3000);
+  if (document.readyState === 'complete') fetchWhenIdle();
+  else window.addEventListener('load', fetchWhenIdle, { once: true });
   const characters = new Map();
   function mount(index) {
     if (characters.has(index)) return characters.get(index);
@@ -28,10 +47,10 @@ if (container && card) {
     layer.style.opacity = '0';
     layer.dataset.look = look;
     container.append(layer);
-    const flower = flowers.find(item => item.id === look);
-    const flowerRig = flower && makeFlower(layer, flower, `launch-nivo-${look}`);
-    const myth = myths.find(item => item.id === look);
-    const mythRig = myth && makeMyth(layer, myth, `launch-nivo-${look}`);
+    const flower = extras?.flowers.find(item => item.id === look);
+    const flowerRig = flower && extras.makeFlower(layer, flower, `launch-nivo-${look}`);
+    const myth = extras?.myths.find(item => item.id === look);
+    const mythRig = myth && extras.makeMyth(layer, myth, `launch-nivo-${look}`);
     const sourceRig = mythRig ? { render: pose => mythRig.render(pose, pose.skinTimeMs, pose.skinMotion) } : flowerRig
       ? { render: pose => flowerRig.render(pose, pose.skinTimeMs, pose.skinMotion) }
       : makeClassicSkin(layer, looks[index], `launch-nivo-${look}`);
@@ -81,6 +100,9 @@ if (container && card) {
       const cycle = HOLD_MS + CHANGE_MS;
       const before = Math.floor(clock / cycle);
       clock += delta * direction;
+      // Hold on the last hero look until the flower and mythic art has arrived.
+      const lastHeroHold = (heroLooks.length - 1) * cycle + HOLD_MS;
+      if (!extras && clock > lastHeroHold) { clock = lastHeroHold; whenExtras(); }
       if (direction < 0 && clock % cycle <= HOLD_MS) {
         clock = before * cycle;
         direction = 1;
@@ -151,9 +173,13 @@ if (container && card) {
       frame = requestAnimationFrame(render);
     }
   }
-  container.addEventListener('click', () => {
+  container.addEventListener('click', function change() {
     if (!artworkReady) return;
     const cycle = HOLD_MS + CHANGE_MS;
+    if (preference.matches && !extras && looks.findIndex(look => look.id === appearance) === heroLooks.length - 1) {
+      whenExtras().then(change);
+      return;
+    }
     if (preference.matches) {
       appearance = looks[(looks.findIndex(look => look.id === appearance) + 1) % looks.length].id;
       container.dataset.nivoAppearance = appearance;

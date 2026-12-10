@@ -144,8 +144,42 @@ async function handleLaunchSignup(request, env, ctx) {
   return useJson ? json({ ok: true }) : redirectToForm(request, "joined");
 }
 
+// Fingerprinted files (any URL with ?v=) change their URL whenever they change, so browsers may keep them.
+// Pages, sitemap.xml, robots.txt and the manifest keep the asset service's max-age=0, must-revalidate.
+// TODO(jack): T5. The unversioned assets (app-icon.png, fonts, krill-*.webp, store.js, …) still revalidate.
+// Options: (a) add ?v= to every reference so they can be immutable; (b) a moderate TTL such as
+// max-age=86400, stale-while-revalidate=604800; (c) leave them as they are. Also, home-night.js loads
+// nivo-skins.js?v=love-letter-20261207 while the module graph uses ?v=weather-20261208: one file, two caches.
+const IMMUTABLE = "public, max-age=31536000, immutable";
+// TODO(jack): T6. No Content-Security-Policy yet, and HSTS has no includeSubDomains/preload: both wait on
+// your choice (see the PR). Each page has one inline script and inline style attributes.
+const SECURITY_HEADERS = {
+  "Strict-Transport-Security": "max-age=31536000",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "DENY",
+};
+
+function withSiteHeaders(response, url) {
+  // Redirects and asset responses have immutable headers; copy before changing them.
+  const result = new Response(response.body, response);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) result.headers.set(name, value);
+  const type = result.headers.get("Content-Type") || "";
+  const html = /^text\/html\b/i.test(type);
+  if (html && !/charset=/i.test(type)) result.headers.set("Content-Type", "text/html; charset=utf-8");
+  if (!html && url.searchParams.has("v") && !url.pathname.startsWith("/api/") && (result.status === 200 || result.status === 304)) {
+    result.headers.set("Cache-Control", IMMUTABLE);
+  }
+  return result;
+}
+
 export default {
   async fetch(request, env, ctx) {
+    return withSiteHeaders(await handle(request, env, ctx), new URL(request.url));
+  },
+};
+
+async function handle(request, env, ctx) {
     if (env.SITE_OFFLINE === "true") return offlineResponse(request);
     const url = new URL(request.url);
     // Consolidate the public aliases without redirecting local/private previews.
@@ -185,5 +219,4 @@ export default {
       return handleLaunchSignup(request, env, ctx);
     }
     return env.ASSETS.fetch(request);
-  },
-};
+}
