@@ -144,8 +144,32 @@ async function handleLaunchSignup(request, env, ctx) {
   return useJson ? json({ ok: true }) : redirectToForm(request, "joined");
 }
 
+// TODO(jack): T6. No Content-Security-Policy yet, and HSTS has no includeSubDomains/preload: both wait on
+// your choice (see the PR). Each page has one inline script and inline style attributes.
+const SECURITY_HEADERS = {
+  "Strict-Transport-Security": "max-age=31536000",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "DENY",
+};
+
+function withSiteHeaders(response) {
+  // Redirects and asset responses have immutable headers; copy before changing them.
+  const result = new Response(response.body, response);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) result.headers.set(name, value);
+  const type = result.headers.get("Content-Type") || "";
+  const html = /^text\/html\b/i.test(type);
+  if (html && !/charset=/i.test(type)) result.headers.set("Content-Type", "text/html; charset=utf-8");
+  return result;
+}
+
 export default {
   async fetch(request, env, ctx) {
+    return withSiteHeaders(await handle(request, env, ctx));
+  },
+};
+
+async function handle(request, env, ctx) {
     if (env.SITE_OFFLINE === "true") return offlineResponse(request);
     const url = new URL(request.url);
     // Consolidate the public aliases without redirecting local/private previews.
@@ -185,5 +209,4 @@ export default {
       return handleLaunchSignup(request, env, ctx);
     }
     return env.ASSETS.fetch(request);
-  },
-};
+}
