@@ -69,7 +69,7 @@
     plusFoot: '先免费试用 7 天，可随时取消。',
     includedTitle: '查看全部包含的内容', includedFree: '免费版还包含', includedPlus: 'Nivolo Plus 还有',
     inc1: '奖杯架和本季回顾，每一季都有', inc2: '永远没有广告',
-    inc3: '三款 Plus 专属花卉，使用磷虾解锁', inc4: '九款 Plus 专属神话外观，使用磷虾解锁',
+    inc3: '三款 Plus 专属花卉，使用磷虾解锁', inc4: '九款 Plus 专属神话系列，使用磷虾解锁',
     trialNote: 'Nivolo Plus 先免费试用 7 天。可随时在 Apple ID 设置中取消。',
     faqTitle: '值得知道的事。',
     q1: '需要注册账户吗？',
