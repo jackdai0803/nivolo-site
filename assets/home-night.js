@@ -181,6 +181,18 @@
     document.querySelectorAll('[data-each] > li').forEach((li) => li.classList.add('in'));
   }
 
+  // ── Deep-Sea Nivo on the Plus card ──
+  // His sprite strip is a large image, so it is fetched when the card is close.
+  document.querySelectorAll('.dive').forEach((dive) => {
+    if (!('IntersectionObserver' in window)) return dive.classList.add('is-near');
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      dive.classList.add('is-near');
+      near.disconnect();
+    }, { rootMargin: '1200px 0px' });
+    near.observe(dive);
+  });
+
   // ── Log today's action: Nivo leaves a footprint ──
   const thread = document.getElementById('thread');
   const log = document.getElementById('log');

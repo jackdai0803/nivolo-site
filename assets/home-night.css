@@ -225,10 +225,12 @@ button.cut:hover { transform: translateY(-7px); }
   filter: blur(7px); mask-image: linear-gradient(#000, transparent 78%); animation: rays 13s ease-in-out infinite alternate; }
 @keyframes rays { to { transform: rotate(5deg); } }
 .dive { position: absolute; top: clamp(-74px, -5vw, -52px); right: clamp(10px, 2.4vw, 30px); width: clamp(150px, 15vw, 190px); aspect-ratio: 1; pointer-events: none;
-  background: url("deepsea-idle.webp") 0 0 / 900% 100% no-repeat; filter: drop-shadow(0 0 26px rgba(70, 150, 255, .6));
+  background: 0 0 / 900% 100% no-repeat; filter: drop-shadow(0 0 26px rgba(70, 150, 255, .6));
   animation: blink 5.5s infinite, bob 6.5s ease-in-out infinite; transition: opacity .9s ease .2s, translate 1.4s var(--out) .2s; }
 @keyframes blink { 0%, 82% { background-position-x: 0%; animation-timing-function: steps(9); } 100% { background-position-x: 112.5%; } }
 @keyframes bob { 50% { transform: translateY(-9px) rotate(-2deg); } }
+/* The 9-frame strip is large; home-night.js adds .is-near when the Plus card is close. */
+.dive.is-near { background-image: url("deepsea-idle.webp"); }
 .js .plan--plus:not(.is-in) .dive { opacity: 0; translate: 0 46px; }
 .btn--deep { background: rgba(143, 211, 255, .14); color: #EEF8FF; border: 1px solid rgba(143, 211, 255, .4); box-shadow: none; }
 .btn--deep:hover { background: rgba(143, 211, 255, .24); box-shadow: 0 16px 40px -16px rgba(93, 184, 227, .7); }
