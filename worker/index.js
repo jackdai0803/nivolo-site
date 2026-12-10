@@ -149,8 +149,23 @@ async function handleLaunchSignup(request, env, ctx) {
 // give a changed file a new ?v= everywhere it is referenced, including ES-module imports, or visitors keep the old one.
 // Pages, sitemap.xml, robots.txt and the manifest keep the asset service's max-age=0, must-revalidate.
 const IMMUTABLE = "public, max-age=31536000, immutable";
-// TODO(jack): T6. No Content-Security-Policy yet, and HSTS has no includeSubDomains/preload: both wait on
-// your choice (see the PR). Each page has one inline script and inline style attributes.
+// Report-only for now: browsers log violations to the console and block nothing. Once pages show none,
+// rename the header to Content-Security-Policy to enforce it. The hash is the one inline script every page
+// carries (the prefers-reduced-motion / ?still=1 class toggle); change it if that script changes.
+// No report-uri: collecting reports from visitors would be data collection the privacy policy rules out.
+// HSTS stays without includeSubDomains/preload until every subdomain is confirmed HTTPS-only.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'sha256-Acy29Q39QGW7rm8OEIRLCX8Zu9JNZGQlVfqa6IwZc9w='",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
 const SECURITY_HEADERS = {
   "Strict-Transport-Security": "max-age=31536000",
   "X-Content-Type-Options": "nosniff",
@@ -165,6 +180,7 @@ function withSiteHeaders(response, url) {
   const type = result.headers.get("Content-Type") || "";
   const html = /^text\/html\b/i.test(type);
   if (html && !/charset=/i.test(type)) result.headers.set("Content-Type", "text/html; charset=utf-8");
+  if (html) result.headers.set("Content-Security-Policy-Report-Only", CSP);
   if (!html && url.searchParams.has("v") && !url.pathname.startsWith("/api/") && (result.status === 200 || result.status === 304)) {
     result.headers.set("Cache-Control", IMMUTABLE);
   }
