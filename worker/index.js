@@ -144,12 +144,10 @@ async function handleLaunchSignup(request, env, ctx) {
   return useJson ? json({ ok: true }) : redirectToForm(request, "joined");
 }
 
-// Fingerprinted files (any URL with ?v=) change their URL whenever they change, so browsers may keep them.
+// Fingerprinted files (any URL with ?v=) change their URL whenever they change, so browsers may keep them
+// for a year. Every page asset is referenced with ?v= (the first 12 hex digits of its SHA-256, or a dated tag):
+// give a changed file a new ?v= everywhere it is referenced, including ES-module imports, or visitors keep the old one.
 // Pages, sitemap.xml, robots.txt and the manifest keep the asset service's max-age=0, must-revalidate.
-// TODO(jack): T5. The unversioned assets (app-icon.png, fonts, krill-*.webp, store.js, …) still revalidate.
-// Options: (a) add ?v= to every reference so they can be immutable; (b) a moderate TTL such as
-// max-age=86400, stale-while-revalidate=604800; (c) leave them as they are. Also, home-night.js loads
-// nivo-skins.js?v=love-letter-20261207 while the module graph uses ?v=weather-20261208: one file, two caches.
 const IMMUTABLE = "public, max-age=31536000, immutable";
 // TODO(jack): T6. No Content-Security-Policy yet, and HSTS has no includeSubDomains/preload: both wait on
 // your choice (see the PR). Each page has one inline script and inline style attributes.

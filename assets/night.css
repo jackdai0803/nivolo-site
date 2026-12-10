@@ -125,7 +125,7 @@ h2 { font-size: clamp(2rem, 4.3vw, 3.4rem); line-height: 1.04; }
 .phone::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: url("iphone16-frame.svg?v=3") center / 100% 100% no-repeat; }
 .phone > img {
   position: absolute; z-index: 1; left: 4.5455%; top: 1.4885%; width: 90.909%; height: 97.023%; max-width: none; object-fit: cover; background: #000;
-  -webkit-mask: url("device-iphone16-screen-mask.svg") center / 100% 100% no-repeat; mask: url("device-iphone16-screen-mask.svg") center / 100% 100% no-repeat;
+  -webkit-mask: url("device-iphone16-screen-mask.svg?v=c77f1b1506b0") center / 100% 100% no-repeat; mask: url("device-iphone16-screen-mask.svg?v=c77f1b1506b0") center / 100% 100% no-repeat;
 }
 
 /* ---------- a line that opens ---------- */

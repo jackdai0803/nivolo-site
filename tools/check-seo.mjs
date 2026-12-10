@@ -20,7 +20,7 @@ function checkPage(html, path) {
   assert.equal(meta(html, 'description'), meta(html, 'og:description'));
   assert.equal(meta(html, 'description'), meta(html, 'twitter:description'));
   assert.ok(meta(html, 'description')?.length > 50);
-  assert.equal(meta(html, 'og:image'), 'https://nivolo.app/assets/og-image-nivo.png');
+  assert.equal(meta(html, 'og:image'), 'https://nivolo.app/assets/og-image-nivo.png?v=7e3f3d073b47');
   assert.equal(meta(html, 'twitter:image'), meta(html, 'og:image'));
   assert.equal(meta(html, 'robots'), 'index, follow, max-image-preview:large');
   assert.equal((html.match(/<h1\b/g) || []).length, 1, 'one main page heading');
@@ -148,7 +148,7 @@ if (process.argv.includes('--live')) {
       const location = headers.match(/\nlocation: ([^\r\n]+)/i)?.[1];
       assert.equal(new URL(location, url).href, target);
     }
-    assert.match(fetchPublic('https://nivolo.app/assets/og-image-nivo.png').headers, /^HTTP\/\S+ 200/);
+    assert.match(fetchPublic('https://nivolo.app/assets/og-image-nivo.png?v=7e3f3d073b47').headers, /^HTTP\/\S+ 200/);
     assert.match(fetchPublic('https://nivolo.app/seo-check-nonexistent').headers, /^HTTP\/\S+ 404/);
   });
 }

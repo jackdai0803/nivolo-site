@@ -11,7 +11,7 @@
   const pick = (pair) => pair[zh ? 1 : 0];
   const still = !root.classList.contains('js');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const skinsUrl = new URL('nivo-skins.js?v=love-letter-20261207', document.currentScript.src).href;
+  const skinsUrl = new URL('nivo-skins.js?v=weather-20261208', document.currentScript.src).href;
 
   // Wording follows the app's own Simplified Chinese (磷虾, 脚印, 连续冻结, 宝石).
   const zhCopy = {
