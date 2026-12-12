@@ -66,7 +66,7 @@
 
   <main id="main" tabindex="-1" class="sheet">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 5, 2026 · Applies to the Nivolo iOS app and nivolo.app</p>
+    <p class="updated">Last updated: December 12, 2026 · Applies to the Nivolo iOS app and nivolo.app</p>
 
     <p class="lede">Nivolo is a habit and goal app built to be private by default. It has no cloud account system, analytics, advertising, or trackers. Almost everything you create lives only on your iPhone. This policy explains the exceptions in detail — what leaves your device, when, who processes it, how long it is kept, and what you can ask us to do about it.</p>
 
@@ -173,7 +173,7 @@
     <p>Friends is optional and starts only when you open the Friends screen. The app then sends a small public profile to our Cloudflare server: your display name, the Nivo look you use, your level, current and best streak, goals completed, Krill earned and how many actions you logged on each day this week. Never your goals, steps or action text. The server gives you a random six-character friend code and keeps the profile, the code and your friend list against a SHA-256 hash of your random installation ID. Friends you add can see that profile.</p>
     <p>You can send text messages and hearts to people on your friend list. Our server stores each message's text, time and heart, plus how far each of you has read, so the other person can see it and you can see "Seen". Each conversation keeps its latest 500 messages. A short word filter masks some offensive words before a message is saved. Messages are not end-to-end encrypted; they travel over HTTPS and are stored on Cloudflare. We do not read them unless one of you reports the conversation.</p>
     <p>Removing or blocking a friend deletes your conversation with them from our server, and a blocked person cannot message you or add you again. If you report someone, they are blocked too, and a copy of your last 30 messages with them, both friend codes and display names, and the reason you chose is emailed to our support inbox and kept on our server so we can review it. Resetting the app erases your Friends profile, friend list, blocks and conversations from our server.</p>
-    <p>If you allow notifications, the app gives our server your iPhone's push token so it can tell you about new messages. Each alert is sent through Apple Push Notification service and shows the sender's display name and the start of the message. You can turn message alerts off in Settings › Notifications in the app, or for Nivolo in iPhone Settings; turning them off removes the token from our server.</p>
+    <p>If you allow notifications, the app gives our server your iPhone's push token so it can tell you when a friend sends a message, likes one of yours for the first time, or adds you. Each alert is sent through Apple Push Notification service and shows your friend's display name and, for messages and likes, the start of the message. You can turn message alerts off in Settings › Notifications in the app, or for Nivolo in iPhone Settings; turning them off removes the token from our server.</p>
 
     <p class="note">If a future version of the app adds a feature that transmits anything else, this policy will be updated before that version ships.</p>
 
@@ -223,19 +223,21 @@
       <li>No analytics SDK, no attribution SDK, no advertising SDK, no ad network.</li>
       <li>No tracking across other apps or websites, and no use of the advertising identifier (IDFA). Nivolo will never show you an App Tracking Transparency prompt because it does not track.</li>
       <li>No sale or sharing of personal information, and no targeted advertising.</li>
-      <li>No access to your location, contacts, photos, microphone, camera, calendar, or Health data.</li>
+      <li>No access to your location, contacts, microphone, calendar, or Health data. The camera is used only to scan a friend's code, and Nivolo sees only a photo you pick (<a href="#permissions">section 6</a>).</li>
       <li>No profile-building, scoring, or automated decision-making that produces legal or similarly significant effects.</li>
       <li>No newsletter or ongoing email marketing. The launch list receives one launch message; support email is used only to answer you.</li>
     </ul>
 
     <h2 id="permissions" class="anchor">6. Permissions the app requests</h2>
     <p><strong>Notifications.</strong> If you allow them, Nivolo schedules habit reminders, evening streak check-ins, and progress alerts on your device using iOS. Habit reminders can show the name of a goal. Your iPhone notification settings control whether it appears on your Lock Screen. Nivolo builds these reminders on your phone. You can change or turn them off in Nivolo or iOS Settings.</p>
-    <p><strong>Motion.</strong> Nivolo reads device motion so that falling pebbles and other on-screen elements react when you tilt your phone. Motion data is used only to animate the current screen; it is never recorded, stored, or transmitted. Declining this permission simply makes those animations static.</p>
+    <p><strong>Camera.</strong> Nivolo asks for the camera only when you choose to scan a friend's code. The code is read on your iPhone; the camera picture is never saved or sent. You can say no and type the code instead.</p>
+    <p><strong>Photos.</strong> If you choose a profile photo, Apple's photo picker gives Nivolo only the one you pick. Nivolo does not ask for access to your photo library.</p>
     <p><strong>Home-screen widgets.</strong> Nivolo shares your streak, recent active and protected days, and the titles of your current goal and step with its widgets through a container on your device. This widget data stays on your device.</p>
     <p><strong>Rating prompt.</strong> The app may occasionally ask you to rate it using Apple's standard review prompt. Apple handles that entirely; we receive no information about whether or how you responded.</p>
 
     <h2 id="purchases" class="anchor">7. Purchases and memberships</h2>
     <p>All in-app purchases and subscriptions are processed by Apple through your Apple ID. We never see or handle your name, card number or billing address. The app receives subscription details from Apple to unlock Plus features. When a Plus member uses an AI plan or receives a weekly AI insight, the app sends Apple's signed subscription record to our server for verification, as described in section 3; the server does not keep the record.</p>
+    <p><strong>Krill packs</strong> are one-time purchases that add Krill to your balance. Nivolo keeps a record of each pack on your iPhone, with Apple's transaction identifier, the pack and the date, so it is added only once and can be taken back if Apple refunds it. This record is not sent to our server. Packs are used up like any other Krill, so Restore purchase does not bring them back.</p>
     <p>Restoring purchases uses your Apple ID through Apple's servers. Managing or cancelling a subscription happens in your Apple ID settings, not with us. Refunds are handled by Apple.</p>
 
     <h2 id="retention" class="anchor">8. How long data is kept</h2>
@@ -272,7 +274,7 @@
     <ul>
       <li><strong>Performance of a contract</strong> — sending your goal text to generate the plan you asked for, and confirming and delivering the Nivolo Plus features you paid for.</li>
       <li><strong>Legitimate interests</strong> — keeping the AI server available and preventing abuse and runaway costs through rate limiting and fair-use counters, using the least identifying methods we could find (a random ID, and counters on IP address and transaction identifier that expire within days).</li>
-      <li><strong>Consent</strong> — notifications and motion access, each of which you grant through an iOS prompt, and the separate website launch list when you choose to submit your email. You can withdraw at any time without losing the rest of the app.</li>
+      <li><strong>Consent</strong> — notifications and camera access, each of which you grant through an iOS prompt, and the separate website launch list when you choose to submit your email. You can withdraw at any time without losing the rest of the app.</li>
       <li><strong>Legal obligation</strong> — where we are required to retain or disclose information by law.</li>
     </ul>
 
@@ -286,7 +288,7 @@
       <li><strong>Correction</strong> — you can edit or remove app profile details directly in the app; email us to correct a launch-list address.</li>
       <li><strong>Deletion</strong> — in versions with profile deletion, Profile → Settings → Privacy → Delete my data lets you permanently erase the current local profile and its history after confirmation. Other local profiles and Apple subscriptions are kept. Deleting the app removes its local storage. Email us from a launch-list address to have that record deleted. Our fair-use counters are keyed to a random ID, an IP address or a transaction identifier that we cannot link to you; most expire within days.</li>
       <li><strong>Objection and restriction</strong> — you can avoid sending goal text by not requesting an AI plan. A paid Early Supporter check sends an Apple-signed purchase record with an authenticated random app ID. Apple can also send signed payment notifications directly. Eligible Plus members receive automatic weekly AI insights, and there is currently no separate in-app switch for them. Contact us to discuss an objection or restriction request.</li>
-      <li><strong>Withdrawing consent</strong> — turn off notifications or motion access in iOS Settings, or ask us to remove your launch-list email, at any time.</li>
+      <li><strong>Withdrawing consent</strong> — turn off notifications or camera access in iOS Settings, or ask us to remove your launch-list email, at any time.</li>
       <li><strong>Complaint</strong> — you may lodge a complaint with your local data protection authority. We would appreciate the chance to address it first.</li>
     </ul>
     <p>Email <a href="mailto:support@nivolo.app">support@nivolo.app</a> to exercise any of these rights and we will respond within 30 days. For a launch-list request, write from the address you submitted so we can locate it safely.</p>
