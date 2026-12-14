@@ -1,3 +1,4 @@
+import { applyMidnightMascot, hasPublishedLook } from './midnight-mascot.js';
 import { accentPose } from './edition-motion.js?v=weather-20261208';
 import { idleAt, neutralPose } from './nivo-rig.js?v=feather-flick-20261129';
 
@@ -22,7 +23,7 @@ if (container && card) {
   const t = key => strings[document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'][key];
   container.setAttribute('aria-label', t('transform'));
   container.replaceChildren();
-  let looks = [...heroLooks];
+  let looks = heroLooks.filter(hasPublishedLook);
   let extras = null;
   let extrasLoading = null;
   const whenExtras = () => extrasLoading ||= loadExtras()
@@ -30,7 +31,7 @@ if (container && card) {
     .catch(() => ({ myths: [], flowers: [] }))
     .then(loaded => {
       extras = loaded;
-      looks = [...heroLooks, ...loaded.flowers, ...loaded.myths, { id: 'early-supporter' }];
+      looks = [...heroLooks, ...loaded.flowers, ...loaded.myths, { id: 'early-supporter' }].filter(hasPublishedLook);
     });
   const idle = window.requestIdleCallback || (callback => setTimeout(callback, 1200));
   // They are first needed about 97 s in, so wait a few seconds after load before fetching.
@@ -55,6 +56,7 @@ if (container && card) {
       ? { render: pose => flowerRig.render(pose, pose.skinTimeMs, pose.skinMotion) }
       : makeClassicSkin(layer, looks[index], `launch-nivo-${look}`);
     const rig = withLightweightIdle(sourceRig, layer, look);
+    applyMidnightMascot(layer, look);
     const wing = layer.querySelector('[data-part="right-flipper"]');
     wing.insertAdjacentHTML('afterbegin', `<g data-launch-paddle opacity="0" aria-hidden="true">
       <rect x="1024" y="524" width="30" height="330" rx="15" fill="#e0c99f"/>
@@ -101,7 +103,7 @@ if (container && card) {
       const before = Math.floor(clock / cycle);
       clock += delta * direction;
       // Hold on the last hero look until the flower and mythic art has arrived.
-      const lastHeroHold = (heroLooks.length - 1) * cycle + HOLD_MS;
+      const lastHeroHold = (looks.length - 1) * cycle + HOLD_MS;
       if (!extras && clock > lastHeroHold) { clock = lastHeroHold; whenExtras(); }
       if (direction < 0 && clock % cycle <= HOLD_MS) {
         clock = before * cycle;
@@ -176,7 +178,7 @@ if (container && card) {
   container.addEventListener('click', function change() {
     if (!artworkReady) return;
     const cycle = HOLD_MS + CHANGE_MS;
-    if (preference.matches && !extras && looks.findIndex(look => look.id === appearance) === heroLooks.length - 1) {
+    if (preference.matches && !extras && looks.findIndex(look => look.id === appearance) === looks.length - 1) {
       whenExtras().then(change);
       return;
     }

@@ -1,3 +1,4 @@
+import { applyMidnightMascot, hasPublishedLook } from './midnight-mascot.js';
 import { accentPose } from './edition-motion.js?v=weather-20261208';
 import { createRig, idleAt, neutralPose, smallWinAt, celebrationAt, SMALL_WIN_MS, CELEBRATION_MS } from './nivo-rig.js?v=feather-flick-20261129';
 import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=weather-20261208';
@@ -81,7 +82,7 @@ document.querySelectorAll('[data-nivo]').forEach((container, index) => {
   const deepSea = container.dataset.nivoAppearance === 'deepsea';
   const autoCycle = container.hasAttribute('data-nivo-cycle');
   const demoNivo = container.hasAttribute('data-demo-nivo');
-  const looks = autoCycle ? heroLooks : [{ id: deepSea ? 'deepsea' : 'classic', name: 'Nivo' }];
+  const looks = autoCycle ? heroLooks.filter(hasPublishedLook) : [{ id: deepSea ? 'deepsea' : 'classic', name: 'Nivo' }];
   if (autoCycle) container.replaceChildren();
   const characters = new Map();
   const mount = (lookIndex) => {
@@ -97,6 +98,7 @@ document.querySelectorAll('[data-nivo]').forEach((container, index) => {
       ? makeClassicSkin(layer, look, `site-nivo-${index}-${look.id}`)
       : createRig(layer, artwork, `site-nivo-${index}-${look.id}`, 'Nivo', look.id);
     const rig = withLightweightIdle(sourceRig, layer, look.id);
+    applyMidnightMascot(layer, look.id);
     const character = { look, layer, rig, startedAt: 0, opacity: lookIndex === 0 ? 1 : 0, from: 0 };
     characters.set(lookIndex, character);
     return character;
