@@ -318,42 +318,14 @@ function applyJade(svg, uid) {
 	horns.dataset.jadeHorns = "";
 	horns.innerHTML = `<g transform="translate(414 369) rotate(-27) scale(1.22)">${jadeHorns(uid + "-left")}</g>
     <g transform="translate(833 315) rotate(32) scale(1.22)">${jadeHorns(uid + "-right")}</g>`;
-	const tailPath = (bend) => `M344 905
-    C359 931 356 950 332 966
-    C296 990 238 998 210 979
-    C189 965 180 ${945 + bend} 195 ${938 + bend}
-    C208 ${931 + bend} 220 ${947 + bend} 211 ${960 + bend}
-    C241 ${946 + bend} 228 ${913 + bend} 202 ${913 + bend}
-    C160 ${910 + bend} 139 ${946 + bend} 153 987
-    C171 1043 254 1065 360 1083
-    C466 1101 582 1115 688 1084
-    C794 1053 897 981 938 905Z`;
-	const clip = document.createElementNS(NS, "clipPath");
-	clip.id = `${uid}-upper-outline`;
-	clip.innerHTML = "<rect width=\"1254\" height=\"907\"/>";
-	svg.querySelector("defs").append(clip);
-	svg.querySelector(`[id="${uid}-coat-silhouette"] use`).setAttribute("clip-path", `url(#${clip.id})`);
-	const paths = [];
-	for (const suffix of [
-		"coat-silhouette",
-		"plumage-mask",
-		"body-mask"
-	]) {
-		const path = document.createElementNS(NS, "path");
-		path.setAttribute("fill", "white");
-		path.setAttribute("d", tailPath(0));
-		path.dataset.jadeTail = suffix;
-		svg.querySelector(`[id="${uid}-${suffix}"]`).append(path);
-		paths.push(path);
-	}
-	markings.insertAdjacentHTML("beforeend", `<ellipse cx="255" cy="1020" rx="150" ry="82" fill="url(#${uid}-cloud)" opacity=".45"/>
-    <path d="M180 1001Q209 1031 253 1038M264 1040l13 2" fill="none" stroke="#e4efcc" stroke-width="6" stroke-linecap="round" opacity=".58"/>
-    <g fill="none" stroke="#d9e8ba" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M269 996q10 13 22 2M300 1004q11 14 24 1M333 1011q11 14 24 1"/></g>`);
 	motion.prepend(horns);
-	return (time, active) => {
-		const bend = active ? Math.sin(time / 1100) * 9 : 0;
-		for (const path of paths) path.setAttribute("d", tailPath(bend));
-	};
+	svg.querySelector("[data-part=\"body\"]").insertAdjacentHTML("beforeend", `<g data-jade-curls transform="${JADE_PORTRAIT}">${jadeCurls()}</g>`);
+}
+var JADE_PORTRAIT = `translate(90 40) scale(${1120 / 384})`;
+var JADE_CURLS = ["M106 228 C96 225 88 243 70 238 C55 235 56 220 63 218 Q67 216 71 220", "M272 190 C283 187 293 201 309 193 C323 187 323 173 316 170 Q311 168 307 172"];
+function jadeCurls() {
+	const lines = JADE_CURLS.map((d) => `<path d="${d}"/>`).join("");
+	return `<g fill="none" stroke-linecap="round"><g stroke="#547b62" stroke-width="2.8">${lines}</g><g stroke="#d7e2be" stroke-width="1.25">${lines}</g></g>`;
 }
 //#endregion
 //#region \0nivo-body
