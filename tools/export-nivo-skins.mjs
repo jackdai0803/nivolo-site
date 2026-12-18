@@ -38,7 +38,7 @@ await build({ configFile: false, root: site, logLevel: 'warn', plugins: [{
   load(id) {
     if (id === '\0nivo-body') return 'export default new URL("./nivo-body.webp", import.meta.url).href;';
     if (id === '\0website-nivo-skins') return `
-      import { makeFocusedSkin } from './focused.js?v=focused-pencil-20261217';
+      import { makeFocusedSkin } from './focused.js?v=original-face-20261218';
       import { createRig } from ${modulePath('nivoRig.js')};
       import { makeSeriesSkin } from ${modulePath('series/renderer.js')};
       import { hasSeriesWorld } from ${modulePath('series/catalog.js')};

@@ -5,7 +5,7 @@ import { blinkAt } from './nivo-rig.js?v=feather-flick-20261129';
 
 export function makeFocusedSkin(host, uid, createRig, midnight) {
   const coat = midnight ? './midnight-materials/focused-coat.webp' : './focused-coat.webp';
-  const rig = createRig(host, new URL(coat, import.meta.url).href, uid, 'Nivo');
+  const rig = createRig(host, new URL(coat + '?v=original-face-20261218', import.meta.url).href, uid, 'Nivo');
   const svg = host.querySelector('svg');
   svg.dataset.seriesSkin = 'focused';
   svg.querySelector('[data-part="motion"]').insertAdjacentHTML('beforeend', focusedArt({ body: true, id: uid }));

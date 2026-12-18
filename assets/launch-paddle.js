@@ -1,8 +1,8 @@
-import { applyMidnightMascot, hasPublishedLook } from './midnight-mascot.js?v=focused-pencil-20261217';
+import { applyMidnightMascot, hasPublishedLook } from './midnight-mascot.js?v=original-face-20261218';
 import { accentPose } from './edition-motion.js?v=weather-20261208';
 import { idleAt, neutralPose } from './nivo-rig.js?v=feather-flick-20261129';
 
-import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=focused-pencil-20261217';
+import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=original-face-20261218';
 import { withLightweightIdle } from './nivo-idle.js?v=nivo-rim-20261209';
 
 // The flower and mythic looks come after all the hero looks, so their art (most of this page's

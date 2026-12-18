@@ -1,27 +1,3 @@
-// The face is tilted relative to the rig. These are the two independently fitted
-// corners from Classic's B study. Use the same art coordinates in every pose.
-const left = 'M-307 -63 C-278 -93 -282 -115 -279 -130 C-276 -148 -265 -148 -247 -136 C-243 -133 -240 -134 -241 -140 C-243 -163 -234 -175 -218 -164 C-194 -146 -187 -137 -151 -132 L-183 -105 Z'
-const right = 'M256 -74 C234 -100 236 -115 232 -128 C227 -146 219 -147 205 -138 C200 -135 199 -137 199 -142 C199 -162 190 -173 177 -165 C157 -151 149 -143 118 -137 L155 -106 Z'
-const corners = 'M-370 -230H-81V-103H-161Q-254 -103 -266 -39H-370Z M300 -230H84V-103H161Q254 -103 266 -39H300Z'
-
-export function snowTufts(key, look, options = {}) {
-  // Low headwear leaves only the outside feather visible.
-  const crown = ['anubis','apollo','champion','hades','horus','kraken','medusa','poseidon','zeus']
-  const low = ['astronaut','dragon-king','monkey-king','phoenix','pirate-captain','sunsplash','maplewood']
-  const cap = ['hearthside','sproutling','sleepy']
-  const close = low.includes(look) || cap.includes(look)
-  const fit = close ? 'translate(0 -51) scale(.86 .60)'
-    : crown.includes(look) ? 'translate(0 -30) scale(.94 .72)' : ''
-  const hideRight = [...cap, 'champion','sunsplash','maplewood'].includes(look)
-  const { fill='#fdfdfd' } = options
-  const clip = key + '-corners'
-  const paths = left + (hideRight ? '' : right)
-  return `<defs><clipPath id="${clip}"><path d="${corners}"/></clipPath></defs>
-    <g data-snow-tufts="${look}" transform="translate(644 557.5) rotate(-16.7)" clip-path="url(#${clip})">
-      <path fill="${fill}" transform="${fit}" d="${paths}"/>
-    </g>`
-}
-
 export const palettes = {
   camellia: {
     coat: ['#71102a', '#ae2823', '#f97b43'],

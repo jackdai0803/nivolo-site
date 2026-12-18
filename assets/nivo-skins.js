@@ -1,4 +1,4 @@
-import { makeFocusedSkin } from "./focused.js?v=focused-pencil-20261217";
+import { makeFocusedSkin } from "./focused.js?v=original-face-20261218";
 //#region src/nivoRig.js
 var EYES = [{
 	name: "left",

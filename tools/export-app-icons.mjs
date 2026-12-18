@@ -17,7 +17,7 @@ for (const id of icons.filter(id => !selected.size || selected.has(id))) {
  const native = path.join(app, `ios/App/App/Assets.xcassets/AppIcon-${id}.appiconset/AppIcon-${id}.png`);
  const master = useNative ? preview : fs.existsSync(native) ? native : preview;
  if (id === 'focused') {
-  // The native coats include the new white tufts but no accessories.
+  // Keep the native coat separate from the moving glasses and pencil.
   const sync = (from, to) => fs.copyFileSync(path.join(app, 'native', from), path.join(site, 'assets', to));
   sync('tools/focused-art.mjs', 'focused-art.js');
   sync('Nivolo/Resources/LakeStories/lake-coat-focused.webp', 'focused-coat.webp');
