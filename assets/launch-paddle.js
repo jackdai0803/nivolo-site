@@ -1,4 +1,4 @@
-import { applyMidnightMascot, hasPublishedLook } from './midnight-mascot.js';
+import { applyMidnightMascot, hasPublishedLook } from './midnight-mascot.js?v=snow-tufts-20261217';
 import { accentPose } from './edition-motion.js?v=weather-20261208';
 import { idleAt, neutralPose } from './nivo-rig.js?v=feather-flick-20261129';
 

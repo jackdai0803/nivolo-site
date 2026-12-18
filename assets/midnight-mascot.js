@@ -1,3 +1,4 @@
+import { palettes, styleFlower, snowTufts } from './snow-tufts.js?v=snow-tufts-20261217';
 import { paints } from './midnight-paints.js';
 import { materialKey } from './midnight-material-key.js';
 
@@ -6,6 +7,17 @@ export function hasPublishedLook(look) {
 }
 
 export function applyMidnightMascot(layer, look) {
+  const svg = layer.querySelector('svg');
+  const body = svg?.querySelector('[data-part="body"]');
+  // The eye assembly and accessories stay in front as the whole torso moves.
+  if (body) {
+    const key = svg.querySelector('[id$="-body-mask"]').id.slice(0, -10);
+    body.insertAdjacentHTML('beforeend', snowTufts(key, look));
+    if (Object.hasOwn(palettes, look) && svg.querySelector('[data-flower-fit]')) {
+      styleFlower(svg, key, look);
+      return;
+    }
+  }
   const paint = paints[look];
   if (!paint) return;
   for (const element of layer.querySelectorAll('[fill], [stroke], [stop-color], [flood-color]')) {
