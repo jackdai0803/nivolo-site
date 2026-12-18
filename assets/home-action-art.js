@@ -63,9 +63,6 @@ export const homeActionArt = {
   glitch: [
     ...[0,1,2,3].map(i=>floating(path('M-38-15H39V15H-38Z',i%2?'#85e4ec':'#e99de3')+path('M21-15H39V15H21Z','#24375c'),[[320+i*100,980+i*42,460+i*87,.58,0,0],[410+i*100,1077-i*13,470+i*87,.95],[790+i*165,1077-i*13,470+i*87,.95],[855+i*165,1034,555+i*32,.95],[1720,1034,555+i*32,1.07],[1880,1034,555+i*32,.23,0,0]])),
   ],
-  focused: [
-    floating(path('M-107 18L-106-25Q-26-47 99-26V18Q15 6-107 18Z','#faf4d6','#84745d',7)+line('M-72-17Q0-29 48-17','#a8b9c4',6),[[470,0,-132,1,0,0],[790,0,-152,1],[1250,-6,-212,1,-13],[1580,-4,-173,1,12,1,.65],[1820,1,-141,1,0,0,.35]]),
-  ],
   love: [
     floating(heart,[[520,742,677,.23,-10,0],[810,855,640,.55,14],[1240,988,530,.86,-13],[1640,1129,427,1.03,17],[2160,1150,336,.8,28,0]]),
     floating(heart,[[950,723,692,.18,0,0],[1320,814,705,.42,-13],[1810,1010,619,.51,13],[2300,1100,555,.4,20,0]]),
@@ -177,8 +174,7 @@ export function withHomeAction(rig, host, look) {
       layer.setAttribute('pointer-events', 'none');
       layer.innerHTML = art.map(([svg]) => `<g>${svg}</g>`).join('');
       pieces = [...layer.children];
-      const anchor = look === 'focused' ? svg.querySelector('[data-accessory="focus-notebook"] > g') : svg;
-      (anchor || svg).append(layer);
+      svg.append(layer);
     }
     layer.setAttribute('visibility', 'visible');
     if (halo && time > 420 && time < 2360) {

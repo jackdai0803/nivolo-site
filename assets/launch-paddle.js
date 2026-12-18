@@ -1,8 +1,8 @@
-import { applyMidnightMascot, hasPublishedLook } from './midnight-mascot.js?v=snow-tufts-20261217';
+import { applyMidnightMascot, hasPublishedLook } from './midnight-mascot.js?v=focused-pencil-20261217';
 import { accentPose } from './edition-motion.js?v=weather-20261208';
 import { idleAt, neutralPose } from './nivo-rig.js?v=feather-flick-20261129';
 
-import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=jade-plain-tail-20261216';
+import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=focused-pencil-20261217';
 import { withLightweightIdle } from './nivo-idle.js?v=nivo-rim-20261209';
 
 // The flower and mythic looks come after all the hero looks, so their art (most of this page's
@@ -54,7 +54,7 @@ if (container && card) {
     const mythRig = myth && extras.makeMyth(layer, myth, `launch-nivo-${look}`);
     const sourceRig = mythRig ? { render: pose => mythRig.render(pose, pose.skinTimeMs, pose.skinMotion) } : flowerRig
       ? { render: pose => flowerRig.render(pose, pose.skinTimeMs, pose.skinMotion) }
-      : makeClassicSkin(layer, looks[index], `launch-nivo-${look}`);
+      : makeClassicSkin(layer, looks[index], `launch-nivo-${look}`, { midnight: true });
     const rig = withLightweightIdle(sourceRig, layer, look);
     applyMidnightMascot(layer, look);
     const wing = layer.querySelector('[data-part="right-flipper"]');
@@ -164,7 +164,7 @@ if (container && card) {
       }
       layer.style.opacity = String(opacity);
       const lookPose = pose.skinMotion ? accentPose(pose, look, idleClock) : pose;
-      rig.render(look === 'focused' ? { ...lookPose, skinTimeMs: idleClock - character.startedAt } : lookPose);
+      rig.render(look === 'focused' ? { ...pose, skinTimeMs: idleClock - character.startedAt } : lookPose);
       // Keep the paddle upright as the flipper lifts; its handle stays in the grip.
       paddle.setAttribute('transform', `rotate(${-pose.right + 80 - 66 * progress} 1039 819)`);
       paddle.setAttribute('opacity', String(joined ? Math.min(1, progress * 6) : 0));

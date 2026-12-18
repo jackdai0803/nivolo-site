@@ -1,7 +1,7 @@
-import { applyMidnightMascot, hasPublishedLook } from './midnight-mascot.js?v=snow-tufts-20261217';
+import { applyMidnightMascot, hasPublishedLook } from './midnight-mascot.js?v=focused-pencil-20261217';
 import { accentPose } from './edition-motion.js?v=weather-20261208';
 import { createRig, idleAt, neutralPose, smallWinAt, celebrationAt, SMALL_WIN_MS, CELEBRATION_MS } from './nivo-rig.js?v=feather-flick-20261129';
-import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=jade-plain-tail-20261216';
+import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=focused-pencil-20261217';
 import { withLightweightIdle } from './nivo-idle.js?v=nivo-rim-20261209';
 
 const strings = {
@@ -95,7 +95,7 @@ document.querySelectorAll('[data-nivo]').forEach((container, index) => {
       container.append(layer);
     }
     const sourceRig = autoCycle || deepSea
-      ? makeClassicSkin(layer, look, `site-nivo-${index}-${look.id}`)
+      ? makeClassicSkin(layer, look, `site-nivo-${index}-${look.id}`, { midnight: true })
       : createRig(layer, artwork, `site-nivo-${index}-${look.id}`, 'Nivo', look.id);
     const rig = withLightweightIdle(sourceRig, layer, look.id);
     applyMidnightMascot(layer, look.id);
@@ -131,7 +131,7 @@ document.querySelectorAll('[data-nivo]').forEach((container, index) => {
     const paused = autoCycle && cyclePaused;
     const moving = visible && !document.hidden && !preference.matches && !paused;
     if (moving) clock += delta;
-    if (autoCycle && ready && moving && clock - lastChange >= (looks[target].id === 'focused' ? 8000 : 2500)) {
+    if (autoCycle && ready && moving && clock - lastChange >= (looks[target].id === 'focused' ? 3600 : 2500)) {
       advance();
       if (!demoNivo) pop();
     }
@@ -172,7 +172,7 @@ document.querySelectorAll('[data-nivo]').forEach((container, index) => {
         }
       }
       const lookPose = autoCycle && moving && !reacting ? accentPose(pose, look.id, clock) : pose;
-      rig.render(look.id === 'focused' ? { ...lookPose, skinTimeMs: clock - character.startedAt } : lookPose);
+      rig.render(look.id === 'focused' ? { ...pose, skinTimeMs: clock - character.startedAt } : lookPose);
     }
     if (moving) frame = requestAnimationFrame(render);
   };

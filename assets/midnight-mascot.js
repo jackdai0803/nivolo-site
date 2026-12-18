@@ -7,6 +7,8 @@ export function hasPublishedLook(look) {
 }
 
 export function applyMidnightMascot(layer, look) {
+  // Focused already uses its native Midnight coat, complete with white tufts.
+  if (look === 'focused') return;
   const svg = layer.querySelector('svg');
   const body = svg?.querySelector('[data-part="body"]');
   // The eye assembly and accessories stay in front as the whole torso moves.
@@ -27,13 +29,6 @@ export function applyMidnightMascot(layer, look) {
       const color = paint.colors[original];
       if (color) element.setAttribute(key, color);
     }
-  }
-  if (look === 'focused') {
-    const notebook = layer.querySelector('[data-accessory="focus-notebook"]');
-    const inks = ['#85471a', '#b65c16', '#d8964b', '#91501e', '#fff0c9'];
-    notebook?.querySelectorAll('[data-back-cover] > rect, [data-back-cover] > path').forEach((path, index) => {
-      if (inks[index]) path.setAttribute(path.hasAttribute('stroke') ? 'stroke' : 'fill', inks[index]);
-    });
   }
   if (!Object.keys(paint.images).length) return;
   function replaceImage() {

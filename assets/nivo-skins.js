@@ -1,3 +1,4 @@
+import { makeFocusedSkin } from "./focused.js?v=focused-pencil-20261217";
 //#region src/nivoRig.js
 var EYES = [{
 	name: "left",
@@ -567,146 +568,6 @@ function extraSkinDetails(id, uid = "pearl-preview") {
 	}
 }
 //#endregion
-//#region src/series/focused-details.js
-var notebook = `<g data-accessory="focus-notebook"><g><g data-back-cover>
- <rect x="-120" y="-132" width="246" height="276" rx="22" fill="#5489b4"/>
- <rect x="-123" y="-137" width="240" height="272" rx="21" fill="#97c6e4"/>
- <path d="M-108-114V109Q-108 119-98 119H93" fill="none" stroke="#b7dbef" stroke-width="4" stroke-linecap="round"/>
- <path d="M-102-136V132" stroke="#80b3d5" stroke-width="5"/>
- <path d="M-74-145V-124M-29-145V-124M16-145V-124M61-145V-124" fill="none" stroke="#d2e3ee" stroke-width="7" stroke-linecap="round"/>
- </g></g></g>`;
-var pencil = `<g data-accessory="focus-pencil"><g transform="translate(268 789) rotate(-23)">
- <path d="M-18 61V-104L0-157 18-104V61Z" fill="#f8c65e"/>
- <path d="M0-104H18V61H0Z" fill="#dc9c3c"/>
- <path d="M-18-104 0-157 18-104Z" fill="#f4dfb2"/>
- <path d="M-6-139 0-157 6-139Z" fill="#34435b"/>
- <path d="M-10-96V40" stroke="#ffe39a" stroke-width="5" stroke-linecap="round"/>
- <rect x="-18" y="51" width="36" height="15" rx="3" fill="#c4d7df"/>
- <path d="M-18 66H18V84Q18 94 8 94H-8Q-18 94-18 84Z" fill="#edb0a3"/>
- </g></g>`;
-var glasses = `<g data-accessory="focus-glasses" fill="none" stroke-linecap="round" stroke-linejoin="round">
-
- <g transform="translate(644 557) rotate(-17)">
-  <path d="M-290-45Q-330-54-360-85M290-45Q307-37 314-22" stroke="#91b8db" stroke-width="17"/>
-  <path d="M-36-12Q0-38 36-12" stroke="#99bad5" stroke-width="20"/>
-  <rect x="-290" y="-124" width="254" height="246" rx="67" stroke="#8caed0" stroke-width="23"/>
-  <rect x="36" y="-124" width="254" height="246" rx="67" stroke="#8caed0" stroke-width="23"/>
-  <path d="M-36-15Q0-41 36-15" stroke="#eef5fc" stroke-width="12"/>
-  <rect x="-290" y="-127" width="254" height="246" rx="67" stroke="#eef5fc" stroke-width="14"/>
-  <rect x="36" y="-127" width="254" height="246" rx="67" stroke="#eef5fc" stroke-width="14"/>
-  <path d="M-267-69Q-267-102-235-102M59-69Q59-102 91-102" stroke="white" stroke-width="6"/>
- </g></g>`;
-var focusedAccessories = () => notebook + pencil + glasses;
-function mountFocusedWriting(svg, uid) {
-	const revised = svg;
-	const book = revised.querySelector("[data-accessory=\"focus-notebook\"]");
-	const bookArt = book.firstElementChild;
-	const pen = revised.querySelector("[data-accessory=\"focus-pencil\"]");
-	const penArt = pen.firstElementChild;
-	bookArt.insertAdjacentHTML("beforeend", ["M-16 11q5-12 10 0t10 0q5-11 9-2l6 2q5-9 9-2l8 1q5-10 10 0", "M-16 67q5-13 10 0t10 0l6-3q5-10 9 0t9 0l10-2"].map((d) => `<path data-writing opacity="0" d="${d}" fill="none" stroke="#567087" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join(""));
-	const ink = [...bookArt.querySelectorAll("[data-writing]")];
-	const lengths = ink.map((p) => p.getTotalLength());
-	const handLayers = {};
-	for (const part of ["left-flipper", "right-flipper"]) {
-		const flipper = revised.querySelector(`[data-part="${part}"]`);
-		const layer = document.createElementNS("http://www.w3.org/2000/svg", "g");
-		layer.dataset.handLayer = part;
-		layer.setAttribute("mask", `url(#${uid}-plumage-mask)`);
-		handLayers[part] = layer;
-		book.before(layer);
-		layer.append(flipper);
-	}
-	book.before(handLayers["right-flipper"], handLayers["left-flipper"], pen);
-	const gazeEyes = ["left", "right"].map((side) => {
-		const eye = revised.querySelector(`[data-part="${side}-eye"]`), art = eye.querySelector("use");
-		const window = document.createElementNS("http://www.w3.org/2000/svg", "g");
-		window.dataset.gazeWindow = side;
-		window.setAttribute("clip-path", art.getAttribute("clip-path"));
-		eye.append(window);
-		window.append(art);
-		art.dataset.gazeArt = side;
-		return {
-			art,
-			dx: side === "left" ? 13 : -9
-		};
-	});
-	const clamp = (v) => Math.max(0, Math.min(1, v));
-	const ease = (v) => {
-		const x = clamp(v);
-		return x * x * (3 - 2 * x);
-	};
-	const mix = (a, b, p) => a + (b - a) * p;
-	function reachFromShoulder(node, root, restGrip, grip) {
-		const ux = restGrip[0] - root[0], uy = restGrip[1] - root[1], length = Math.hypot(ux, uy);
-		const vx = grip[0] - root[0], vy = grip[1] - root[1], reach = Math.hypot(vx, vy);
-		const u = [ux / length, uy / length], v = [vx / reach, vy / reach], scale = reach / length;
-		const a = scale * v[0] * u[0] + v[1] * u[1], c = scale * v[0] * u[1] - v[1] * u[0];
-		const b = scale * v[1] * u[0] - v[0] * u[1], d = scale * v[1] * u[1] + v[0] * u[0];
-		node.setAttribute("transform", `matrix(${a} ${b} ${c} ${d} ${root[0] - a * root[0] - c * root[1]} ${root[1] - b * root[0] - d * root[1]})`);
-	}
-	const left = revised.querySelector("[data-part=\"left-flipper\"]");
-	const right = revised.querySelector("[data-part=\"right-flipper\"]");
-	return {
-		pose(pose, time = 0, active = false) {
-			const special = !!(pose.peek || pose.reacting || pose.happy || pose.sparkle);
-			const phase = active && !special ? time % 8e3 : 0;
-			const lift = ease(phase / 1e3) * (1 - ease((phase - 4600) / 1e3));
-			return {
-				...pose,
-				rotate: pose.rotate + 3 * lift,
-				y: pose.y + 9 * lift
-			};
-		},
-		render(pose, time = 0, active = false) {
-			const special = !!(pose.peek || pose.reacting || pose.happy || pose.sparkle);
-			const phase = active && !special ? time % 8e3 : 0;
-			const lift = ease(phase / 1e3) * (1 - ease((phase - 4600) / 1e3));
-			const gaze = ease((phase - 400) / 700) * (1 - ease((phase - 4200) / 850));
-			for (const { art, dx } of gazeEyes) art.setAttribute("transform", `translate(${dx * gaze} ${32 * gaze})`);
-			book.setAttribute("opacity", pose.peek ? "0" : "1");
-			pen.setAttribute("opacity", pose.peek ? "0" : "1");
-			if (special) {
-				bookArt.setAttribute("transform", "translate(829 882) rotate(9) scale(.98 .92)");
-				penArt.setAttribute("transform", "translate(268 789) rotate(-23)");
-				book.setAttribute("transform", right.getAttribute("transform") || "");
-				pen.setAttribute("transform", left.getAttribute("transform") || "");
-				for (const path of ink) path.setAttribute("stroke-dashoffset", "1");
-				return;
-			}
-			const bx = mix(829, 710, lift), by = mix(882, 885, lift), br = mix(9, -9, lift), rad = br * Math.PI / 180;
-			const pageX = .98, pageY = .92;
-			const onPage = (x, y) => ({
-				x: bx + x * pageX * Math.cos(rad) - y * pageY * Math.sin(rad),
-				y: by + x * pageX * Math.sin(rad) + y * pageY * Math.cos(rad)
-			});
-			book.setAttribute("transform", "");
-			bookArt.setAttribute("transform", `translate(${bx} ${by}) rotate(${br}) scale(${pageX} ${pageY})`);
-			const hold = onPage(112, -18), holdX = hold.x, holdY = hold.y;
-			reachFromShoulder(right, [969, 716], [1035, 850], [mix(1035, holdX, lift), mix(850, holdY, lift)]);
-			const a = clamp((phase - 1200) / 1200), b = clamp((phase - 2800) / 1200);
-			ink[0].setAttribute("stroke-dashoffset", String(1 - a));
-			ink[1].setAttribute("stroke-dashoffset", String(1 - b));
-			const row = phase < 2600 ? 0 : 1, progress = row === 0 ? a : b;
-			const point = ink[row].getPointAtLength(lengths[row] * progress);
-			let py = point.y;
-			if (phase >= 2400 && phase < 2800) {
-				const k = ease((phase - 2400) / 400);
-				const end = ink[0].getPointAtLength(lengths[0]);
-				const start = ink[1].getPointAtLength(0);
-				point.x = mix(end.x, start.x, k);
-				py = mix(end.y, start.y, k) - 24 * Math.sin(k * Math.PI);
-			}
-			const tip = onPage(point.x, py), tipX = tip.x, tipY = tip.y;
-			const angle = mix(-23, 125, lift), pr = angle * Math.PI / 180, penScale = 1;
-			const px = mix(268, tipX - 157 * penScale * Math.sin(pr), lift), penY = mix(789, tipY + 157 * penScale * Math.cos(pr), lift);
-			pen.setAttribute("transform", "");
-			penArt.setAttribute("transform", `translate(${px} ${penY}) rotate(${angle}) scale(${penScale})`);
-			const gripX = px - 40 * penScale * Math.sin(pr), gripY = penY + 40 * penScale * Math.cos(pr);
-			reachFromShoulder(left, [310, 755], [268, 850], [gripX - 15.63 * (1 - lift), gripY + 24.18 * (1 - lift)]);
-		}
-	};
-}
-//#endregion
 //#region src/series/turbo-details.js
 var fx$3 = (kind, art, x, y) => `<g data-effect="${kind}" data-x="${x}" data-y="${y}">${art}</g>`;
 function turboFlash(uid, icon = false) {
@@ -878,7 +739,6 @@ function signatureDetails(id, uid) {
   <ellipse cy="-52" rx="85" ry="22" fill="#bdd6c8"/><ellipse cy="-51" rx="69" ry="13" fill="#a57b4a"/>
   <path d="M-61-21L-54 32Q-51 48-33 52" fill="none" stroke="#f7fff1" stroke-width="9" stroke-linecap="round"/>
  </g>${fx$2("steam", "<path d=\"M574 785Q551 762 573 745M632 776Q611 750 634 726\" fill=\"none\" stroke=\"#d2eee0\" stroke-width=\"9\" stroke-linecap=\"round\"/>", 605, 780)}`;
-		case "focused": return focusedAccessories();
 		case "turbo": return turboDetails(uid);
 		case "starstruck": return `<g data-accessory="star-orbit">
   <ellipse cx="640" cy="239" rx="241" ry="63" transform="rotate(-13 640 239)" fill="none" stroke="#ddb4dd" stroke-width="7" opacity=".8"/>
@@ -996,7 +856,6 @@ function classicAccessories(id, uid) {
 		case "relieved": return fx$1("sigh", "<path d=\"M992 662q29-13 48 1M1004 681q24-9 40 2\" stroke=\"#c6e5d8\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/>", 1e3, 665, .2);
 		case "bored": return fx$1("sigh", "<path d=\"M1000 650q24-8 44 2\" stroke=\"#c4b6a7\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/>", 1e3, 650, .4);
 		case "waiting": return star(1007, 494, .5, "#8de4df");
-		case "focused": return star(1006, 470, .42, "#96bcff");
 		case "squished": return fx$1("twinkle", "<path d=\"M333 405l29-21M855 337l23 22\" fill=\"none\" stroke=\"#cfc5df\" stroke-width=\"10\" stroke-linecap=\"round\"/>", 600, 370, .3);
 		default: return "";
 	}
@@ -1640,10 +1499,10 @@ var SKIN_MOTIONS = {
 		2.4
 	],
 	focused: [
-		"Writing notes",
-		"写笔记",
-		"writing",
-		8
+		"Thoughtful nod",
+		"专注点头",
+		"nod",
+		2.94
 	],
 	love: [
 		"Shy sway",
@@ -2009,18 +1868,16 @@ function makeSeriesSkin(host, id, uid, { jadeDragon = true } = {}) {
 		motion.prepend(aura);
 	}
 	const jade = id === "jade" && jadeDragon ? applyJade(svg, uid) : null;
-	const focused = id === "focused" ? mountFocusedWriting(svg, uid) : null;
 	const sick = id === "sick" ? mountSickCare(svg) : null;
 	const animate = createSkinMotion(svg);
 	return { render(pose, time, active) {
 		const gestureActive = active && !pose.peek && !pose.happy && !(sick && pose.reacting);
-		rig.render(focused ? focused.pose(pose, time, active) : applySkinGesture(id, {
+		rig.render(applySkinGesture(id, {
 			...pose,
 			skinTimeMs: time,
 			skinMotion: gestureActive
 		}));
 		sick?.(pose, skinGesturePhase(id, time, pose.skinReplay), gestureActive);
-		focused?.render(pose, time, active);
 		jade?.(time, active);
 		blaze?.(pose, time, active);
 		animate(time, active);
@@ -2104,7 +1961,7 @@ var SERIES_WORLDS = {
 		night: ["#14233e", "#24385a"],
 		ink: "#7f9fda",
 		motif: "orbit",
-		note: "Clear glasses and a little notebook. One small thing at a time."
+		note: "Round glasses and a pencil tucked behind one hinge. One small thing at a time."
 	},
 	love: {
 		day: ["#f7e3ee", "#fff3f5"],
@@ -2287,8 +2144,9 @@ var heroLooks = [
 		"name": "Rainy"
 	}
 ];
-function makeClassicSkin(host, look, uid) {
+function makeClassicSkin(host, look, uid, { midnight = false } = {}) {
 	const id = look.id;
+	if (id === "focused") return makeFocusedSkin(host, uid, createRig, midnight);
 	if ((hasSeriesWorld(id) || id === "early-supporter") && id !== "snowy" && !hasIconSkinArtwork(id)) {
 		const rig = makeSeriesSkin(host, id, uid);
 		return { render(pose) {
