@@ -1,8 +1,8 @@
-import { applyMidnightMascot, hasPublishedLook } from './midnight-mascot.js?v=original-face-20261218';
+import { applyMidnightMascot, hasPublishedLook } from './midnight-mascot.js?v=moon-ink-20261218';
 import { accentPose } from './edition-motion.js?v=weather-20261208';
 import { createRig, idleAt, neutralPose, smallWinAt, celebrationAt, SMALL_WIN_MS, CELEBRATION_MS } from './nivo-rig.js?v=feather-flick-20261129';
 import { makeClassicSkin, heroLooks } from './nivo-skins.js?v=original-face-20261218';
-import { withLightweightIdle } from './nivo-idle.js?v=nivo-rim-20261209';
+import { withLightweightIdle } from './nivo-idle.js?v=moon-ink-20261218';
 
 const strings = {
   en: { pause: 'Pause animation', resume: 'Resume animation', off: 'Sound: off', on: 'Sound: on' },

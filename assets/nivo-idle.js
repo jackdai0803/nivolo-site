@@ -6,6 +6,8 @@ const porcelainCoat = new URL('./porcelain-coat.webp?v=feather-flick-20261129', 
 export function withLightweightIdle(rig, host, appearance) {
   const svg = host.querySelector('svg');
   if (appearance === 'porcelain') applyPreparedNivoCoat(svg, porcelainCoat);
+  // Spider Lily already has the silver edge from its Midnight flower artwork.
+  if (appearance === 'spider-lily') return rig;
   if (appearance !== 'deepsea') {
     applyNivoRim(svg, appearance);
     return rig;

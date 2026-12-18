@@ -17,10 +17,21 @@ export const palettes = {
     petal: ['#fffefd', '#fff2e4', '#bc96c5']
   },
   'spider-lily': {
-    coat: ['#131938', '#202568', '#493693'],
-    rim: '#9bb7ff',
+    // Moon Ink, sampled at equal heights from the approved OKLab curve.
+    coat: [
+      '#100f19', '#13121c', '#16141f', '#191722', '#1c1a26', '#201e29', '#23212d', '#272531',
+      '#2b2935', '#2f2d3a', '#34313e', '#383543', '#3d3a48', '#423f4d', '#474452', '#4c4957',
+      '#524e5d', '#575462', '#5d5968', '#635f6e', '#696574', '#6f6b7a', '#757180', '#7c7886',
+      '#827e8c', '#898592', '#908b98', '#97929e', '#9e99a4', '#a5a0aa', '#aca7b1', '#b3aeb7',
+      '#bab5bd'
+    ],
+    rim: '#e6d9ec',
     petal: ['#ffafa4', '#ff263b', '#c10a3d']
   }
+}
+
+export function coatStops(coat) {
+  return coat.map((c,i) => `<stop offset="${i/(coat.length-1)}" stop-color="${c}"/>`).join('')
 }
 
 function paint(svg, uid, name, colours) {
@@ -49,15 +60,15 @@ function lightEdge(svg, uid, colour) {
 
 export function styleFlower(svg, uid, id, icon=false) {
   const { coat, rim, ...petals } = palettes[id]
+  const gradient = svg.querySelector('#' + uid + (icon ? '-color' : '-coat-gradient'))
+  gradient.innerHTML = coatStops(coat)
   if (icon) {
-    paint(svg, uid, 'color', coat)
     // Keep the black pupil protection inside the whites at the inner corners.
     for (const eye of svg.querySelectorAll('mask ellipse')) {
       eye.setAttribute('rx', 31)
       eye.setAttribute('ry', 35)
     }
   } else {
-    paint(svg, uid, 'coat-gradient', coat)
     lightEdge(svg, uid, rim)
   }
   for (const [name, colours] of Object.entries(petals)) paint(svg, uid, name, colours)
@@ -80,10 +91,6 @@ export function styleFlower(svg, uid, id, icon=false) {
     svg.querySelector('[data-flower-fit]').setAttribute('transform', 'translate(822 289) rotate(-12) scale(1.48)')
   }
   if (id === 'spider-lily') {
-    // Keep the red reflection low, clear of the blue flippers.
-    const gradient = svg.querySelector('#' + uid + (icon ? '-color' : '-coat-gradient'))
-    gradient.lastElementChild.setAttribute('offset', '.79')
-    gradient.insertAdjacentHTML('beforeend', '<stop offset="1" stop-color="#ed3d55"/>')
     for (const curve of svg.querySelectorAll('[stroke="#ce3b54"]')) {
       curve.setAttribute('stroke', '#ff6571')
       curve.setAttribute('stroke-width', icon ? '4.6' : '3.6')

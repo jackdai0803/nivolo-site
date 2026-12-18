@@ -1,4 +1,4 @@
-import { palettes, styleFlower } from './midnight-flowers.js?v=original-face-20261218';
+import { palettes, styleFlower } from './midnight-flowers.js?v=moon-ink-20261218';
 import { paints } from './midnight-paints.js';
 import { materialKey } from './midnight-material-key.js';
 
