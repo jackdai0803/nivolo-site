@@ -10,7 +10,7 @@
   const launched = typeof APP_STORE_URL === 'string' && APP_STORE_URL !== '';
   Object.assign(copy.en, {
     freeChatPersona: "In supported regions, send Gentle up to 3 messages a day and try 2 AI planning sessions per installation. Revising a draft in the same session counts once.",
-    plusChatPersonas: "In supported regions, send up to 20 messages a day across four voices. Plans and reminder suggestions share a separate limit of 30 requests a day.",
+    plusChatPersonas: "In supported regions, send up to 40 messages a day across four voices. Plans and reminder suggestions share a separate limit of 30 requests a day.",
     repairStory: 'A little bandage for a busy life. A streak freeze kept your place.',
     pearlName: "Pearl",
     pearlStory: "Fifty days of showing up. A little pearl, with all that quiet effort inside.",
@@ -63,7 +63,7 @@
   });
   Object.assign(copy.zh, {
     freeChatPersona: "在支持的地区，每天可以给温柔派发 3 条消息。每次安装有 2 次免费 AI 规划机会，在同一次规划中修改草稿只算 1 次。",
-    plusChatPersonas: "在支持的地区，四种聊天风格合计每天 20 条消息。起草计划和建议提醒时间另有每天共 30 次的额度。",
+    plusChatPersonas: "在支持的地区，四种聊天风格合计每天 40 条消息。起草计划和建议提醒时间另有每天共 30 次的额度。",
     repairStory: '为忙碌的生活贴上一块小绷带。一次冻结，守住了你的坚持。',
     pearlName: "珍珠",
     pearlStory: "坚持了五十天。一颗小珍珠，藏着每一天安静的努力。",
