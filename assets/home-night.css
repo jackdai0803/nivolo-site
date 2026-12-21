@@ -246,6 +246,10 @@ button.cut:hover { transform: translateY(-7px); }
 .included li { padding-left: 18px; position: relative; }
 .included li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; corner-shape: round; background: var(--line-2); }
 .included .fine { margin-top: 16px; }
+.included .upcoming { grid-column: 1 / -1; }
+@media (min-width: 701px) {
+  .included .upcoming ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 5vw, 64px); }
+}
 @media (max-width: 700px) { .included-grid { grid-template-columns: 1fr; } }
 
 /* ---------- questions ---------- */

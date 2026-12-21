@@ -9,8 +9,8 @@
   // store.js (loaded first) holds the App Store link; once it is set the hero says the app is out.
   const launched = typeof APP_STORE_URL === 'string' && APP_STORE_URL !== '';
   Object.assign(copy.en, {
-    freeChatPersona: "Chat with Gentle for free, up to 3 messages a day in supported regions.",
-    plusChatPersonas: "Choose Critic, Coach or Thinker in the Store or in chat. Plus includes 20 daily chat messages, AI plan drafts and weekly insights in supported regions.",
+    freeChatPersona: "In supported regions, send Gentle up to 3 messages a day and try 2 AI planning sessions per installation. Revising a draft in the same session counts once.",
+    plusChatPersonas: "In supported regions, send up to 20 messages a day across four voices. Plans and reminder suggestions share a separate limit of 30 requests a day.",
     repairStory: 'A little bandage for a busy life. A streak freeze kept your place.',
     pearlName: "Pearl",
     pearlStory: "Fifty days of showing up. A little pearl, with all that quiet effort inside.",
@@ -62,8 +62,8 @@
     yearlyNote: 'About $4.17/month · billed yearly · USD · Final price shown in the App Store', monthlyNote: 'Yearly works out to about $4.17/month · USD · Final price shown in the App Store',
   });
   Object.assign(copy.zh, {
-    freeChatPersona: "免费和温柔派聊天，在支持的地区每天可发送 3 条消息。",
-    plusChatPersonas: "在商店或聊天中选择犀利派、教练派或思考派。Plus 在支持的地区提供每天 20 条聊天消息、AI 计划草稿和每周洞察。",
+    freeChatPersona: "在支持的地区，每天可以给温柔派发 3 条消息。每次安装有 2 次免费 AI 规划机会，在同一次规划中修改草稿只算 1 次。",
+    plusChatPersonas: "在支持的地区，四种聊天风格合计每天 20 条消息。起草计划和建议提醒时间另有每天共 30 次的额度。",
     repairStory: '为忙碌的生活贴上一块小绷带。一次冻结，守住了你的坚持。',
     pearlName: "珍珠",
     pearlStory: "坚持了五十天。一颗小珍珠，藏着每一天安静的努力。",

@@ -66,14 +66,15 @@
 
   <main id="main" tabindex="-1" class="sheet">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 13, 2026 · Applies to the Nivolo iOS app and nivolo.app</p>
+    <p class="updated">Last updated: December 21, 2026 · Applies to the Nivolo iOS app and nivolo.app</p>
 
     <p class="lede">Nivolo is a habit and goal app built to be private by default. It has no cloud account system, analytics, advertising, or trackers. Almost everything you create lives only on your iPhone. This policy explains the exceptions in detail — what leaves your device, when, who processes it, how long it is kept, and what you can ask us to do about it.</p>
 
     <div class="card">
       <p><strong>The short version</strong></p>
-      <p>Your goals, actions, streaks, Krill, gems, name, birthday and profile email are stored on your device. With AI sharing enabled, goal text can be sent for a plan draft or reminder suggestion you request. Chat sends your messages and recent replies when you tap Send, with optional goal context. Your profile name, birthday and email are not attached; personal details you type into a chat or support message are included in that message.</p>
-      <p>The <strong>AI goal plan</strong> sends what you enter when you request a draft. After you allow AI sharing, the <strong>AI weekly insight</strong> for eligible Plus members can send summary counts automatically when the app opens or the language changes, if it has no saved result for that week and language. Requests use a random app ID rather than your name or email. Section 3 explains exactly how this works.</p>
+      <p>This policy also covers the upcoming iPhone update. Smaller action suggestions, optional coaching notes, the four-week chart and island charms will be available in that update.</p>
+      <p>Your goals, actions, streaks, Krill, gems, name, birthday and profile email are stored on your device. With AI sharing on, requesting a plan, a reminder time or a smaller action can send goal text. Tapping Send in chat shares your messages and recent replies. You can turn on goal context or a coaching note separately. Only an enabled note goes with each message. We do not attach your profile name, birthday or email. Anything you type into a request, note or message is part of what you share.</p>
+      <p>The <strong>AI goal plan</strong> sends what you enter when you request a draft. After you allow AI sharing, the <strong>AI weekly insight</strong> for eligible Plus members can send summary counts automatically when the app is active and has no saved result for that week and language. Requests use a random app ID. Section 3 explains exactly how this works.</p>
       <p>If you voluntarily join the website launch list, we keep the email address you submit only long enough to send the one launch message. We do not run analytics, ads, or trackers, and we do not sell personal information.</p>
       <p>The limited Early Supporter icon is for our first 20 verified paying supporters. Our server verifies Apple-signed purchase records and keeps a hash of each winning subscription identifier; the public count contains no personal information.</p>
       <p>When the app syncs eligible icon unlocks, our server keeps a hash of the random installation ID and the unlocked icon IDs. The icon gallery shows totals across installations.</p>
@@ -109,7 +110,7 @@
     <p>This policy covers the Nivolo iOS app and the website at nivolo.app. It does not cover Apple's own services (the App Store, iCloud Backup, Apple ID), which are governed by Apple's privacy policy.</p>
 
     <h2 id="device" class="anchor">2. Data that stays on your device</h2>
-    <p>Nivolo does not create a cloud account. Its onboarding and profile screens create a local identity on your iPhone only. The information below is stored in the app sandbox or an App Group container shared with Nivolo’s widgets. The AI exceptions are described in section 3: goal text and your reason leave the device only when you request a plan, and Plus weekly summary counts can be sent automatically.</p>
+    <p>Nivolo does not create a cloud account. Its onboarding and profile screens create a local identity on your iPhone only. The information below is stored in the app sandbox or an App Group container shared with Nivolo’s widgets. Section 3 lists what can be shared for AI requests, including plans, reminders, smaller actions, chat and automatic weekly counts.</p>
 
     <div class="table-scroll" tabindex="0" role="region" aria-labelledby="device">
       <table>
@@ -118,11 +119,11 @@
         </thead>
         <tbody>
           <tr><td><strong>Profile details</strong> — the name and birthday you enter during onboarding, and an email or handle if you choose to add one at the "save your journey" prompt</td><td>To greet you by name and to show a birthday theme on your birthday. The email field is a local reminder for your own records — it is not an account, it is not verified, and nothing is ever sent to it or to us.</td></tr>
-          <tr><td><strong>Goals and actions</strong> — goal titles, your reasons, steps, milestones, logged actions, notes and dates</td><td>The core of the app.</td></tr>
+          <tr><td><strong>Goals and actions</strong> — goal titles, your reasons, steps, milestones, logged actions, notes, approved next actions and dates</td><td>The core of the app.</td></tr>
           <tr><td><strong>Profile picture and pinned badge</strong></td><td>You can choose a Nivo face or a photo and display an earned badge. Nivolo saves a small cropped copy of the photo with your local profile. You can replace or remove it from Profile.</td></tr>
           <tr><td><strong>Progress</strong> — streaks, streak freezes, rest days, Krill, gems, achievements, trophy shelf, season history</td><td>Streaks, rewards and the season review.</td></tr>
-          <tr><td><strong>Collection and cosmetics</strong> — owned items, equipped outfits, worlds, chosen app icon</td><td>Nivo's look and your unlocks.</td></tr>
-          <tr><td><strong>Settings</strong> — your selected language, reminder schedules, notification preferences, sound and haptics</td><td>To keep the app the way you set it.</td></tr>
+          <tr><td><strong>Collection and cosmetics</strong> — owned items, equipped outfits, worlds, island charms and chosen app icon</td><td>Nivo's look and your unlocks.</td></tr>
+          <tr><td><strong>Settings</strong> — your selected language, reminder schedules, notification preferences, chat preferences including an optional coaching note, sound and haptics</td><td>To keep the app the way you set it.</td></tr>
           <tr><td><strong>Purchase state</strong> — which membership tier is active, as reported by Apple</td><td>To unlock that tier’s features offline.</td></tr>
           <tr><td><strong>A random app ID</strong> — a UUID generated on your device</td><td>Used to apply AI fair-use limits and authenticate requests, including paid Early Supporter checks. It is generated randomly and is not derived from your Apple ID, email, name, phone number, or a hardware identifier.</td></tr>
         </tbody>
@@ -132,14 +133,14 @@
     <p>Because this data lives on your device, it is included in your normal iPhone backup (iCloud or a computer), where it is handled under Apple's backup and encryption terms. Deleting the app deletes this data from your device; a backup you have already made may still contain a copy until that backup is deleted or overwritten.</p>
 
     <h2 id="ai" class="anchor">3. Data sent for AI features</h2>
-    <p>In supported regions, Nivolo asks you to allow AI sharing before these features send data. You can turn it off under Profile → Privacy and keep using the manual tools. Our server uses the country inferred from your network connection to select the provider. Nivolo does not request device location permission. Requests go over an encrypted HTTPS connection to our own server at <code>api.nivolo.app</code> (a Cloudflare Worker), carrying a short-lived token derived from the random app ID described above.</p>
+    <p>In supported regions, Nivolo asks you to allow AI sharing before these features send data. You can turn it off under Profile → Settings → Privacy and keep using the manual tools. Our server uses the country inferred from your network connection to select the provider. Nivolo does not request device location permission. Requests go over an encrypted HTTPS connection to our own server at <code>api.nivolo.app</code> (a Cloudflare Worker), carrying a short-lived token derived from the random app ID described above.</p>
 
     <h3>AI goal plan</h3>
     <p>When you ask Nivolo to draft a plan for a goal, the following is sent:</p>
     <ul>
       <li>The <strong>goal text you typed</strong>, your <strong>"why"</strong>, and any <strong>specifics</strong> you added.</li>
       <li>A general <strong>category label</strong> for the goal icon (for example "Fitness" or "General").</li>
-      <li>Your <strong>random app ID</strong> and a session identifier, so a redraft of the same goal counts once.</li>
+      <li>Your <strong>random app ID</strong> and a session identifier. Free includes two planning sessions per installation. Revising a draft during a session uses the same free session. Daily request limits still apply, including to redrafts.</li>
       <li>If you are a Nivolo Plus member, <strong>Apple's signed record of your subscription</strong> (the StoreKit transaction the App Store gives the app). Our server checks Apple's signature on it to confirm the membership. It contains the product, the purchase and renewal dates, the App Store country, transaction identifiers and the price — never your name, Apple ID, email address or payment details.</li>
     </ul>
     <p>In supported regions, after you accept the updated AI sharing notice, Cloudflare runs Google’s Gemma model to draft your plan. The goal text is processed on Cloudflare’s infrastructure. Older app versions use Anthropic for drafts. In mainland China, Alibaba Cloud processes drafts when available. This text is used once, to generate that plan, and is returned to your device. Please avoid typing anything you would not want processed by a third-party AI provider — health details, financial details, or other people's personal information — into a goal you send to the AI. Writing goals by hand instead sends nothing at all.</p>
@@ -147,19 +148,23 @@
     <h3>AI reminder suggestion</h3>
     <p>If you ask Nivolo Plus to suggest a reminder time, it sends your goal title, the availability you type, and your language to generate a draft. Our server verifies the signed subscription record described above. You review and save the time before a reminder is scheduled.</p>
 
+    <h3>Smaller action suggestions</h3>
+    <p>In the upcoming iPhone update, Plus members can ask for an action that fits 2, 5 or 10 minutes. The app shows the goal title, current step, time available, language and two counts before you ask. Those counts tell Nivo how many days you worked on this goal in the past seven days and in the seven days before that. The app leaves out the text of your entries, your reasons and your chat history. Our server checks your subscription as described above. You can edit the suggestion before choosing to show it on Home. That choice does not log progress.</p>
+
     <h3>Talk to Nivo</h3>
     <p>In Nivo chat, tapping Send shares your message, up to 15 recent conversation messages (12,000 characters in total), your language and the chat personality you picked (Gentle, Critic, Coach or Thinker). If you turn on “Include my active goals”, up to three active goal titles and their current step titles are included. This option is off by default. Your action text, full activity history and profile fields are not attached. Free includes 3 messages a day per app installation. Plus includes 20 a day per verified subscription. Both allowances reset at midnight UTC.</p>
+    <p>In the upcoming iPhone update, Plus members can save an optional coaching note on this device. It is off by default. If you turn it on, the app includes the note with each chat message, even when you leave out goal titles. It is separate from your conversation. Clearing the chat leaves the note in place. You can edit, pause or delete the note in Nivo’s chat settings. Turning off AI sharing stops the app from sending it.</p>
     <p>Up to 80 messages are saved on your device with your other app data. The chat header lets you clear this local conversation. Our server processes the recent conversation to produce a reply without saving it. Clearing the chat does not remove data already processed or retained by the AI provider under its own retention rules. Turning off AI sharing stops future chat requests; a request already submitted may have been processed. Nivo can suggest next steps, but cannot change goals, log actions or schedule reminders.</p>
 
     <h3>AI weekly insight</h3>
-    <p>With AI sharing enabled, Plus members with at least five logged actions can receive an automatic weekly "Nivo's take" insight when the app opens or the language changes, if it has not already saved an insight for that week and language. This sends <strong>summary counts only</strong> — never your goal text or your name. Specifically: your current streak length, how many actions you logged this week and last week, your most active weekday, how many goals are active, how many goals you completed this week, your total Krill earned, and your language setting, together with the signed subscription record described above. The result is saved on your device.</p>
+    <p>After five logged actions, Plus members who allow AI sharing can receive a weekly insight automatically. The app can request it while active, including after a language change, if there is no saved result for that week and language. It sends your current streak length, action counts for the last two weeks, busiest weekday, counts of active and recently completed goals, total Krill earned and language. Our server checks the signed subscription record described above. The request excludes goal titles, entry text and names. The result is saved on your device. The four-week chart in the upcoming update is calculated on the device and works with AI sharing off.</p>
 
     <h3>What our server keeps</h3>
     <p>Our server does not store your goal text, does not log request bodies, and does not build a profile. It keeps only the small counters needed to stop abuse and to apply the free and Plus allowances (see <a href="#retention">retention</a>):</p>
     <ul>
-      <li>Against your <strong>random app ID</strong>: how many free plan drafts it has used, the last couple of draft session identifiers, and how many free chat messages it has used today.</li>
+      <li>Against your <strong>random app ID</strong>: how many free planning sessions it has used, the last couple of draft session identifiers, and how many free chat messages it has used today.</li>
       <li>Against your <strong>network's IP address</strong>: how many new free drafts, free draft requests and free chat messages came from that network today — this stops one device from resetting its free allowance by reinstalling.</li>
-      <li>Against your <strong>subscription's transaction identifier</strong> (Plus only): how many plans were drafted and chat messages sent today, and insights written this week.</li>
+      <li>Against your <strong>subscription's transaction identifier</strong> (Plus only): how many plan, reminder and action drafts you requested today, how many chat messages you sent today, and how many insights you requested this week.</li>
       <li>Short per-minute request limits, held by Cloudflare's rate limiter.</li>
     </ul>
 
@@ -199,13 +204,13 @@
           </tr>
           <tr>
             <td><strong>Anthropic</strong> (Claude API)</td>
-            <td>Generates chat replies, reminder suggestions, insights and goal drafts from older app versions in regions Anthropic supports</td>
-            <td>Only the text, language and activity summaries needed for the feature, forwarded by our server. Under Anthropic's commercial API terms, inputs and outputs are not used to train their models, and they are deleted from Anthropic's systems within their published retention window. Anthropic does not receive your IP address, your name, or any identifier from your device.</td>
+            <td>Generates chat replies, reminder and action suggestions, insights and goal drafts from older app versions in regions Anthropic supports</td>
+            <td>Only the text, language and activity summaries needed for the feature, forwarded by our server. Under Anthropic's commercial API terms, inputs and outputs are not used to train their models, and they are deleted from Anthropic's systems within their published retention window. Our server does not attach your IP address, profile name or device identifiers. Anything you type in a message, note or request is part of the content sent to the provider.</td>
           </tr>
           <tr>
             <td><strong>Alibaba Cloud</strong> (Qwen via Beijing Model Studio)</td>
-            <td>Generates plans, reminder suggestions and insights in mainland China when available</td>
-            <td>Only the text, language and activity summaries needed for the feature. Our server does not forward your app ID, subscription record or IP address to the model provider.</td>
+            <td>Generates plans, chat replies, reminder and action suggestions and insights in mainland China when available</td>
+            <td>The text, language and activity summaries needed for the feature. Chat can include goal titles, current steps and a coaching note if enabled. Our server does not forward your app ID, subscription record or IP address to the model provider.</td>
           </tr>
           <tr>
             <td><strong>Google</strong> (Gmail)</td>
@@ -237,7 +242,7 @@
     <p><strong>Rating prompt.</strong> The app may occasionally ask you to rate it using Apple's standard review prompt. Apple handles that entirely; we receive no information about whether or how you responded.</p>
 
     <h2 id="purchases" class="anchor">7. Purchases and memberships</h2>
-    <p>All in-app purchases and subscriptions are processed by Apple through your Apple ID. We never see or handle your name, card number or billing address. The app receives subscription details from Apple to unlock Plus features. When a Plus member uses an AI plan or receives a weekly AI insight, the app sends Apple's signed subscription record to our server for verification, as described in section 3; the server does not keep the record. If Apple refunds or revokes a subscription, the server keeps only its transaction identifier, as listed in section 8.</p>
+    <p>All in-app purchases and subscriptions are processed by Apple through your Apple ID. We never see or handle your name, card number or billing address. The app receives subscription details from Apple to unlock Plus features. When a member uses a Plus AI feature, the app sends Apple’s signed subscription record to our server for verification. As described in section 3, we do not keep that record. If Apple refunds or revokes a subscription, the server keeps only its transaction identifier, as listed in section 8.</p>
     <p><strong>Krill packs</strong> are one-time purchases that add Krill to your balance. Nivolo keeps a record of each pack on your iPhone, with Apple's transaction identifier, the pack and the date, so it is added only once and can be taken back if Apple refunds it. This record is not sent to our server. Packs are used up like any other Krill, so Restore purchase does not bring them back.</p>
     <p>Restoring purchases uses your Apple ID through Apple's servers. Managing or cancelling a subscription happens in your Apple ID settings, not with us. Refunds are handled by Apple.</p>
 
@@ -250,11 +255,11 @@
         </thead>
         <tbody>
           <tr><td>Everything stored on your device (section 2)</td><td>Until you delete it in the app, reset the app, or delete the app. We cannot delete it for you, and we cannot see it.</td></tr>
-          <tr><td>AI prompt text, chat windows and weekly stats</td><td>Not stored by us. Processed in memory to produce a response, then discarded. For requests sent to Anthropic, its published API retention window applies.</td></tr>
+          <tr><td>AI prompt text, chat messages, shared coaching notes and activity summaries</td><td>Not stored by us. Processed in memory to produce a response, then discarded. For requests sent to Anthropic, its published API retention window applies.</td></tr>
           <tr><td>Per-minute request limits</td><td>Held in Cloudflare's rate limiter for about a minute; not stored by us.</td></tr>
           <tr><td>Per-network daily counts of free drafts and free chat messages (keyed by IP address)</td><td>Expires automatically after 2 days.</td></tr>
           <tr><td>Free daily chat usage (keyed by random app ID)</td><td>Expires automatically after 2 days.</td></tr>
-          <tr><td>Plus daily plan/chat counts and weekly insight count (keyed by the subscription's transaction identifier)</td><td>Expire automatically after 2 and 14 days.</td></tr>
+          <tr><td>Plus daily draft and chat counts and weekly insight count (keyed by the subscription's transaction identifier)</td><td>Expire automatically after 2 and 14 days.</td></tr>
           <tr><td>Free-draft record against your random app ID</td><td>Kept while it is needed to apply the free limit. It holds a count and the last couple of session identifiers, nothing else.</td></tr>
           <tr><td>Early Supporter award</td><td>The hash of each of the 20 winning subscription identifiers and its award number is retained for the lifetime of the reward, so places are never reissued. No personal profile or email is included.</td></tr>
           <tr><td>Icon ownership records</td><td>Kept while the icon-count feature is in use so repeated unlock reports count once per installation. Each record stores the hashed installation ID and the reported icon IDs.</td></tr>
@@ -282,7 +287,7 @@
     </ul>
 
     <h2 id="transfers" class="anchor">10. International transfers</h2>
-    <p>Cloudflare Workers run at edge locations worldwide, so an AI request or launch-list signup is typically handled near you; Cloudflare processes Gemma goal drafts on its infrastructure, Anthropic processes the AI requests routed to it on infrastructure in the United States, and launch-list notifications are delivered to a Google-hosted inbox. If you are in the EEA or the UK, this data may be transferred outside your region. These transfers rely on the providers' Standard Contractual Clauses and equivalent safeguards. App data described in section 2 never leaves your device.</p>
+    <p>Cloudflare Workers run at edge locations worldwide, so an AI request or launch-list signup is typically handled near you; Cloudflare processes Gemma goal drafts on its infrastructure, Anthropic processes the AI requests routed to it on infrastructure in the United States, and launch-list notifications are delivered to a Google-hosted inbox. If you are in the EEA or the UK, this data may be transferred outside your region. These transfers rely on the providers' Standard Contractual Clauses and equivalent safeguards. Section 2 describes local storage. Sections 3 and 4 describe the data shared when you use connected features.</p>
 
     <h2 id="rights" class="anchor">11. Your privacy rights</h2>
     <p>Depending on where you live, you may have the right to access, correct, delete, restrict or object to the processing of your personal data, to withdraw consent, and to data portability. Here is how each one works in practice for an app with no cloud account system:</p>
@@ -290,17 +295,17 @@
       <li><strong>Access and portability</strong> — your current profile is visible in the app. In versions with profile export, open Profile → Settings → Privacy → Export my data to save a JSON file containing your goals, activity history, rewards, your Nivo chat and profile settings. For a launch-list address, email us from that address and we can confirm the record we hold.</li>
       <li><strong>Correction</strong> — you can edit or remove app profile details directly in the app; email us to correct a launch-list address.</li>
       <li><strong>Deletion</strong> — in versions with profile deletion, Profile → Settings → Privacy → Delete my data lets you permanently erase the current local profile and its history after confirmation. Other local profiles and Apple subscriptions are kept. Deleting the app removes its local storage. Email us from a launch-list address to have that record deleted. Our fair-use counters are keyed to a random ID, an IP address or a transaction identifier that we cannot link to you; most expire within days, and a refunded purchase's identifier after 400 days.</li>
-      <li><strong>Objection and restriction</strong> — you can avoid sending goal text by not requesting an AI plan. A paid Early Supporter check sends an Apple-signed purchase record with an authenticated random app ID. Apple can also send signed payment notifications directly. Eligible Plus members receive automatic weekly AI insights, and there is currently no separate in-app switch for them. Contact us to discuss an objection or restriction request.</li>
+      <li><strong>Objection and restriction</strong> — you can turn off AI sharing, or leave goals and your coaching note out of chat. A paid Early Supporter check sends an Apple-signed purchase record with an authenticated random app ID. Apple can also send signed payment notifications directly. Weekly insights require AI sharing. Turning off AI sharing also stops automatic requests for weekly insights. Contact us to discuss an objection or restriction request.</li>
       <li><strong>Withdrawing consent</strong> — turn off notifications or camera access in iOS Settings, or ask us to remove your launch-list email, at any time.</li>
       <li><strong>Complaint</strong> — you may lodge a complaint with your local data protection authority. We would appreciate the chance to address it first.</li>
     </ul>
     <p>Email <a href="mailto:support@nivolo.app">support@nivolo.app</a> to exercise any of these rights and we will respond within 30 days. For a launch-list request, write from the address you submitted so we can locate it safely.</p>
 
     <h2 id="ccpa" class="anchor">12. California / US state rights</h2>
-    <p>For California residents under the CCPA/CPRA, and residents of other US states with comparable laws: in the last twelve months we have collected the categories of <em>identifiers</em> (a voluntarily submitted launch-list email, a randomly generated app identifier, and an IP address held for short-lived rate limits), <em>user content</em> (the goal text you choose to submit to an AI feature), and <em>commercial information</em> (whether an Apple purchase is active, and — for Plus members using AI — Apple's signed subscription record, checked and then discarded). These are collected for the business purposes described in this policy and are not retained beyond the periods in section 8.</p>
+    <p>For California residents under the CCPA/CPRA, and residents of other US states with comparable laws: in the last twelve months we have collected the categories of <em>identifiers</em> (a voluntarily submitted launch-list email, a randomly generated app identifier, and an IP address held for short-lived rate limits), <em>user content</em> (the text you submit for plans, reminders, action suggestions and chat, including any enabled coaching note), and <em>commercial information</em> (whether an Apple purchase is active, and — for Plus members using AI — Apple's signed subscription record, checked and then discarded). These are collected for the business purposes described in this policy and are not retained beyond the periods in section 8.</p>
     <ul>
       <li>We have <strong>not sold or shared</strong> personal information, and we do not use personal information for cross-context behavioral advertising. We do not knowingly sell the personal information of anyone under 16.</li>
-      <li>We do not ask you to submit sensitive personal information. If you include sensitive details in an AI goal request, they are processed to generate the requested plan as described in section 3.</li>
+      <li>We do not ask you to submit sensitive personal information. If you include sensitive details in text you share with AI, such as a goal, reminder request, chat message or enabled coaching note, the provider processes them as described in section 3.</li>
       <li>You have the right to know, delete, and correct, and to not be discriminated against for exercising those rights. We offer no financial incentives for data.</li>
       <li>You may use an authorized agent to submit a request. Email us at the address below.</li>
     </ul>
