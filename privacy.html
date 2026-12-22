@@ -132,6 +132,11 @@
 
     <p>Because this data lives on your device, it is included in your normal iPhone backup (iCloud or a computer), where it is handled under Apple's backup and encryption terms. Deleting the app deletes this data from your device; a backup you have already made may still contain a copy until that backup is deleted or overwritten.</p>
 
+    <h3 id="icloud-backup" class="anchor">Nivolo's iCloud backup</h3>
+    <p>Nivolo also keeps its own backup in your iCloud, so you can bring your progress back on a new iPhone or after deleting the app. It is on by default when you are signed in to iCloud. The copy goes from your iPhone to the private part of your own iCloud account. It does not pass through our server, and we cannot open it.</p>
+    <p>The backup holds the information in the table above, your Nivo chat, your theme and sound choices, and your random app ID, which brings your Friends profile back when you restore. Your AI sharing choice, notification permission and any profiles signed out on that iPhone are not included.</p>
+    <p>You can turn it off under Profile → Settings → Backup and choose whether to delete the copy as well. Deleting the app does not delete this backup, because it is there to restore from. Apple stores it under its iCloud terms and privacy policy.</p>
+
     <h2 id="ai" class="anchor">3. Data sent for AI features</h2>
     <p>In supported regions, Nivolo asks you to allow AI sharing before these features send data. You can turn it off under Profile → Settings → Privacy and keep using the manual tools. Our server uses the country inferred from your network connection to select the provider. Nivolo does not request device location permission. Requests go over an encrypted HTTPS connection to our own server at <code>api.nivolo.app</code> (a Cloudflare Worker), carrying a short-lived token derived from the random app ID described above.</p>
 
@@ -196,7 +201,7 @@
           <tr>
             <td><strong>Apple</strong></td>
             <td>App distribution, in-app purchases, notifications framework, backups</td>
-            <td>Your purchase and subscription details, and, if you allow friend-message alerts, each alert's sender name and message preview for delivery to your iPhone. We never see your name or payment details: Apple gives us aggregated sales reports, the signed subscription record described in section 3 when you use an AI feature as a Plus member, and — if you have opted in to sharing with developers — aggregated crash and performance diagnostics.</td>
+            <td>Your purchase and subscription details, and, if you allow friend-message alerts, each alert's sender name and message preview for delivery to your iPhone. If Backup is on, Apple also stores the private copy in your iCloud described in section 2. We never see your name or payment details: Apple gives us aggregated sales reports, the signed subscription record described in section 3 when you use an AI feature as a Plus member, and — if you have opted in to sharing with developers — aggregated crash and performance diagnostics.</td>
           </tr>
           <tr>
             <td><strong>Cloudflare</strong></td>
@@ -256,6 +261,7 @@
         </thead>
         <tbody>
           <tr><td>Everything stored on your device (section 2)</td><td>Until you delete it in the app, reset the app, or delete the app. We cannot delete it for you, and we cannot see it.</td></tr>
+          <tr><td>Nivolo's iCloud backup (section 2)</td><td>Kept in your own iCloud until you delete it, either when you turn off Backup or with Delete my data. Deleting the app leaves it in place. We cannot delete it for you, and we cannot see it.</td></tr>
           <tr><td>AI prompt text, chat messages, shared coaching notes and activity summaries</td><td>Not stored by us. Processed in memory to produce a response, then discarded. For requests sent to Anthropic, its published API retention window applies.</td></tr>
           <tr><td>Per-minute request limits</td><td>Held in Cloudflare's rate limiter for about a minute; not stored by us.</td></tr>
           <tr><td>Per-network daily counts of free drafts, action requests and chat messages (keyed by IP address)</td><td>Expires automatically after 2 days.</td></tr>
@@ -296,7 +302,7 @@
     <ul>
       <li><strong>Access and portability</strong> — your current profile is visible in the app. In versions with profile export, open Profile → Settings → Privacy → Export my data to save a JSON file containing your goals, activity history, rewards, your Nivo chat and profile settings. For a launch-list address, email us from that address and we can confirm the record we hold.</li>
       <li><strong>Correction</strong> — you can edit or remove app profile details directly in the app; email us to correct a launch-list address.</li>
-      <li><strong>Deletion</strong> — in versions with profile deletion, Profile → Settings → Privacy → Delete my data lets you permanently erase the current local profile and its history after confirmation. Other local profiles and Apple subscriptions are kept. Deleting the app removes its local storage. Email us from a launch-list address to have that record deleted. Our fair-use counters are keyed to a random ID, an IP address or a transaction identifier that we cannot link to you; most expire within days, and a refunded purchase's identifier after 400 days.</li>
+      <li><strong>Deletion</strong> — in versions with profile deletion, Profile → Settings → Privacy → Delete my data lets you permanently erase the current local profile, its history and its iCloud backup after confirmation. Other local profiles and Apple subscriptions are kept. Deleting the app removes its local storage but leaves the iCloud backup, which you can delete first under Profile → Settings → Backup. Email us from a launch-list address to have that record deleted. Our fair-use counters are keyed to a random ID, an IP address or a transaction identifier that we cannot link to you; most expire within days, and a refunded purchase's identifier after 400 days.</li>
       <li><strong>Objection and restriction</strong> — you can turn off AI sharing, or leave goals and your coaching note out of chat. A paid Early Supporter check sends an Apple-signed purchase record with an authenticated random app ID. Apple can also send signed payment notifications directly. Weekly insights require AI sharing. Turning off AI sharing also stops automatic requests for weekly insights. Contact us to discuss an objection or restriction request.</li>
       <li><strong>Withdrawing consent</strong> — turn off notifications or camera access in iOS Settings, or ask us to remove your launch-list email, at any time.</li>
       <li><strong>Complaint</strong> — you may lodge a complaint with your local data protection authority. We would appreciate the chance to address it first.</li>
@@ -313,7 +319,7 @@
     </ul>
 
     <h2 id="children" class="anchor">13. Children</h2>
-    <p>Nivolo is a general-audience app and is not directed to children under 13 (or under 16 in the EEA and UK). We do not knowingly collect personal information from children. The birthday entered during onboarding is stored on the device solely to show a birthday theme and is never transmitted. If you believe a child submitted an email to the launch list or entered something into an AI feature that should be removed, email us and we will do what we can.</p>
+    <p>Nivolo is a general-audience app and is not directed to children under 13 (or under 16 in the EEA and UK). We do not knowingly collect personal information from children. The birthday entered during onboarding is used solely to show a birthday theme. It is stored on the device and, if Backup is on, in your own iCloud backup. It is never sent to us. If you believe a child submitted an email to the launch list or entered something into an AI feature that should be removed, email us and we will do what we can.</p>
 
     <h2 id="security" class="anchor">14. Security</h2>
     <ul>
