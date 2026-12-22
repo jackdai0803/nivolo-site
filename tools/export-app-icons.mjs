@@ -13,7 +13,7 @@ const selected = new Set(process.argv.slice(2));
 for (const id of icons.filter(id => !selected.size || selected.has(id))) {
  const websiteId = id === 'upsidedown' ? 'upside_down' : id;
  const useNative = id === "tai-chi" || id === "focused";
- const preview = path.join(app, useNative ? `native/Nivolo/Assets.xcassets/AppIcon-${id}.appiconset/AppIcon-${id}.png` : `src/assets/appicons/${id}.png`);
+ const preview = path.join(app, useNative ? `native/IconOriginals.xcassets/AppIcon-${id}.appiconset/AppIcon-${id}.png` : `src/assets/appicons/${id}.png`);
  const native = path.join(app, `ios/App/App/Assets.xcassets/AppIcon-${id}.appiconset/AppIcon-${id}.png`);
  const master = useNative ? preview : fs.existsSync(native) ? native : preview;
  if (id === 'focused') {
