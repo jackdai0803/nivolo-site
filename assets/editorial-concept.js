@@ -14,7 +14,7 @@
     repairStory: 'A little bandage for a busy life. A streak freeze kept your place.',
     pearlName: "Pearl",
     pearlStory: "Fifty days of showing up. A little pearl, with all that quiet effort inside.",
-    goalPlanning: "Name what matters and choose your next small steps. With Plus, Nivo can draft a plan to help you begin.",
+    goalPlanning: "Name what matters and choose your next small steps. With Olympus, Nivo can draft a plan to help you begin.",
     languages: "15 languages, including English and 简体中文",
     personalLooks: "Matching Nivo looks, app icons and home colours",
     reminders: "Weekly reminders on the days and times you choose",
@@ -25,7 +25,7 @@
     reminderAnswer: 'Yes. Set a daily check-in and separate weekly schedules for up to six goals. Nivolo stops reminders for a goal when you finish it. Manage notifications any time in Settings.',
     plusFlowers: "White Lotus, Tree Peony and Red Spider Lily editions",
     auroraFlame: "An exclusive Aurora streak flame",
-    freeAnswer: "Yes, and there are no ads. Every core habit feature — unlimited goals, streaks, freezes, rest days, Krill, gems, Season in Review and the widget — is free. Nivolo Plus adds AI planning and insights, double Krill, Deep-Sea and three Plus flower editions, and a daily freeze. Achievement icons stay earned through progress; Krill keepsakes stay yours once unlocked.",
+    freeAnswer: "Yes, and there are no ads. Every core habit feature — unlimited goals, streaks, freezes, rest days, Krill, gems, Season in Review and the widget — is free. Nivolo Olympus adds AI planning and insights, double Krill, Deep-Sea and three Olympus flower editions, and a daily freeze. Achievement icons stay earned through progress; Krill keepsakes stay yours once unlocked.",
 
     featuredIcons: 'The Elements Collection',
     featuredIconsIntro: 'Jade, porcelain, gold, and pearl. Find your favourite finish.',
@@ -39,7 +39,7 @@
     kintsugiName: 'Kintsugi', kintsugiCard: 'Every golden line is part of the story.',
     kintsugiAlt: 'Nivo on charcoal with gold repair lines',
     deepseaName: 'Deep-Sea', deepseaCard: 'A familiar face. A little ocean light.',
-    deepseaMembership: 'Included with Nivolo Plus', deepseaBenefit: 'Exclusive Deep-Sea app icon',
+    deepseaMembership: 'Included with Nivolo Olympus', deepseaBenefit: 'Exclusive Deep-Sea app icon',
     deepseaAlt: 'Nivo’s face glowing cyan and violet against midnight blue',
     deepseaCaption: 'Meet Deep-Sea Nivo. Give the app an ocean glow with matching backgrounds, Krill, an app icon, and a widget.',
 
@@ -67,7 +67,7 @@
     repairStory: '为忙碌的生活贴上一块小绷带。一次冻结，守住了你的坚持。',
     pearlName: "珍珠",
     pearlStory: "坚持了五十天。一颗小珍珠，藏着每一天安静的努力。",
-    goalPlanning: "写下在意的目标，选好接下来的一小步。Plus 中的 Nivo 还能帮你起草计划。",
+    goalPlanning: "写下在意的目标，选好接下来的一小步。奥林匹斯会员中的 Nivo 还能帮你起草计划。",
     languages: "支持包括英语、简体中文在内的 15 种语言",
     personalLooks: "相配的 Nivo 外观、应用图标和主屏幕配色",
     reminders: "按你选择的日期和时间，每周提醒",
@@ -78,7 +78,7 @@
     reminderAnswer: '可以。你可以设置每日打卡提醒，并为最多六个目标分别安排每周提醒。完成目标后，Nivolo 会停止该目标的提醒。你可以随时在设置中管理通知。',
     plusFlowers: "白荷、牡丹与彼岸花系列",
     auroraFlame: "专属极光连续记录火焰",
-    freeAnswer: "是的，而且没有广告。无限目标、连续记录、冻结、休息日、磷虾、宝石、时光回顾和小组件等核心功能均免费。Nivolo Plus 提供 AI 计划与洞察、双倍磷虾、深海与三款 Plus 花卉外观，以及每日冻结。成就图标仍需通过进步获得；用磷虾解锁的珍藏永久属于你。",
+    freeAnswer: "是的，而且没有广告。无限目标、连续记录、冻结、休息日、磷虾、宝石、时光回顾和小组件等核心功能均免费。Nivolo 奥林匹斯会员提供 AI 计划与洞察、双倍磷虾、深海与三款奥林匹斯会员花卉外观，以及每日冻结。成就图标仍需通过进步获得；用磷虾解锁的珍藏永久属于你。",
 
     featuredIcons: '元素系列',
     featuredIconsIntro: '翡翠、瓷器、黄金与珍珠。找到你喜欢的质感。',
@@ -92,7 +92,7 @@
     kintsugiName: '金缮', kintsugiCard: '每一道金色修补，都是故事的一部分。',
     kintsugiAlt: '炭黑底色上的 Nivo，点缀金色修补纹',
     deepseaName: '深海', deepseaCard: '熟悉的小脸，点亮一片海。',
-    deepseaMembership: 'Nivolo Plus 专属', deepseaBenefit: '深海专属应用图标',
+    deepseaMembership: 'Nivolo 奥林匹斯会员专属', deepseaBenefit: '深海专属应用图标',
     deepseaAlt: '午夜蓝背景中，Nivo 的小脸泛着青色和紫色的光',
     deepseaCaption: '认识深海 Nivo。让海洋微光点亮应用背景、磷虾、应用图标和小组件。',
 

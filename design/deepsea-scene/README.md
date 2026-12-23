@@ -8,7 +8,7 @@ Generated with built-in imagegen to match the approved neon face icon from `pebb
 - `../../assets/icons-3d/deepsea.jpg` and `deepsea-lg.jpg` — 512px and 1024px viewer artwork.
 - `../../assets/scenes/deepsea.jpg` and `deepsea-portrait.jpg` — the viewer backgrounds.
 
-Deep-Sea appears beside Porcelain, Jade and Kintsugi, labelled as included with an active Plus membership. The three keepsakes retain their Krill prices. The icon viewer retains drag, tap/keyboard flip, Escape dismissal and reduced-motion handling.
+Deep-Sea appears beside Porcelain, Jade and Kintsugi, labelled as included with an active Olympus membership. The three keepsakes retain their Krill prices. The icon viewer retains drag, tap/keyboard flip, Escape dismissal and reduced-motion handling.
 
 ## Landscape prompt
 

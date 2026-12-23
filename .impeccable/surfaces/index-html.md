@@ -15,7 +15,7 @@ Must stay: pricing, FAQ, privacy and contact copy as facts; the launch-list acti
 
 THESIS: A night page where the things the app gives you glow one at a time: Nivo, a month of footprints, Krill, a flame, a shelf of gems. It proves "big goal, small daily step" by letting you walk it. It refuses the screenshot tour (read as "info") and the bare poster (read as too little).
 
-OWN-WORLD: Near-black ground (#050506) with fine grain. Light only behind a thing from the app. One accent, the amber of Nivo's footprint (#FFB648), on the launch-list button alone; ice blue belongs to Plus and Streak Freezes. Inter Tight bold for display, Inter for reading. Superellipse corners. One phone on the whole page.
+OWN-WORLD: Near-black ground (#050506) with fine grain. Light only behind a thing from the app. One accent, the amber of Nivo's footprint (#FFB648), on the launch-list button alone; ice blue belongs to Olympus and Streak Freezes. Inter Tight bold for display, Inter for reading. Superellipse corners. One phone on the whole page.
 
 STORY: Meets Nivo. Sees that five minutes a day is a month of footprints. Sees a goal as a path with one step for today, logs it, and learns what comes back: Krill, a protected streak, a gem. Learns it is private and what is free. Joins the launch list.
 

@@ -124,7 +124,7 @@ Black ground, grey text in three steps, and one accent. Every other colour on th
 ### Things from the app
 
 - **footprint** and **footprint-line**: Nivo's footprint, exactly as the app draws it (`src/assets/footprint.svg` in the app). The same pair fills the bell, chat and plan glyphs in the Free plan's list.
-- **Flame**: the app's streak flame gradient (`#ffb64d` → `#fc8a3d` → `#e9643c`, core `#fff0b4`). **ice** and the ice gradient (`#B4ECFA` → `#5DB8E3` → `#2A74AC`): a Streak Freeze, and everything inside the Plus plan.
+- **Flame**: the app's streak flame gradient (`#ffb64d` → `#fc8a3d` → `#e9643c`, core `#fff0b4`). **ice** and the ice gradient (`#B4ECFA` → `#5DB8E3` → `#2A74AC`): a Streak Freeze, and everything inside the Olympus plan.
 - **moon**: the light behind Nivo and the footprint of today's step.
 - Each Krill carries its own glow colour, set inline as `--glow`.
 
@@ -132,7 +132,7 @@ Black ground, grey text in three steps, and one accent. Every other colour on th
 
 - **One amber button.** If a filled amber shape is in view, it is the launch-list action.
 - **A glow belongs to a thing.** Light sits behind Nivo, a Krill, a flame or a gem. Never behind a heading, a card or empty space.
-- **Blue means Plus or a freeze.** The Plus plan is the only panel with a ground of its own (deep-sea navy).
+- **Blue means Olympus or a freeze.** The Olympus plan is the only panel with a ground of its own (deep-sea navy).
 
 ## Typography
 
@@ -171,7 +171,7 @@ Corners use `corner-shape: superellipse(2)` on everything (set on `*` in `night.
 ### Buttons
 
 - **button-primary** (`.btn`): the launch-list action, with `data-store` so `assets/store.js` can turn it into the App Store link. `.btn--sm` in the top bar.
-- **button-deep** (`.btn--deep`): the same action inside the Plus plan.
+- **button-deep** (`.btn--deep`): the same action inside the Olympus plan.
 - **button-ghost** (`.btn--ghost`): "Email us".
 - **Text link** (`.link`): underlined in `line-2`, brightens on hover.
 
@@ -213,7 +213,7 @@ One phone, in the `.phone` frame, that walks through eight real screens with pre
 
 ### Motion
 
-Motion is opt-in: a script in the head adds `html.js` only when reduced motion is off (and `?still=1` is absent, for captures). Without it everything is visible and nothing is pinned. With it: Nivo kindles once on load; the trail is the one pinned scene; list items (`[data-each] > li`) and blocks (`[data-reveal]`) arrive when scrolled to, once; the flame flickers and the Plus rays turn only while on screen.
+Motion is opt-in: a script in the head adds `html.js` only when reduced motion is off (and `?still=1` is absent, for captures). Without it everything is visible and nothing is pinned. With it: Nivo kindles once on load; the trail is the one pinned scene; list items (`[data-each] > li`) and blocks (`[data-reveal]`) arrive when scrolled to, once; the flame flickers and the Olympus rays turn only while on screen.
 
 ## Do's and Don'ts
 
