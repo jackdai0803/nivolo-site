@@ -72,9 +72,9 @@
 
     <div class="card">
       <p><strong>The short version</strong></p>
-      <p>This policy also covers the upcoming iPhone update. Smaller action suggestions, optional coaching notes, the four-week chart, What Nivo noticed and What Nivo remembers will be available in that update.</p>
+      <p>This policy also covers the upcoming iPhone update. Smaller action suggestions, optional coaching notes, the four-week chart, What Nivo noticed, What Nivo remembers and Nivo's lines on the month card will be available in that update.</p>
       <p>Your goals, actions, streaks, Krill, gems, name, birthday and profile email are stored on your device. With AI sharing on, requesting a plan, a reminder time or a smaller action can send goal text. Tapping Send in chat shares your messages and recent replies. You can turn on goal context or a coaching note separately. The coaching note goes with a message only if you enable it. If you say yes when Nivo asks, he also keeps short notes about things you tell him in chat, and they go with each message too. We do not attach your profile name, birthday or email. Anything you type into a request, note or message is part of what you share.</p>
-      <p>The <strong>AI goal plan</strong> sends what you enter when you request a draft. After you allow AI sharing, the <strong>AI weekly insight</strong> for eligible members of Olympus, the paid membership (called Nivolo Plus in older app versions), can send summary counts automatically when the app is active and has no saved result for that week and language. Requests use a random app ID. Section 3 explains exactly how this works.</p>
+      <p>The <strong>AI goal plan</strong> sends what you enter when you request a draft. After you allow AI sharing, the <strong>AI weekly insight</strong> for eligible members of Olympus, the paid membership (called Nivolo Plus in older app versions), can send summary counts automatically when the app is active and has no saved result for that week and language. In the upcoming update, <strong>Nivo's lines on the month card</strong> work the same way, with counts for one month. Requests use a random app ID. Section 3 explains exactly how this works.</p>
       <p>If you voluntarily join the website launch list, we keep the email address you submit only long enough to send the one launch message. We do not run analytics, ads, or trackers, and we do not sell personal information.</p>
       <p>The limited Early Supporter icon is for our first 20 verified paying supporters. Our server verifies Apple-signed purchase records and keeps a hash of each winning subscription identifier; the public count contains no personal information.</p>
       <p>When the app syncs eligible icon unlocks, our server keeps a hash of the random installation ID and the unlocked icon IDs. The icon gallery shows totals across installations.</p>
@@ -110,7 +110,7 @@
     <p>This policy covers the Nivolo iOS app and the website at nivolo.app. It does not cover Apple's own services (the App Store, iCloud Backup, Apple ID), which are governed by Apple's privacy policy.</p>
 
     <h2 id="device" class="anchor">2. Data that stays on your device</h2>
-    <p>Nivolo does not create a cloud account. Its onboarding and profile screens create a local identity on your iPhone only. The information below is stored in the app sandbox or an App Group container shared with Nivolo’s widgets. Section 3 lists what can be shared for AI requests, including plans, reminders, smaller actions, chat and automatic weekly counts.</p>
+    <p>Nivolo does not create a cloud account. Its onboarding and profile screens create a local identity on your iPhone only. The information below is stored in the app sandbox or an App Group container shared with Nivolo’s widgets. Section 3 lists what can be shared for AI requests, including plans, reminders, smaller actions, chat and automatic weekly and monthly counts.</p>
 
     <div class="table-scroll" tabindex="0" role="region" aria-labelledby="device">
       <table>
@@ -178,12 +178,15 @@
     <h3>AI weekly insight</h3>
     <p>After five logged actions, Olympus members who allow AI sharing can receive a weekly insight automatically. The app can request it while active, including after a language change, if there is no saved result for that week and language. It sends your current streak length, action counts for the last two weeks, busiest weekday, counts of active and recently completed goals, total Krill earned and language. Our server checks the signed subscription record described above. The request excludes goal titles, entry text and names. The result is saved on your device. The four-week chart in the upcoming update is calculated on the device and works with AI sharing off.</p>
 
+    <h3 id="month-card" class="anchor">Nivo's lines on the month card</h3>
+    <p>In the upcoming iPhone update, Olympus members who allow AI sharing can receive a few lines from Nivo with the card about each month. The app requests them automatically when it opens in a new month, and when you open an older month's card that has no lines yet. It can ask again if a request fails, if that month's counts change or after a language change. It sends the month, your language and that month's counts: footprints, active days, best streak, footprints in each part of the month, completed steps and goals, how many footprints went to your leading goal, and the longest break you came back from. Our server checks the signed subscription record described above. The request excludes goal titles, entry text and names. If the lines mention your leading goal, the app adds its title on your iPhone. The lines are saved on your iPhone with your other app data. We do not store them on our server.</p>
+
     <h3>What our server keeps</h3>
     <p>Our server does not store your goal text, does not log request bodies, and does not build a profile. It keeps only the small counters needed to stop abuse and to apply the free and Olympus allowances (see <a href="#retention">retention</a>):</p>
     <ul>
       <li>Against your <strong>random app ID</strong>: how many free planning sessions it has used, the last couple of draft session identifiers, how many free chat messages it has used today and whether it received a free action suggestion this week.</li>
       <li>Against your <strong>network's IP address</strong>: how many new free plans, draft requests, action requests and chat messages came from that network today. These limits help prevent repeated requests across installations.</li>
-      <li>Against your <strong>subscription's transaction identifier</strong> (Olympus only): how many plan, reminder and action drafts you requested today, how many chat messages you sent today, and how many insights you requested this week.</li>
+      <li>Against your <strong>subscription's transaction identifier</strong> (Olympus only): how many plan, reminder and action drafts and month card lines you requested today, how many chat messages you sent today, and how many insights you requested this week.</li>
       <li>Short per-minute request limits, held by Cloudflare's rate limiter.</li>
     </ul>
 
@@ -227,12 +230,12 @@
           </tr>
           <tr>
             <td><strong>Anthropic</strong> (Claude API)</td>
-            <td>Generates chat replies, reminder and action suggestions, insights and goal drafts from older app versions in regions Anthropic supports</td>
+            <td>Generates chat replies, reminder and action suggestions, insights, month card lines and goal drafts from older app versions in regions Anthropic supports</td>
             <td>Only the text, language and activity summaries needed for the feature, forwarded by our server. Under Anthropic's commercial API terms, inputs and outputs are not used to train their models, and they are deleted from Anthropic's systems within their published retention window. Our server does not attach your IP address, profile name or device identifiers. Anything you type in a message, note or request is part of the content sent to the provider.</td>
           </tr>
           <tr>
             <td><strong>Alibaba Cloud</strong> (Qwen via Beijing Model Studio)</td>
-            <td>Generates plans, chat replies, reminder and action suggestions and insights in mainland China when available</td>
+            <td>Generates plans, chat replies, reminder and action suggestions, insights and month card lines in mainland China when available</td>
             <td>The text, language and activity summaries needed for the feature. Chat can include goal titles, current steps, a coaching note and chat notes if enabled. Our server does not forward your app ID, subscription record or IP address to the model provider.</td>
           </tr>
           <tr>
@@ -322,7 +325,7 @@
       <li><strong>Access and portability</strong> — your current profile is visible in the app. In versions with profile export, open Profile → Settings → Privacy → Export my data to save a JSON file containing your goals, activity history, rewards, your Nivo chat, the notes Nivo keeps from it and profile settings. For a launch-list address, email us from that address and we can confirm the record we hold.</li>
       <li><strong>Correction</strong> — you can edit or remove app profile details directly in the app; email us to correct a launch-list address.</li>
       <li><strong>Deletion</strong> — in versions with profile deletion, Profile → Settings → Privacy → Delete my data lets you permanently erase the current local profile, its history and its iCloud backup after confirmation. Other local profiles and Apple subscriptions are kept. Deleting the app removes its local storage but leaves the iCloud backup, which you can delete first under Profile → Settings → Backup. Email us from a launch-list address to have that record deleted. Our fair-use counters are keyed to a random ID, an IP address or a transaction identifier that we cannot link to you; most expire within days, and a refunded purchase's identifier after 400 days.</li>
-      <li><strong>Objection and restriction</strong> — you can turn off AI sharing, or leave goals, your coaching note and chat notes out of chat. A paid Early Supporter check sends an Apple-signed purchase record with an authenticated random app ID. Apple can also send signed payment notifications directly. Weekly insights require AI sharing. Turning off AI sharing also stops automatic requests for weekly insights. Contact us to discuss an objection or restriction request.</li>
+      <li><strong>Objection and restriction</strong> — you can turn off AI sharing, or leave goals, your coaching note and chat notes out of chat. A paid Early Supporter check sends an Apple-signed purchase record with an authenticated random app ID. Apple can also send signed payment notifications directly. Weekly insights and Nivo's lines on the month card require AI sharing. Turning off AI sharing also stops automatic requests for both. Contact us to discuss an objection or restriction request.</li>
       <li><strong>Withdrawing consent</strong> — turn off notifications or camera access in iOS Settings, or ask us to remove your launch-list email, at any time.</li>
       <li><strong>Complaint</strong> — you may lodge a complaint with your local data protection authority. We would appreciate the chance to address it first.</li>
     </ul>
